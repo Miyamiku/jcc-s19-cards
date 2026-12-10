@@ -151,9 +151,44 @@ def foreign_pool(by_id, by_key):
     return out, rank
 
 
+def _norm_name(s):
+    """英文名归一化：去大小写、空格、下划线和符号，只留字母数字。"""
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+# 国服官方个别符文名是玩梗火星文，图上换成玩家常用叫法
+AUG_NAME_FIX = {
+    "丶掷骰犭王人灬": "掷骰狂人",
+}
+
+
 def aug_index():
-    """官方强化符文索引：按归一化键 + 模糊包含匹配 lolchess.gg 的英文键。"""
+    """强化符文索引：ddragon 官方中英文对照优先，hex.js 键匹配兜底。"""
     hexes = load("hex.js")["data"]
+    for x in hexes.values():
+        if x.get("name") in AUG_NAME_FIX:
+            x["name"] = AUG_NAME_FIX[x["name"]]
+
+    # 层 1：Riot Data Dragon 官方中英文名对照（英文名归一化 → 国服中文名 + 图标）
+    dd_map = {}
+    if (BASE / "sources" / "ddragon_augments_en.json").exists() and \
+       (BASE / "sources" / "ddragon_augments_zh.json").exists():
+        en = load("sources/ddragon_augments_en.json")
+        zh = load("sources/ddragon_augments_zh.json")
+        ver = en.get("version") or zh.get("version") or ""
+        cdn = "https://ddragon.leagueoflegends.com/cdn/%s/img/tft-augment" % ver
+        for key, v in (en.get("data") or {}).items():
+            z = (zh.get("data") or {}).get(key)
+            if not z:
+                continue
+            n = _norm_name(v.get("name"))
+            if n:
+                zh_name = z["name"]
+                dd_map.setdefault(n, {
+                    "name": AUG_NAME_FIX.get(zh_name, zh_name),
+                    "imgUrl": "%s/%s.png" % (cdn, key),
+                    "augments": key,
+                })
 
     def core(s):
         s = (s or "").lower()
@@ -172,6 +207,11 @@ def aug_index():
             idx.setdefault(k, []).append(x)
 
     def find(a):
+        # 1) ddragon 官方英文名对照（外服英文键 → 国服官方中文名）
+        hit = dd_map.get(_norm_name(a))
+        if hit:
+            return hit
+        # 2) hex.js 键归一化模糊匹配
         k = core(a)
         if not k:
             return None
@@ -622,12 +662,15 @@ def hot_card(c, idx, traits_map, eq_by_name, unit_img):
                 % ('<img src="%s" alt="">' % a["img"] if a.get("img") else "",
                    a["name"], a["avg"]))
     elif lc and lc.get("augments"):
-        aug_src = "lolchess.gg"
-        for a in lc["augments"][:3]:
-            aug_cells.append(
-                '<div class="ag">%s<div><div class="an">%s</div>'
-                '<div class="aa">外服推荐</div></div></div>'
-                % ('<img src="%s" alt="">' % a["img"] if a.get("img") else "", a["name"]))
+        # 只显示能映射到国服官方中文名的符文，避免图上出现英文 ID
+        picked = [a for a in lc["augments"] if a["name"] != a["key"]][:3]
+        if picked:
+            aug_src = "lolchess.gg"
+            for a in picked:
+                aug_cells.append(
+                    '<div class="ag">%s<div><div class="an">%s</div>'
+                    '<div class="aa">外服推荐</div></div></div>'
+                    % ('<img src="%s" alt="">' % a["img"] if a.get("img") else "", a["name"]))
     if not aug_cells:
         aug_html = ('<div class="sec">推荐强化符文</div>'
                     '<div class="augs"><div class="ph" style="grid-column:1/-1">'
@@ -678,8 +721,12 @@ def page(body, width):
             % (CSS, width, body))
 
 
-def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图"):
-    """生成热门阵容图。n_total 为卡片总数（国服 + 外服补充）。"""
+def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图", per_page=6):
+    """生成热门阵容图。n_total 为卡片总数（国服 + 外服补充）。
+
+    per_page 为每张图的卡片数（默认 6，即 2 列 × 3 行）；超过一页时
+    输出多张图：热门阵容图_S19_p1.png、_p2.png……返回路径列表。
+    """
     out = Path(out) if out else OUT
     by_id, by_key, traits_map, eq_by_key, _ = M.build_maps()
     eq = load("equip.js")["data"]
@@ -712,7 +759,7 @@ def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图"):
     patch = rank["comps"]["patch"]
     total = rank["comps"]["total_games"]
 
-    head = (
+    head_tpl = (
         '<div class="hothead"><div>'
         '<h1>%s</h1>'
         '<div class="sub">国服 <b>腾讯官方阵容榜</b>（%s，按登场率取 Top %d）　·　'
@@ -720,7 +767,7 @@ def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图"):
         '棋子集合匹配度 ≥ 60%% 才做双服对比</div></div>'
         '<div class="legend"><span><i class="cn"></i>国服官方</span>'
         '<span><i class="fo"></i>外服统计</span></div></div>'
-    ) % (title, date, len(cn), patch, f"{total:,}")
+    )
 
     cards = [hot_card(c, i, traits_map, eq_by_name, unit_img) for i, c in enumerate(cn)]
     offset = len(cn)
@@ -739,21 +786,34 @@ def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图"):
         '</div>'
     ) % (date, patch, f"{total:,}")
 
-    body = '<div class="hotwrap">%s<div class="grid">%s</div>%s</div>' % (
-        head, "".join(cards), foot)
+    # 按 per_page 分页，每页一张图
+    per_page = max(1, per_page)
+    pages = [cards[i:i + per_page] for i in range(0, len(cards), per_page)] or [[]]
+    total_pages = len(pages)
 
     TMP.mkdir(exist_ok=True)
     W = 1720
-    hp = TMP / "hot.html"
-    hp.write_text(page(body, W), encoding="utf-8")
-    M.shoot(hp, out, W, 4200)
-    M.trim(out)
-    print("输出:", out)
+    results = []
+    for pi, page_cards in enumerate(pages, 1):
+        ptitle = title if total_pages == 1 else "%s（%d/%d）" % (title, pi, total_pages)
+        head = head_tpl % (ptitle, date, len(cn), patch, f"{total:,}")
+        body = '<div class="hotwrap">%s<div class="grid">%s</div>%s</div>' % (
+            head, "".join(page_cards), foot)
+        hp = TMP / ("hot_%d.html" % pi)
+        hp.write_text(page(body, W), encoding="utf-8")
+        if total_pages == 1:
+            png = out
+        else:
+            png = out.with_name("%s_p%d%s" % (out.stem, pi, out.suffix))
+        M.shoot(hp, png, W, 2600 if total_pages > 1 else 4200)
+        M.trim(png)
+        results.append(png)
+        print("输出:", png)
 
     for f in TMP.glob("*.html"):
         f.unlink()
     TMP.rmdir()
-    return out
+    return results[0] if len(results) == 1 else results
 
 
 def main():

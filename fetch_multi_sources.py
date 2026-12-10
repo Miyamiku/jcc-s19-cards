@@ -385,6 +385,14 @@ def ddragon() -> dict:
     ver = versions[0]
     base = f"https://ddragon.leagueoflegends.com/cdn/{ver}/data/en_US"
     out = {"source": "Riot Data Dragon", "version": ver, "cdn": f"https://ddragon.leagueoflegends.com/cdn/{ver}/img/tft"}
+    # 强化符文：缓存中英文完整对照，供图片生成时把外服英文名映射到国服官方中文名
+    for lang, fname in [("en_US", "ddragon_augments_en.json"), ("zh_CN", "ddragon_augments_zh.json")]:
+        try:
+            raw = get_json(f"https://ddragon.leagueoflegends.com/cdn/{ver}/data/{lang}/tft-augments.json")
+            (BASE / "sources" / fname).write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+        except Exception as exc:
+            print(f"    跳过 tft-augments {lang}: {exc}")
+        time.sleep(1.0)
     for name, key in [("champion", "champions"), ("item", "items"), ("trait", "traits"), ("augment", "augments")]:
         try:
             data = get_json(f"{base}/tft-{name}.json")

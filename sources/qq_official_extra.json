@@ -1144,7 +1144,7 @@
   {
    "id": "DA_GargoyleStoneplate",
    "avg_rank": 5.895,
-   "avg_rank_delta": 1.1891088435374177,
+   "avg_rank_delta": 1.1891088435374142,
    "tier": "C",
    "sample": 76519,
    "total_games": 101727,
@@ -1156,7 +1156,7 @@
   {
    "id": "DA_GuinsoosRageblade",
    "avg_rank": 5.819,
-   "avg_rank_delta": 1.1131088435374181,
+   "avg_rank_delta": 1.1131088435374146,
    "tier": "C",
    "sample": 59221,
    "total_games": 101727,
@@ -1168,7 +1168,7 @@
   {
    "id": "DA_WarmogsArmor",
    "avg_rank": 5.295,
-   "avg_rank_delta": 0.5891088435374181,
+   "avg_rank_delta": 0.5891088435374146,
    "tier": "C",
    "sample": 53337,
    "total_games": 101727,
@@ -1180,7 +1180,7 @@
   {
    "id": "DA_JeweledGauntlet",
    "avg_rank": 5.538,
-   "avg_rank_delta": 0.8321088435374184,
+   "avg_rank_delta": 0.8321088435374149,
    "tier": "C",
    "sample": 51159,
    "total_games": 101727,
@@ -1192,7 +1192,7 @@
   {
    "id": "DA_SpiritVisage",
    "avg_rank": 5.111,
-   "avg_rank_delta": 0.40510884353741794,
+   "avg_rank_delta": 0.4051088435374144,
    "tier": "B",
    "sample": 46042,
    "total_games": 101727,
@@ -1204,7 +1204,7 @@
   {
    "id": "DA_InfinityEdge",
    "avg_rank": 5.192,
-   "avg_rank_delta": 0.48610884353741834,
+   "avg_rank_delta": 0.4861088435374148,
    "tier": "B",
    "sample": 44257,
    "total_games": 101727,
@@ -1216,7 +1216,7 @@
   {
    "id": "DA_SpearOfShojin",
    "avg_rank": 5.352,
-   "avg_rank_delta": 0.6461088435374185,
+   "avg_rank_delta": 0.6461088435374149,
    "tier": "C",
    "sample": 42906,
    "total_games": 101727,
@@ -1228,7 +1228,7 @@
   {
    "id": "DA_BlueBuff",
    "avg_rank": 4.889,
-   "avg_rank_delta": 0.1831088435374184,
+   "avg_rank_delta": 0.18310884353741486,
    "tier": "B",
    "sample": 30666,
    "total_games": 101727,
@@ -1240,7 +1240,7 @@
   {
    "id": "DA_ThiefsGloves",
    "avg_rank": 5.421,
-   "avg_rank_delta": 0.7151088435374184,
+   "avg_rank_delta": 0.7151088435374149,
    "tier": "C",
    "sample": 28858,
    "total_games": 101727,
@@ -1252,7 +1252,7 @@
   {
    "id": "DA_Bloodthirster",
    "avg_rank": 4.737,
-   "avg_rank_delta": 0.031108843537418274,
+   "avg_rank_delta": 0.03110884353741472,
    "tier": "A",
    "sample": 27704,
    "total_games": 101727,
@@ -1264,7 +1264,7 @@
   {
    "id": "DA_LastWhisper",
    "avg_rank": 4.759,
-   "avg_rank_delta": 0.053108843537418515,
+   "avg_rank_delta": 0.05310884353741496,
    "tier": "A",
    "sample": 26915,
    "total_games": 101727,
@@ -1276,7 +1276,7 @@
   {
    "id": "DA_VoidStaff",
    "avg_rank": 4.516,
-   "avg_rank_delta": -0.1898911564625818,
+   "avg_rank_delta": -0.18989115646258536,
    "tier": "S",
    "sample": 26220,
    "total_games": 101727,
@@ -1288,7 +1288,7 @@
   {
    "id": "DA_HandOfJustice",
    "avg_rank": 4.808,
-   "avg_rank_delta": 0.102108843537418,
+   "avg_rank_delta": 0.10210884353741445,
    "tier": "B",
    "sample": 25386,
    "total_games": 101727,
@@ -1300,7 +1300,7 @@
   {
    "id": "DA_TitansResolve",
    "avg_rank": 4.771,
-   "avg_rank_delta": 0.06510884353741808,
+   "avg_rank_delta": 0.06510884353741453,
    "tier": "A",
    "sample": 24565,
    "total_games": 101727,
@@ -1312,7 +1312,7 @@
   {
    "id": "DA_SteraksGage",
    "avg_rank": 4.973,
-   "avg_rank_delta": 0.26710884353741804,
+   "avg_rank_delta": 0.2671088435374145,
    "tier": "B",
    "sample": 23885,
    "total_games": 101727,
@@ -1324,7 +1324,7 @@
   {
    "id": "DA_GiantSlayer",
    "avg_rank": 4.733,
-   "avg_rank_delta": 0.027108843537417826,
+   "avg_rank_delta": 0.027108843537414273,
    "tier": "A",
    "sample": 23255,
    "total_games": 101727,
@@ -1336,7 +1336,7 @@
   {
    "id": "DA_Morellonomicon",
    "avg_rank": 4.467,
-   "avg_rank_delta": -0.2388911564625822,
+   "avg_rank_delta": -0.23889115646258574,
    "tier": "S",
    "sample": 22900,
    "total_games": 101727,
@@ -1348,7 +1348,7 @@
   {
    "id": "DA_EdgeOfNight",
    "avg_rank": 4.729,
-   "avg_rank_delta": 0.023108843537418267,
+   "avg_rank_delta": 0.023108843537414714,
    "tier": "A",
    "sample": 21704,
    "total_games": 101727,
@@ -1360,7 +1360,7 @@
   {
    "id": "DA_RabadonsDeathcap",
    "avg_rank": 4.79,
-   "avg_rank_delta": 0.08410884353741821,
+   "avg_rank_delta": 0.08410884353741466,
    "tier": "B",
    "sample": 21346,
    "total_games": 101727,
@@ -1372,7 +1372,7 @@
   {
    "id": "DA_RedBuff",
    "avg_rank": 4.53,
-   "avg_rank_delta": -0.17589115646258158,
+   "avg_rank_delta": -0.17589115646258513,
    "tier": "A",
    "sample": 21082,
    "total_games": 101727,
@@ -1384,7 +1384,7 @@
   {
    "id": "DA_Crownguard",
    "avg_rank": 4.847,
-   "avg_rank_delta": 0.1411088435374186,
+   "avg_rank_delta": 0.14110884353741504,
    "tier": "B",
    "sample": 20763,
    "total_games": 101727,
@@ -1396,7 +1396,7 @@
   {
    "id": "DA_SunfireCape",
    "avg_rank": 4.532,
-   "avg_rank_delta": -0.1738911564625818,
+   "avg_rank_delta": -0.17389115646258535,
    "tier": "A",
    "sample": 20490,
    "total_games": 101727,
@@ -1408,7 +1408,7 @@
   {
    "id": "DA_AdaptiveHelm",
    "avg_rank": 4.72,
-   "avg_rank_delta": 0.014108843537417926,
+   "avg_rank_delta": 0.014108843537414373,
    "tier": "A",
    "sample": 18602,
    "total_games": 101727,
@@ -1420,7 +1420,7 @@
   {
    "id": "DA_StrikersFlail",
    "avg_rank": 4.628,
-   "avg_rank_delta": -0.07789115646258171,
+   "avg_rank_delta": -0.07789115646258526,
    "tier": "A",
    "sample": 18556,
    "total_games": 101727,
@@ -1432,7 +1432,7 @@
   {
    "id": "DA_HextechGunblade",
    "avg_rank": 4.669,
-   "avg_rank_delta": -0.03689115646258223,
+   "avg_rank_delta": -0.036891156462585784,
    "tier": "A",
    "sample": 17172,
    "total_games": 101727,
@@ -1444,7 +1444,7 @@
   {
    "id": "DA_ArchangelsStaff",
    "avg_rank": 5.159,
-   "avg_rank_delta": 0.453108843537418,
+   "avg_rank_delta": 0.45310884353741443,
    "tier": "C",
    "sample": 16779,
    "total_games": 101727,
@@ -1456,7 +1456,7 @@
   {
    "id": "DA_ProtectorsVow",
    "avg_rank": 4.927,
-   "avg_rank_delta": 0.22110884353741778,
+   "avg_rank_delta": 0.22110884353741422,
    "tier": "B",
    "sample": 16581,
    "total_games": 101727,
@@ -1468,7 +1468,7 @@
   {
    "id": "DA_DragonsClaw",
    "avg_rank": 4.577,
-   "avg_rank_delta": -0.12889115646258187,
+   "avg_rank_delta": -0.12889115646258542,
    "tier": "A",
    "sample": 16431,
    "total_games": 101727,
@@ -1480,7 +1480,7 @@
   {
    "id": "DA_KrakensFury",
    "avg_rank": 4.709,
-   "avg_rank_delta": 0.0031088435374178047,
+   "avg_rank_delta": 0.003108843537414252,
    "tier": "B",
    "sample": 16091,
    "total_games": 101727,
@@ -1492,7 +1492,7 @@
   {
    "id": "DA_Deathblade",
    "avg_rank": 4.705,
-   "avg_rank_delta": -0.0008911564625817547,
+   "avg_rank_delta": -0.0008911564625853075,
    "tier": "A",
    "sample": 15854,
    "total_games": 101727,
@@ -1504,7 +1504,7 @@
   {
    "id": "DA_Evenshroud",
    "avg_rank": 4.444,
-   "avg_rank_delta": -0.2618911564625819,
+   "avg_rank_delta": -0.26189115646258543,
    "tier": "A",
    "sample": 13574,
    "total_games": 101727,
@@ -1516,7 +1516,7 @@
   {
    "id": "DA_SteadfastHeart",
    "avg_rank": 4.528,
-   "avg_rank_delta": -0.17789115646258225,
+   "avg_rank_delta": -0.1778911564625858,
    "tier": "A",
    "sample": 12842,
    "total_games": 101727,
@@ -1528,7 +1528,7 @@
   {
    "id": "DA_NashorsTooth",
    "avg_rank": 4.452,
-   "avg_rank_delta": -0.25389115646258187,
+   "avg_rank_delta": -0.2538911564625854,
    "tier": "A",
    "sample": 11980,
    "total_games": 101727,
@@ -1540,7 +1540,7 @@
   {
    "id": "DA_IonicSpark",
    "avg_rank": 4.38,
-   "avg_rank_delta": -0.32589115646258193,
+   "avg_rank_delta": -0.3258911564625855,
    "tier": "S",
    "sample": 11961,
    "total_games": 101727,
@@ -1552,7 +1552,7 @@
   {
    "id": "DA_BrambleVest",
    "avg_rank": 4.423,
-   "avg_rank_delta": -0.2828911564625818,
+   "avg_rank_delta": -0.28289115646258534,
    "tier": "A",
    "sample": 10896,
    "total_games": 101727,
@@ -1564,7 +1564,7 @@
   {
    "id": "DA_Quicksilver",
    "avg_rank": 4.308,
-   "avg_rank_delta": -0.397891156462582,
+   "avg_rank_delta": -0.39789115646258555,
    "tier": "S",
    "sample": 8377,
    "total_games": 101727,
@@ -1576,7 +1576,7 @@
   {
    "id": "DA_Component_GiantsBelt",
    "avg_rank": 5.584,
-   "avg_rank_delta": 0.8781088435374178,
+   "avg_rank_delta": 0.8781088435374143,
    "tier": "C",
    "sample": 7227,
    "total_games": 101727,
@@ -1588,7 +1588,7 @@
   {
    "id": "DA_Component_NeedlesslyLargeRod",
    "avg_rank": 5.36,
-   "avg_rank_delta": 0.6541088435374185,
+   "avg_rank_delta": 0.6541088435374149,
    "tier": "C",
    "sample": 5519,
    "total_games": 101727,
@@ -1600,7 +1600,7 @@
   {
    "id": "DA_Component_RecurveBow",
    "avg_rank": 5.498,
-   "avg_rank_delta": 0.7921088435374184,
+   "avg_rank_delta": 0.7921088435374148,
    "tier": "C",
    "sample": 5031,
    "total_games": 101727,
@@ -1612,7 +1612,7 @@
   {
    "id": "DA_Component_TearOfTheGoddess",
    "avg_rank": 5.31,
-   "avg_rank_delta": 0.6041088435374178,
+   "avg_rank_delta": 0.6041088435374142,
    "tier": "C",
    "sample": 5007,
    "total_games": 101727,
@@ -1624,7 +1624,7 @@
   {
    "id": "DA_Component_BFSword",
    "avg_rank": 5.579,
-   "avg_rank_delta": 0.8731088435374179,
+   "avg_rank_delta": 0.8731088435374144,
    "tier": "C",
    "sample": 4727,
    "total_games": 101727,
@@ -1636,7 +1636,7 @@
   {
    "id": "DA_Component_ChainVest",
    "avg_rank": 5.399,
-   "avg_rank_delta": 0.6931088435374182,
+   "avg_rank_delta": 0.6931088435374146,
    "tier": "C",
    "sample": 4647,
    "total_games": 101727,
@@ -1648,7 +1648,7 @@
   {
    "id": "DA_Component_NegatronCloak",
    "avg_rank": 5.326,
-   "avg_rank_delta": 0.6201088435374178,
+   "avg_rank_delta": 0.6201088435374142,
    "tier": "C",
    "sample": 4113,
    "total_games": 101727,
@@ -1660,7 +1660,7 @@
   {
    "id": "DA_Mosher19_Emblem",
    "avg_rank": 3.784,
-   "avg_rank_delta": -0.921891156462582,
+   "avg_rank_delta": -0.9218911564625856,
    "tier": "S",
    "sample": 4012,
    "total_games": 101727,
@@ -1672,7 +1672,7 @@
   {
    "id": "DA_Component_SparringGloves",
    "avg_rank": 5.451,
-   "avg_rank_delta": 0.7451088435374178,
+   "avg_rank_delta": 0.7451088435374142,
    "tier": "C",
    "sample": 3804,
    "total_games": 101727,
@@ -1684,7 +1684,7 @@
   {
    "id": "DA_Heavenscale19_DangerousItem",
    "avg_rank": 3.344,
-   "avg_rank_delta": -1.361891156462582,
+   "avg_rank_delta": -1.3618911564625855,
    "tier": "S",
    "sample": 3792,
    "total_games": 101727,
@@ -1696,7 +1696,7 @@
   {
    "id": "DA_Bard19_UniqueItem",
    "avg_rank": 5.57,
-   "avg_rank_delta": 0.8641088435374185,
+   "avg_rank_delta": 0.8641088435374149,
    "tier": "C",
    "sample": 3765,
    "total_games": 101727,
@@ -1708,7 +1708,7 @@
   {
    "id": "DA_KDA19_Emblem",
    "avg_rank": 4.894,
-   "avg_rank_delta": 0.1881088435374183,
+   "avg_rank_delta": 0.18810884353741475,
    "tier": "C",
    "sample": 3622,
    "total_games": 101727,
@@ -1720,7 +1720,7 @@
   {
    "id": "DA_Manager19_Emblem",
    "avg_rank": 4.502,
-   "avg_rank_delta": -0.20389115646258205,
+   "avg_rank_delta": -0.2038911564625856,
    "tier": "B",
    "sample": 3552,
    "total_games": 101727,
@@ -1732,7 +1732,7 @@
   {
    "id": "DA_Pentakill19_Emblem",
    "avg_rank": 4.697,
-   "avg_rank_delta": -0.008891156462581762,
+   "avg_rank_delta": -0.008891156462585315,
    "tier": "B",
    "sample": 3168,
    "total_games": 101727,
@@ -1744,7 +1744,7 @@
   {
    "id": "DA_TacticiansCrown",
    "avg_rank": 4.272,
-   "avg_rank_delta": -0.4338911564625816,
+   "avg_rank_delta": -0.43389115646258514,
    "tier": "A",
    "sample": 3089,
    "total_games": 101727,
@@ -1756,7 +1756,7 @@
   {
    "id": "TFT_Emblem_CHANGEME",
    "avg_rank": 4.79,
-   "avg_rank_delta": 0.08410884353741821,
+   "avg_rank_delta": 0.08410884353741466,
    "tier": "C",
    "sample": 3013,
    "total_games": 101727,
@@ -1768,7 +1768,7 @@
   {
    "id": "DA_Hitmaker19_Emblem",
    "avg_rank": 3.907,
-   "avg_rank_delta": -0.7988911564625818,
+   "avg_rank_delta": -0.7988911564625854,
    "tier": "S",
    "sample": 2996,
    "total_games": 101727,
@@ -1780,7 +1780,7 @@
   {
    "id": "DA_Swiftstriker19_Emblem",
    "avg_rank": 4.226,
-   "avg_rank_delta": -0.47989115646258185,
+   "avg_rank_delta": -0.4798911564625854,
    "tier": "A",
    "sample": 2830,
    "total_games": 101727,
@@ -1792,7 +1792,7 @@
   {
    "id": "DA_Bodyguard19_Emblem",
    "avg_rank": 4.486,
-   "avg_rank_delta": -0.21989115646258206,
+   "avg_rank_delta": -0.2198911564625856,
    "tier": "B",
    "sample": 2599,
    "total_games": 101727,
@@ -1804,7 +1804,7 @@
   {
    "id": "DA_Heartsteel19_Emblem",
    "avg_rank": 4.607,
-   "avg_rank_delta": -0.09889115646258162,
+   "avg_rank_delta": -0.09889115646258517,
    "tier": "B",
    "sample": 2516,
    "total_games": 101727,
@@ -1816,7 +1816,7 @@
   {
    "id": "DA_IonicSpark19_Emblem",
    "avg_rank": 4.765,
-   "avg_rank_delta": 0.059108843537417854,
+   "avg_rank_delta": 0.0591088435374143,
    "tier": "C",
    "sample": 2412,
    "total_games": 101727,
@@ -1828,7 +1828,7 @@
   {
    "id": "DA_Artifact_MogulsMail",
    "avg_rank": 4.786,
-   "avg_rank_delta": 0.08010884353741776,
+   "avg_rank_delta": 0.08010884353741421,
    "tier": "C",
    "sample": 2386,
    "total_games": 101727,
@@ -1840,7 +1840,7 @@
   {
    "id": "DA_DemonVision19_Emblem",
    "avg_rank": 4.537,
-   "avg_rank_delta": -0.1688911564625819,
+   "avg_rank_delta": -0.16889115646258546,
    "tier": "B",
    "sample": 2363,
    "total_games": 101727,
@@ -1852,7 +1852,7 @@
   {
    "id": "DA_Artifact_GoldCollector",
    "avg_rank": 3.434,
-   "avg_rank_delta": -1.2718911564625817,
+   "avg_rank_delta": -1.2718911564625852,
    "tier": "S",
    "sample": 2300,
    "total_games": 101727,
@@ -1864,7 +1864,7 @@
   {
    "id": "DA_Choreographer19_Emblem",
    "avg_rank": 3.95,
-   "avg_rank_delta": -0.7558911564625816,
+   "avg_rank_delta": -0.7558911564625852,
    "tier": "S",
    "sample": 2271,
    "total_games": 101727,
@@ -1876,7 +1876,7 @@
   {
    "id": "DA_Frontman19_Emblem",
    "avg_rank": 4.18,
-   "avg_rank_delta": -0.5258911564625821,
+   "avg_rank_delta": -0.5258911564625857,
    "tier": "A",
    "sample": 2264,
    "total_games": 101727,
@@ -1888,7 +1888,7 @@
   {
    "id": "DA_Renegade19_Emblem",
    "avg_rank": 4.746,
-   "avg_rank_delta": 0.040108843537418615,
+   "avg_rank_delta": 0.04010884353741506,
    "tier": "C",
    "sample": 2237,
    "total_games": 101727,
@@ -1900,7 +1900,7 @@
   {
    "id": "DA_Virtuosos19_Emblem",
    "avg_rank": 4.868,
-   "avg_rank_delta": 0.1621088435374185,
+   "avg_rank_delta": 0.16210884353741495,
    "tier": "C",
    "sample": 2152,
    "total_games": 101727,
@@ -1912,7 +1912,7 @@
   {
    "id": "DA_IllBeats19_Emblem",
    "avg_rank": 4.67,
-   "avg_rank_delta": -0.0358911564625819,
+   "avg_rank_delta": -0.03589115646258545,
    "tier": "C",
    "sample": 2078,
    "total_games": 101727,
@@ -1924,7 +1924,7 @@
   {
    "id": "DA_Oceansong19_Emblem",
    "avg_rank": 4.838,
-   "avg_rank_delta": 0.13210884353741825,
+   "avg_rank_delta": 0.1321088435374147,
    "tier": "C",
    "sample": 2035,
    "total_games": 101727,
@@ -1936,7 +1936,7 @@
   {
    "id": "DA_Juggernaut19_Emblem",
    "avg_rank": 4.084,
-   "avg_rank_delta": -0.6218911564625822,
+   "avg_rank_delta": -0.6218911564625857,
    "tier": "A",
    "sample": 1957,
    "total_games": 101727,
@@ -1948,7 +1948,7 @@
   {
    "id": "DA_Arcanist19_Emblem",
    "avg_rank": 4.525,
-   "avg_rank_delta": -0.18089115646258147,
+   "avg_rank_delta": -0.18089115646258502,
    "tier": "B",
    "sample": 1938,
    "total_games": 101727,
@@ -1960,7 +1960,7 @@
   {
    "id": "DA_Artifact_GamblersBlade",
    "avg_rank": 4.625,
-   "avg_rank_delta": -0.08089115646258183,
+   "avg_rank_delta": -0.08089115646258538,
    "tier": "B",
    "sample": 1931,
    "total_games": 101727,
@@ -1972,7 +1972,7 @@
   {
    "id": "DA_Jazz19_Emblem",
    "avg_rank": 4.593,
-   "avg_rank_delta": -0.11289115646258185,
+   "avg_rank_delta": -0.1128911564625854,
    "tier": "B",
    "sample": 1633,
    "total_games": 101727,
@@ -1984,7 +1984,7 @@
   {
    "id": "DA_TrueDamage19_Emblem",
    "avg_rank": 4.492,
-   "avg_rank_delta": -0.21389115646258183,
+   "avg_rank_delta": -0.21389115646258539,
    "tier": "B",
    "sample": 1518,
    "total_games": 101727,
@@ -1996,7 +1996,7 @@
   {
    "id": "DA_ThiefsGlovesRadiant",
    "avg_rank": 4.361,
-   "avg_rank_delta": -0.34489115646258206,
+   "avg_rank_delta": -0.3448911564625856,
    "tier": "B",
    "sample": 1316,
    "total_games": 101727,
@@ -2008,7 +2008,7 @@
   {
    "id": "DA_TacticiansCape",
    "avg_rank": 4.623,
-   "avg_rank_delta": -0.0828911564625816,
+   "avg_rank_delta": -0.08289115646258516,
    "tier": "C",
    "sample": 1134,
    "total_games": 101727,
@@ -2020,7 +2020,7 @@
   {
    "id": "DA_RanduinsOmen",
    "avg_rank": 5.28,
-   "avg_rank_delta": 0.5741088435374184,
+   "avg_rank_delta": 0.5741088435374149,
    "tier": "C",
    "sample": 1072,
    "total_games": 101727,
@@ -2032,7 +2032,7 @@
   {
    "id": "DA_GuinsoosRagebladeRadiant",
    "avg_rank": 4.551,
-   "avg_rank_delta": -0.15489115646258167,
+   "avg_rank_delta": -0.15489115646258522,
    "tier": "C",
    "sample": 1033,
    "total_games": 101727,
@@ -2044,7 +2044,7 @@
   {
    "id": "DA_ChaliceOfPower",
    "avg_rank": 4.741,
-   "avg_rank_delta": 0.03510884353741783,
+   "avg_rank_delta": 0.03510884353741428,
    "tier": "C",
    "sample": 1022,
    "total_games": 101727,
@@ -2056,7 +2056,7 @@
   {
    "id": "DA_Artifact_NavoriFlickerblade",
    "avg_rank": 4.893,
-   "avg_rank_delta": 0.18710884353741797,
+   "avg_rank_delta": 0.18710884353741442,
    "tier": "C",
    "sample": 940,
    "total_games": 101727,
@@ -2068,7 +2068,7 @@
   {
    "id": "DA_ZekesHerald",
    "avg_rank": 4.891,
-   "avg_rank_delta": 0.1851088435374182,
+   "avg_rank_delta": 0.18510884353741464,
    "tier": "C",
    "sample": 934,
    "total_games": 101727,
@@ -2080,7 +2080,7 @@
   {
    "id": "DA_Artifact_Dawncore",
    "avg_rank": 4.903,
-   "avg_rank_delta": 0.19710884353741775,
+   "avg_rank_delta": 0.1971088435374142,
    "tier": "C",
    "sample": 893,
    "total_games": 101727,
@@ -2092,7 +2092,7 @@
   {
    "id": "DA_GargoyleStoneplate_Radiant",
    "avg_rank": 4.699,
-   "avg_rank_delta": -0.006891156462581982,
+   "avg_rank_delta": -0.006891156462585535,
    "tier": "C",
    "sample": 873,
    "total_games": 101727,
@@ -2104,7 +2104,7 @@
   {
    "id": "DA_JeweledGauntletRadiant",
    "avg_rank": 4.571,
-   "avg_rank_delta": -0.1348911564625821,
+   "avg_rank_delta": -0.13489115646258565,
    "tier": "C",
    "sample": 840,
    "total_games": 101727,
@@ -2116,7 +2116,7 @@
   {
    "id": "DA_Artifact_Manazane",
    "avg_rank": 4.919,
-   "avg_rank_delta": 0.21310884353741777,
+   "avg_rank_delta": 0.21310884353741422,
    "tier": "C",
    "sample": 836,
    "total_games": 101727,
@@ -2128,7 +2128,7 @@
   {
    "id": "DA_ZZRotPortal",
    "avg_rank": 4.686,
-   "avg_rank_delta": -0.019891156462581883,
+   "avg_rank_delta": -0.019891156462585435,
    "tier": "C",
    "sample": 805,
    "total_games": 101727,
@@ -2140,7 +2140,7 @@
   {
    "id": "DA_InfinityEdgeRadiant",
    "avg_rank": 4.352,
-   "avg_rank_delta": -0.3538911564625815,
+   "avg_rank_delta": -0.35389115646258507,
    "tier": "B",
    "sample": 798,
    "total_games": 101727,
@@ -2152,7 +2152,7 @@
   {
    "id": "DA_Heavenscale19_HeavenlyPrayer",
    "avg_rank": 3.686,
-   "avg_rank_delta": -1.0198911564625819,
+   "avg_rank_delta": -1.0198911564625854,
    "tier": "S",
    "sample": 780,
    "total_games": 101727,
@@ -2164,7 +2164,7 @@
   {
    "id": "DA_Artifact_InfinityForce",
    "avg_rank": 4.516,
-   "avg_rank_delta": -0.1898911564625818,
+   "avg_rank_delta": -0.18989115646258536,
    "tier": "C",
    "sample": 777,
    "total_games": 101727,
@@ -2176,7 +2176,7 @@
   {
    "id": "DA_Artifact_TheIndomitable",
    "avg_rank": 4.588,
-   "avg_rank_delta": -0.11789115646258175,
+   "avg_rank_delta": -0.1178911564625853,
    "tier": "C",
    "sample": 765,
    "total_games": 101727,
@@ -2188,7 +2188,7 @@
   {
    "id": "DA_WarmogsArmorRadiant",
    "avg_rank": 4.578,
-   "avg_rank_delta": -0.12789115646258153,
+   "avg_rank_delta": -0.1278911564625851,
    "tier": "C",
    "sample": 758,
    "total_games": 101727,
@@ -2200,7 +2200,7 @@
   {
    "id": "DA_BlueBuffRadiant",
    "avg_rank": 4.385,
-   "avg_rank_delta": -0.32089115646258204,
+   "avg_rank_delta": -0.3208911564625856,
    "tier": "B",
    "sample": 732,
    "total_games": 101727,
@@ -2212,7 +2212,7 @@
   {
    "id": "DA_Artifact_SeekersArmguard",
    "avg_rank": 4.86,
-   "avg_rank_delta": 0.1541088435374185,
+   "avg_rank_delta": 0.15410884353741494,
    "tier": "C",
    "sample": 672,
    "total_games": 101727,
@@ -2224,7 +2224,7 @@
   {
    "id": "DA_HandOfJusticeRadiant",
    "avg_rank": 4.347,
-   "avg_rank_delta": -0.3588911564625814,
+   "avg_rank_delta": -0.35889115646258496,
    "tier": "B",
    "sample": 669,
    "total_games": 101727,
@@ -2236,7 +2236,7 @@
   {
    "id": "DA_Artifact_LightshieldCrest",
    "avg_rank": 4.522,
-   "avg_rank_delta": -0.18389115646258158,
+   "avg_rank_delta": -0.18389115646258514,
    "tier": "C",
    "sample": 663,
    "total_games": 101727,
@@ -2248,7 +2248,7 @@
   {
    "id": "DA_Artifact_BlightingJewel",
    "avg_rank": 4.729,
-   "avg_rank_delta": 0.023108843537418267,
+   "avg_rank_delta": 0.023108843537414714,
    "tier": "C",
    "sample": 628,
    "total_games": 101727,
@@ -2260,7 +2260,7 @@
   {
    "id": "DA_RabadonsDeathcap_Radiant",
    "avg_rank": 4.402,
-   "avg_rank_delta": -0.3038911564625817,
+   "avg_rank_delta": -0.30389115646258524,
    "tier": "B",
    "sample": 599,
    "total_games": 101727,
@@ -2272,7 +2272,7 @@
   {
    "id": "DA_SpiritVisage_Radiant",
    "avg_rank": 4.47,
-   "avg_rank_delta": -0.23589115646258207,
+   "avg_rank_delta": -0.23589115646258563,
    "tier": "C",
    "sample": 598,
    "total_games": 101727,
@@ -2284,7 +2284,7 @@
   {
    "id": "DA_Artifact_DeathsDefiance",
    "avg_rank": 4.807,
-   "avg_rank_delta": 0.10110884353741856,
+   "avg_rank_delta": 0.101108843537415,
    "tier": "C",
    "sample": 590,
    "total_games": 101727,
@@ -2296,7 +2296,7 @@
   {
    "id": "DA_Artifact_AegisOfDawn",
    "avg_rank": 4.854,
-   "avg_rank_delta": 0.14810884353741827,
+   "avg_rank_delta": 0.1481088435374147,
    "tier": "C",
    "sample": 583,
    "total_games": 101727,
@@ -2308,7 +2308,7 @@
   {
    "id": "DA_GiantSlayer_Radiant",
    "avg_rank": 4.193,
-   "avg_rank_delta": -0.5128911564625822,
+   "avg_rank_delta": -0.5128911564625858,
    "tier": "B",
    "sample": 580,
    "total_games": 101727,
@@ -2320,7 +2320,7 @@
   {
    "id": "DA_Artifact_Mittens",
    "avg_rank": 4.813,
-   "avg_rank_delta": 0.1071088435374179,
+   "avg_rank_delta": 0.10710884353741434,
    "tier": "C",
    "sample": 536,
    "total_games": 101727,
@@ -2332,7 +2332,7 @@
   {
    "id": "DA_SpearOfShojinRadiant",
    "avg_rank": 4.375,
-   "avg_rank_delta": -0.3308911564625818,
+   "avg_rank_delta": -0.3308911564625854,
    "tier": "B",
    "sample": 523,
    "total_games": 101727,

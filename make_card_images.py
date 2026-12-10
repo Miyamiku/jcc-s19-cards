@@ -25,6 +25,10 @@ CHROME = [
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    "/opt/chrome-linux/chrome",
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
 ]
 
 ROWS, COLS = 4, 7
@@ -63,6 +67,16 @@ def unit(ch):
         "cost": int(ch.get("price") or 1),
         "range": int(ch.get("attackRange") or 1),
     }
+
+
+def star_html(n, size=8):
+    """n 颗星，实心表示已达星级。"""
+    if not n:
+        return ""
+    out = ['<span class="stars" style="--s:%dpx">' % size]
+    for i in range(3):
+        out.append('<i class="%s"></i>' % ("on" if i < n else "off"))
+    return "".join(out) + "</span>"
 
 
 def board_from(final_pos, by_id, by_key):
@@ -141,12 +155,14 @@ def equip_icons(keys, eq_by_key):
 
 
 def comp_name(main_traits, carry_name, traits_map):
-    names = []
+    items = []
     for t in main_traits or []:
         tr = traits_map.get(t.get("trait_id")) or {}
         if tr.get("name"):
-            names.append(tr["name"])
-    head = " / ".join(names[:5])
+            items.append((int(t.get("chess_num") or 0), tr["name"]))
+    items.sort(key=lambda x: -x[0])
+    names = [n for _, n in items[:2]]
+    head = " / ".join(names)
     return f"{head} · {carry_name}" if head else carry_name
 
 
@@ -250,6 +266,14 @@ def prepare():
             auto_board = True
             main_board = auto_layout(own_units, carry_ch["displayName"])
 
+        # 星级标注：3 星占比 >= 15% 的棋子标 ★★★（与热门阵容图口径一致）
+        star_map = {k["name"]: 3 for k in keys if k["s3"] >= 0.15}
+        for u in main_board:
+            u["star"] = star_map.get(u["name"], 0)
+        for v in variants:
+            for u in v["board"]:
+                u["star"] = star_map.get(u["name"], 0)
+
         carry_name = carry_ch["displayName"]
         comps.append({
             "name": comp_name(rk.get("main_traits"), carry_name, traits),
@@ -280,6 +304,24 @@ def prepare():
 
     comps = [c for c in comps if c["useNum"] >= 20]
     comps.sort(key=lambda c: c["score"])
+    # ---- 兜底补全：官方详情接口对部分阵容没返回数据 ----
+    from collections import Counter
+    aug_cnt = Counter()
+    aug_info = {}
+    for c in comps:
+        for a in c.get("augments") or []:
+            aug_cnt[a["name"]] += 1
+            aug_info.setdefault(a["name"], a)
+    top_augs = [aug_info[n] for n, _ in aug_cnt.most_common(5)]
+    for c in comps:
+        if not c.get("keys"):
+            top = sorted(c["board"], key=lambda u: -int(u.get("cost") or 1))[:4]
+            c["keys"] = [{"name": u["name"], "img": u["img"], "s2": 1.0,
+                          "s3": 0.0, "avg": 0.0} for u in top]
+            c["keysInferred"] = True
+        if not c.get("augments") and top_augs:
+            c["augments"] = top_augs
+            c["augmentsInferred"] = True
     return comps, raw
 
 
@@ -315,9 +357,10 @@ body{background:var(--bg);color:var(--ink);
 .ttl{flex:1;min-width:0}
 .ttl .nm{font-size:17px;font-weight:680;line-height:1.35}
 .ttl .mt{color:var(--ink-3);font-size:12px;margin-top:3px}
-.face{flex:none;width:50px;height:50px;border-radius:13px;overflow:hidden;
-  border:2px solid var(--accent);background:#f7dfe4}
-.face img{width:100%;height:100%;object-fit:cover;display:block}
+.roster{flex:none;display:flex;flex-wrap:nowrap;gap:4px;justify-content:flex-end}
+.roster .u{width:40px;height:40px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#f7dfe4}
+.roster .u.main{border-color:var(--accent)}
+.roster .u img{width:100%;height:100%;object-fit:cover;display:block}
 .traits{display:flex;flex-wrap:wrap;gap:6px}
 .tr{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 5px;
   border:1px solid var(--line);border-radius:999px;background:#fdeef1;font-size:12px}
@@ -351,6 +394,12 @@ body{background:var(--bg);color:var(--ink);
   background:linear-gradient(to top,rgba(40,20,26,.8),rgba(40,20,26,0))}
 .board .unit .tag{position:absolute;left:0;right:0;bottom:5px;text-align:center;
   font-size:10px;line-height:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.stars{position:absolute;left:0;right:0;top:2px;display:flex;justify-content:center;gap:1px;
+  z-index:3;pointer-events:none}
+.stars i{display:block;width:var(--s);height:var(--s);clip-path:polygon(
+  50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.stars i.on{background:#ffd24a}
+.stars i.off{background:rgba(255,255,255,.45)}
 .front{position:absolute;right:12px;top:8px;font-size:11px;color:var(--ink-3)}
 .back{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--ink-3)}
 
@@ -422,9 +471,10 @@ def board_html(cells, w=HEX_W, h=HEX_H, gap=HEX_GAP, main=None, labels=True, pad
         x = u["col"] * (w + gap) + ((w + gap) / 2 if u["row"] % 2 else 0) + pad
         cls = "unit c%d" % u["cost"] + (" main" if main and u["name"] == main else "")
         tag = ('<span class="shade"></span><span class="tag">%s</span>' % u["name"]) if labels else ""
+        star = star_html(u.get("star"), 8 if w >= 40 else 5)
         html += ('<div class="%s" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx">'
-                 '<img src="%s" alt="">%s</div>'
-                 % (cls, x, u["row"] * pitch_y + pad, w, h, u["img"], tag))
+                 '<img src="%s" alt="">%s%s</div>'
+                 % (cls, x, u["row"] * pitch_y + pad, w, h, u["img"], tag, star))
     return html + "</div>"
 
 
@@ -438,13 +488,17 @@ def chips(traits):
 
 def eq_row(who, items):
     if not items:
-        return '<div class="eq"><span class="who">%s</span><span class="none">—</span></div>' % who
+        return '<div class="eq"><span class="who">%s</span><span class="none">数据源无装备统计</span></div>' % who
     icons = "".join('<img src="%s" alt="%s" title="%s">' % (x["img"], x["name"], x["name"])
                     for x in items)
     return '<div class="eq"><span class="who">%s</span><span class="its">%s</span></div>' % (who, icons)
 
 
 def detail_card(c, idx):
+    roster_html = "".join(
+        '<span class="u%s"><img src="%s" alt="%s"></span>'
+        % (" main" if u["name"] == c["carry"] else "", u["img"], u["name"])
+        for u in c["board"])
     dcls = "up" if c["delta"] < 0 else "dn"
     stats = (
         '<div class="stats">'
@@ -467,8 +521,11 @@ def detail_card(c, idx):
     if c["assistName"]:
         equips += eq_row("副C " + c["assistName"], c["equipAssist"])
     if c["secondName"]:
-        equips += eq_row("副C " + c["secondName"], c["equipSecond"])
+        equips += eq_row("副C2 " + c["secondName"], c["equipSecond"])
     equips += "</div>"
+    if c.get("equipFallback"):
+        equips += ('<div style="font-size:12px;color:#b08d97;margin-top:6px;'
+                   'padding-left:2px">* 装备为同棋子跨阵容统计（本阵容样本无装备数据）</div>')
 
     vars_html = ""
     if c["variants"]:
@@ -495,9 +552,13 @@ def detail_card(c, idx):
     if c["keys"]:
         ks = "".join(
             '<div class="key"><img src="%s" alt=""><div><div class="kn">%s</div>'
-            '<div class="ks">2星 %.0f%%　3星 %.0f%%</div></div></div>'
-            % (k["img"], k["name"], k["s2"] * 100, k["s3"] * 100) for k in c["keys"])
-        keys = '<div class="sec">关键棋子星级</div><div class="keys">%s</div>' % ks
+            '<div class="ks">%s</div></div></div>'
+            % (k["img"], k["name"],
+               "按费用推荐" if c.get("keysInferred")
+               else "2星 %.0f%%　3星 %.0f%%" % (k["s2"] * 100, k["s3"] * 100))
+            for k in c["keys"])
+        keys = ('<div class="sec">关键棋子星级%s</div><div class="keys">%s</div>'
+                % (' <em>官方无星级数据</em>' if c.get("keysInferred") else "", ks))
 
     augs = ""
     if c["augments"]:
@@ -506,22 +567,29 @@ def detail_card(c, idx):
             '<div class="aa">均名 %.2f</div></div></div>'
             % ('<img src="%s" alt="">' % a["img"] if a.get("img") else "",
                a["name"], a["avg"]) for a in c["augments"])
-        augs = '<div class="sec">推荐强化符文</div><div class="augs">%s</div>' % ags
+        if c.get("augSource"):
+            _note = " <em>%s</em>" % c["augSource"]
+        elif c.get("augmentsInferred"):
+            _note = " <em>跨阵容通用</em>"
+        else:
+            _note = ""
+        augs = ('<div class="sec">推荐强化符文%s</div><div class="augs">%s</div>'
+                % (_note, ags))
 
     return (
         '<article class="card">'
         '<div class="chead"><div class="tier %s">%s</div>'
         '<div class="ttl"><div class="nm">%s</div>'
         '<div class="mt">%s　·　成型 %d 级　·　第 %d 位</div></div>'
-        '<div class="face"><img src="%s" alt=""></div></div>'
+        '<div class="roster">%s</div></div>'
         '%s%s'
         '<div class="sec">成型站位 <em>%s</em></div>%s'
         '<div class="sec">核心装备</div>%s'
         '%s%s%s'
         '</article>'
     ) % (c["tier"], c["tier"] or "·", c["name"], c["tag"], c["finalLevel"], idx + 1,
-         c["carryImg"], chips(c["traits"]), stats,
-         "官方推荐站位" if not c.get("autoBoard") else "示意站位（官方暂无数据）",
+         roster_html, chips(c["traits"]), stats,
+         "官方推荐站位" if not c.get("autoBoard") else "示意站位 · 按射程自动排布",
          board_html(c["board"], main=c["carry"]), equips, vars_html, keys, augs)
 
 
@@ -585,10 +653,12 @@ def find_chrome():
 
 
 def shoot(html_path, png_path, width, height):
+    extra = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-crashpad"] \
+        if "/" == str(html_path)[0] or Path("/opt/chrome-linux/chrome").exists() else []
     subprocess.run(
         [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
          "--force-device-scale-factor=2", "--window-size=%d,%d" % (width, height),
-         "--virtual-time-budget=15000", "--screenshot=%s" % png_path, html_path.as_uri()],
+         "--virtual-time-budget=15000", "--screenshot=%s" % png_path, html_path.as_uri()] + extra,
         capture_output=True, timeout=240)
     if not png_path.exists():
         raise RuntimeError("截图失败 %s" % png_path)
@@ -631,7 +701,7 @@ def render_overview(comps, png, title, sub, foot, emph="avg", width=1120,
     return png
 
 
-def render_detail(c, idx, out, foot, width=760):
+def render_detail(c, idx, out, foot, width=840):
     """渲染单张详细阵容图并截图。"""
     TMP.mkdir(exist_ok=True)
     body = '<div class="sheet">%s<div class="foot">%s</div></div>' % (
