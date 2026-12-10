@@ -27,3 +27,6 @@ cards/
 
 # fetch log
 daily_fetch.log
+
+# 助手/IDE 专用配置（不属于项目本身）
+.workbuddy/
