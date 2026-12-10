@@ -5,6 +5,13 @@
 
 ## 快速开始
 
+首次克隆后，在项目目录运行以下命令安装依赖并获取国服详情。仓库自带的外服快照可直接用 `python tft.py list --foreign` 查询。
+
+```bash
+python -m pip install -r requirements.txt
+python fetch_detail.py 35
+```
+
 ```bash
 python tft.py winrate          # 胜率榜一图流
 python tft.py hot --n 12       # 热门阵容一图流（12 套）
@@ -46,7 +53,7 @@ python daily_fetch.py                # 前台常驻模式（无计划任务权�
 | 指令 | 产出 | 说明 |
 |---|---|---|
 | `winrate` | `胜率榜_S19.png` | 按登顶率排序，带外服对比列 |
-| `hot` | `热门阵容图_S19.png` | 双服合并，每套含站位/装备/星级/符文 |
+| `hot` | 单页为 `热门阵容图_S19.png`，多页带 `_p1`、`_p2` 等后缀 | 默认每页 6 套，使用 `--per` 调整 |
 | `detail` | `cards/NN_阵容名.png` | 单套详细图，含过渡变阵 |
 | `random` | `cards/NN_阵容名.png` | 从登场率前 12 里随机 |
 

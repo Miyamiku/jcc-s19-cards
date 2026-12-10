@@ -77,16 +77,16 @@ def _alias_kw(kw):
 
 def _comps_all():
     """国服 + 外服合并阵容池（外服带 _foreign/_fidx 标记）。"""
-    comps, raw = _comps()
+    comps, raw = _comps() if (BASE / M.OFFICIAL_DETAIL).is_file() else ([], {})
     try:
         import make_foreign_images as F
-        fc = F.build_comps()
+        fc = F.build_comps(comps)
         for i, c in enumerate(fc):
             c["_foreign"] = True
             c["_fidx"] = i
         comps = comps + fc
-    except Exception:
-        pass
+    except FileNotFoundError as exc:
+        print(f"缺少外服数据文件：{exc.filename}", file=sys.stderr)
     return comps, raw
 
 
@@ -115,6 +115,9 @@ def _wilson_lower(wins, n, z=1.96):
 def cmd_winrate(args):
     min_n = _arg(args, "--min", 50)
     comps, raw = _comps()
+    if not comps:
+        print("没有可用的国服阵容，请先运行 python fetch_detail.py 35")
+        return None
     date = raw.get("date", "")
 
     # 接入外服数据：tactics.tools Diamond+ 按棋子集合匹配，Jaccard ≥ 0.6 才对比
@@ -123,17 +126,17 @@ def cmd_winrate(args):
     for c in comps:
         c["_units"] = {u["name"] for u in c["board"]}
     H.merge(comps, foreign)
-    n_fo = sum(1 for c in comps if c.get("foreign"))
 
     pool = [c for c in comps if c["useNum"] >= min_n]
     if not pool:
-        print(f"没有样本 ≥ {min_n} 局的阵容，请调低 --min（当前最少的样本 "
-              f"{min(c['useNum'] for c in comps)} 局）")
+        print(f"没有样本 ≥ {min_n} 局的阵容，请调低 --min（当前最大样本 "
+              f"{max(c['useNum'] for c in comps)} 局）")
         return None
     for c in pool:
         c["_lb"] = _wilson_lower(c["win"] * c["useNum"], c["useNum"])
     ranked = sorted(pool, key=lambda c: (-c["_lb"], c["avg"]))
     top = ranked[:20]
+    n_fo = sum(1 for c in top if c.get("foreign"))
     png = BASE / "胜率榜_S19.png"
     patch = rank["comps"]["patch"]
     total = rank["comps"]["total_games"]
@@ -296,6 +299,9 @@ def cmd_random(args):
     date = raw.get("date", "")
     # 从热门（登场率前 12）里随机
     hot = sorted(comps, key=lambda c: (-c["useRate"], c["avg"]))[:12]
+    if not hot:
+        print("没有可用的国服阵容，请先运行 python fetch_detail.py 35")
+        return None
     c = random.choice(hot)
     out = _render_one(comps, c, date)
     print("随机阵容:", c["name"])
@@ -313,6 +319,8 @@ def cmd_list(args):
     dom = [c for c in comps if not c.get("_foreign")]
     fo = [c for c in comps if c.get("_foreign")]
     pool = fo if foreign else dom
+    if not pool and not foreign:
+        print("没有可用的国服阵容，请先运行 python fetch_detail.py 35")
     for i, c in enumerate(pool):
         tag = "[外服] " if c.get("_foreign") else ""
         print("%2d. %s%-46s 评级 %-2s 均名 %.2f 登顶 %.1f%% 登场 %.1f%%"
@@ -333,9 +341,8 @@ FETCH_STEPS = [
 
 
 def cmd_refresh(args):
-    """依次重抓全部数据源。任一步失败即停止，不覆盖已有旧数据。"""
+    """依次重抓全部数据源，返回抓取及所请求的出图步骤是否成功。"""
     limit = _arg(args, "--limit", 35)
-    ok = True
     for script, desc in FETCH_STEPS:
         print(f"\n=== {desc} ({script}) ===", flush=True)
         cmd = [sys.executable, str(BASE / script)]
@@ -343,17 +350,14 @@ def cmd_refresh(args):
             cmd.append(str(limit))
         r = subprocess.run(cmd, cwd=str(BASE))
         if r.returncode != 0:
-            print(f"!! {script} 失败（退出码 {r.returncode}），已停止刷新，"
-                  f"旧数据保持不变")
-            ok = False
-            break
-    if not ok:
-        return None
+            print(f"!! {script} 失败（退出码 {r.returncode}），已停止刷新")
+            return False
     print("\n数据刷新完成")
     if "--images" in args:
         print("\n=== 重出图片 ===")
-        cmd_winrate([])
-        cmd_hot(["--n", "12"])
+        winrate = cmd_winrate([])
+        hot = cmd_hot(["--n", "12"])
+        return bool(winrate and hot)
     return True
 
 
@@ -684,15 +688,10 @@ def cmd_pic(args):
         print(f"没找到「{kw}」的卡片，试试：国风 / 霞 / 无尽之刃")
         return None
 
-    TMP = BASE / "_tmp_html"
-    TMP.mkdir(exist_ok=True)
     outdir = BASE / "cards_info"
     outdir.mkdir(exist_ok=True)
-    html = TMP / ("info_%s.html" % M.safe(name))
-    html.write_text(_card_page(body), encoding="utf-8")
     out = outdir / ("%s.png" % M.safe(name))
-    M.shoot(html, out, 820, 1500)
-    M.trim(out)
+    M.render_png(_card_page(body), out, 820, 1500)
     print("效果图:", out)
     return out
 
@@ -1058,7 +1057,14 @@ def main():
     if len(sys.argv) < 2 or sys.argv[1] not in CMDS:
         print(__doc__)
         return
-    CMDS[sys.argv[1]](sys.argv[2:])
+    try:
+        result = CMDS[sys.argv[1]](sys.argv[2:])
+    except FileNotFoundError as exc:
+        if exc.filename != str(BASE / M.OFFICIAL_DETAIL):
+            raise
+        sys.exit("缺少国服阵容数据，请先运行 python fetch_detail.py 35")
+    if result is False:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

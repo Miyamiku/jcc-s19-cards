@@ -12,13 +12,14 @@ from __future__ import annotations
 
 import json
 import subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "cards"
-TMP = BASE / "_tmp_html"
+OFFICIAL_DETAIL = "qq_official_s19_detail.json"
 CHAMP = "https://game.gtimg.cn/images/lol/act/img/tft/champions/"
 CHROME = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -168,7 +169,7 @@ def comp_name(main_traits, carry_name, traits_map):
 
 def prepare():
     by_id, by_key, traits, eq_by_key, hex_by_key = build_maps()
-    raw = load("qq_official_s19_detail.json")
+    raw = load(OFFICIAL_DETAIL)
 
     comps = []
     for r in raw["comps"]:
@@ -655,27 +656,42 @@ def find_chrome():
 def shoot(html_path, png_path, width, height):
     extra = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-crashpad"] \
         if "/" == str(html_path)[0] or Path("/opt/chrome-linux/chrome").exists() else []
-    subprocess.run(
-        [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
-         "--force-device-scale-factor=2", "--window-size=%d,%d" % (width, height),
-         "--virtual-time-budget=15000", "--screenshot=%s" % png_path, html_path.as_uri()] + extra,
-        capture_output=True, timeout=240)
+    with TemporaryDirectory(dir=png_path.parent, ignore_cleanup_errors=True) as profile:
+        subprocess.run(
+            [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+             f"--user-data-dir={profile}", "--force-device-scale-factor=2",
+             "--window-size=%d,%d" % (width, height), "--virtual-time-budget=15000",
+             "--screenshot=%s" % png_path, html_path.as_uri()] + extra,
+            capture_output=True, timeout=240, check=True)
     if not png_path.exists():
         raise RuntimeError("截图失败 %s" % png_path)
 
 
 def trim(png_path):
-    im = Image.open(png_path).convert("RGB")
-    bg = im.getpixel((2, 2))
+    with Image.open(png_path) as source:
+        im = source.convert("RGB")
     w, h = im.size
-    px = im.load()
-    bottom = h
-    for y in range(h - 1, -1, -1):
-        if any(sum(abs(px[x, y][i] - bg[i]) for i in range(3)) > 12 for x in range(0, w, 7)):
-            bottom = min(h, y + 1 + 10)
-            break
-    if bottom < h:
-        im.crop((0, 0, w, bottom)).save(png_path)
+    # Pillow 按像素中心变换；此偏移精确抽取原图的 0、7、14… 列。
+    sample = im.transform(((w + 6) // 7, h), Image.Transform.AFFINE,
+                          (7, 0, -3, 0, 1, 0), Image.Resampling.NEAREST)
+    bg = Image.new("RGB", sample.size, im.getpixel((2, 2)))
+    red, green, blue = ImageChops.difference(sample, bg).split()
+    delta = ImageChops.add(ImageChops.add(red, green), blue)
+    bounds = delta.point(lambda v: 255 if v > 12 else 0).getbbox()
+    if bounds and bounds[3] + 10 < h:
+        im.crop((0, 0, w, bounds[3] + 10)).save(png_path)
+
+
+def render_png(html, out, width, height):
+    """每次独立截图，裁边成功后再替换目标图片。"""
+    with TemporaryDirectory(dir=out.parent) as tmp:
+        hp = Path(tmp) / "card.html"
+        png = Path(tmp) / "card.png"
+        hp.write_text(html, encoding="utf-8")
+        shoot(hp, png, width, height)
+        trim(png)
+        png.replace(out)
+    return out
 
 
 def safe(s):
@@ -687,38 +703,25 @@ def safe(s):
 def render_overview(comps, png, title, sub, foot, emph="avg", width=1120,
                     foreign=False):
     """渲染一图流表格并截图。foreign=True 时带外服对比列（需更宽画布）。"""
-    TMP.mkdir(exist_ok=True)
     if foreign:
         width = 1320
     head = ('<div class="head"><h1>%s</h1><div class="sub">%s</div></div>' % (title, sub))
     body = '<div class="sheet">%s%s<div class="foot">%s</div></div>' % (
         head, overview_table(comps, emph, foreign), foot)
-    hp = TMP / "overview.html"
-    hp.write_text(page(body, width), encoding="utf-8")
-    shoot(hp, png, width, 7000)
-    trim(png)
-    hp.unlink()
-    return png
+    return render_png(page(body, width), png, width, 7000)
 
 
 def render_detail(c, idx, out, foot, width=840):
     """渲染单张详细阵容图并截图。"""
-    TMP.mkdir(exist_ok=True)
     body = '<div class="sheet">%s<div class="foot">%s</div></div>' % (
         detail_card(c, idx), foot)
-    hp = TMP / ("card_%s.html" % safe(c["name"]))
-    hp.write_text(page(body, width), encoding="utf-8")
-    shoot(hp, out, width, 2600)
-    trim(out)
-    hp.unlink()
-    return out
+    return render_png(page(body, width), out, width, 2600)
 
 
 def main():
     comps, raw = prepare()
     print("可用阵容:", len(comps))
     OUT.mkdir(parents=True, exist_ok=True)
-    TMP.mkdir(exist_ok=True)
 
     date = raw.get("date", "")
     foot = ("数据来源：腾讯官方云顶之弈主题站阵容榜（国服）· 样本日期 %s。"
@@ -735,11 +738,6 @@ def main():
     for i, c in enumerate(comps):
         render_detail(c, i, OUT / ("%02d_%s.png" % (i + 1, safe(c["name"]))), foot)
     print("详细阵容图:", len(comps), "张 ->", OUT)
-
-    if TMP.exists():
-        for f in TMP.glob("*.html"):
-            f.unlink()
-        TMP.rmdir()
 
 
 if __name__ == "__main__":

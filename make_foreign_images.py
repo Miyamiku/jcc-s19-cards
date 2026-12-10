@@ -13,13 +13,13 @@ sys.path.insert(0, str(BASE))
 import make_card_images as M
 
 OUT = BASE / "cards_foreign"
-OUT.mkdir(exist_ok=True)
 
 RANK_NAMES = {0: "Master+", 1: "Diamond+", 2: "Emerald+", 3: "Platinum+"}
 
 
 def load_tt():
-    return json.load(open(BASE / "sources" / "tactics_tools.json", encoding="utf-8"))
+    with (BASE / "sources" / "tactics_tools.json").open(encoding="utf-8") as f:
+        return json.load(f)
 
 
 def short_name(name, carry):
@@ -29,9 +29,10 @@ def short_name(name, carry):
     return (" / ".join(parts[:2]) + " · " + carry) if parts else carry
 
 
-def build_comps():
+def build_comps(off_comps=None):
     tt = load_tt()
-    off_comps, _ = M.prepare()
+    if off_comps is None:
+        off_comps = M.prepare()[0] if (BASE / M.OFFICIAL_DETAIL).is_file() else []
     off_idx = [(set(u["name"] for u in c["board"]), c) for c in off_comps]
 
     def match_off(units):
@@ -189,6 +190,7 @@ def build_comps():
 
 
 def main():
+    OUT.mkdir(exist_ok=True)
     comps = build_comps()
     print(f"外服阵容（去重后）: {len(comps)} 套")
     foot = "数据来源：tactics.tools（外服，Master+~Platinum+ 四档去重）。站位为按射程自动排布的示意站位，仅供参考。"

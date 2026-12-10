@@ -17,7 +17,6 @@ from pathlib import Path
 import make_card_images as M
 
 BASE = Path(__file__).resolve().parent
-TMP = BASE / "_tmp_hot"
 OUT = BASE / "热门阵容图_S19.png"
 
 CHAMP = M.CHAMP
@@ -735,7 +734,7 @@ def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图", pe
     official, raw = official_pool(by_key)
     foreign, rank = foreign_pool(by_id, by_key)
     extra = merge(official, foreign)
-    n_extra = max(2, round(n_total / 4))
+    n_extra = min(n_total - 1, max(2, round(n_total / 4)), len(extra))
     n_cn = max(1, n_total - n_extra)
     cn, ex = pick_hot(official, foreign, extra, n_cn=n_cn, n_extra=n_extra)
 
@@ -791,7 +790,6 @@ def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图", pe
     pages = [cards[i:i + per_page] for i in range(0, len(cards), per_page)] or [[]]
     total_pages = len(pages)
 
-    TMP.mkdir(exist_ok=True)
     W = 1720
     results = []
     for pi, page_cards in enumerate(pages, 1):
@@ -799,20 +797,14 @@ def build_hot(n_total=12, out=None, title="云顶之弈 S19 热门阵容图", pe
         head = head_tpl % (ptitle, date, len(cn), patch, f"{total:,}")
         body = '<div class="hotwrap">%s<div class="grid">%s</div>%s</div>' % (
             head, "".join(page_cards), foot)
-        hp = TMP / ("hot_%d.html" % pi)
-        hp.write_text(page(body, W), encoding="utf-8")
         if total_pages == 1:
             png = out
         else:
             png = out.with_name("%s_p%d%s" % (out.stem, pi, out.suffix))
-        M.shoot(hp, png, W, 2600 if total_pages > 1 else 4200)
-        M.trim(png)
+        M.render_png(page(body, W), png, W, 2600 if total_pages > 1 else 4200)
         results.append(png)
         print("输出:", png)
 
-    for f in TMP.glob("*.html"):
-        f.unlink()
-    TMP.rmdir()
     return results[0] if len(results) == 1 else results
 
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -164,6 +165,8 @@ def main() -> None:
         for tag, nm, why in dropped:
             print(f"  x {tag} {nm}: {why}")
     results = kept
+    if not results:
+        raise RuntimeError("本次没有有效阵容，未更新国服详情文件")
 
     out = {
         "source": "腾讯官方云顶之弈主题站",
@@ -173,7 +176,13 @@ def main() -> None:
         "comps": results,
     }
     path = BASE / "qq_official_s19_detail.json"
-    path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    with tempfile.NamedTemporaryFile(dir=BASE, delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        tmp.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
     print("输出:", path)
     empty = 0
     for r in results:

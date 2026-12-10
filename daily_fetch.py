@@ -45,7 +45,9 @@ def run_once() -> bool:
 
     log("开始每日抓取")
     try:
-        tft.cmd_refresh(["--images"])
+        if not tft.cmd_refresh(["--images"]):
+            log("每日抓取或出图失败，请检查上面的步骤输出")
+            return False
     except Exception as exc:
         log(f"!! 抓取异常: {exc!r}")
         return False
