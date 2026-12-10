@@ -14002,15 +14002,6 @@
       "win_rate": 0.3188
      },
      {
-      "id": "DA_IonicSpark19__2",
-      "name": "离子火花",
-      "level": 2,
-      "count": 184,
-      "avg_place": 4.31,
-      "top4_rate": 0.5163,
-      "win_rate": 0.1304
-     },
-     {
       "id": "DA_Hitmaker19__2",
       "name": "音乐制作人",
       "level": 2,
@@ -14018,6 +14009,15 @@
       "avg_place": 4.82,
       "top4_rate": 0.3913,
       "win_rate": 0.1467
+     },
+     {
+      "id": "DA_IonicSpark19__2",
+      "name": "离子火花",
+      "level": 2,
+      "count": 184,
+      "avg_place": 4.31,
+      "top4_rate": 0.5163,
+      "win_rate": 0.1304
      },
      {
       "id": "DA_Heavenscale19__2",

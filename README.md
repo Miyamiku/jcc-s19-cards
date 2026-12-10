@@ -15,6 +15,25 @@ python tft.py status           # 查看本地数据新鲜度
 python tft.py refresh --images # 重抓全部数据源并重出图片
 ```
 
+## 每日自动抓取
+
+定时逻辑在项目代码里（`daily_fetch.py`），不依赖任何外部平台。
+
+```bash
+python daily_fetch.py --install      # 注册为 Windows 计划任务，每天 12:00 执行
+python daily_fetch.py --status       # 查看计划任务状态与下次运行时间
+python daily_fetch.py --uninstall    # 移除计划任务
+python daily_fetch.py --once         # 立即执行一次（计划任务调用的就是这条）
+python daily_fetch.py --time 09:30 --install   # 改执行时刻
+python daily_fetch.py                # 前台常驻模式（无计划任务权限时用）
+```
+
+注册后电脑开机即自动运行，不需要保持终端打开。
+执行日志追加在 `daily_fetch.log`。
+
+实现说明：`--install` 用 PowerShell 的 `Register-ScheduledTask` 注册，
+不用 `schtasks.exe`（后者常被安全策略拦截）。
+
 ## 依赖
 
 - Python 3.10+（`from __future__ import annotations` + `X | None` 语法）
@@ -64,6 +83,7 @@ python tft.py refresh --images # 重抓全部数据源并重出图片
 
 ```
 tft.py                      统一入口（7 个子命令）
+daily_fetch.py              每日定时抓取（Windows 计划任务）
 make_card_images.py         一图流表格 + 单张详细图渲染
 make_hot_comp_image.py      热门阵容图（双服合并）
 fetch_tft_meta.py           抓官方阵容榜 + tactics.tools 页面

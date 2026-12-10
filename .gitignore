@@ -24,3 +24,6 @@ s19_teamplanner.json
 # 生成的图片产物
 *.png
 cards/
+
+# fetch log
+daily_fetch.log
