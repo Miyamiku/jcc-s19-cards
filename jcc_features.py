@@ -233,11 +233,15 @@ def _trait_names_of(idx: Index, unit_name: str) -> list[str]:
     row = idx.chess_by_name.get(unit_name)
     if not row:
         return []
-    ids = [row.get("species"), row.get("class")]
+    # species / class 可能是 "509|511" 复合值，需拆分后再与 checkId 比对
+    ids: list[str] = []
+    for i in (row.get("species"), row.get("class")):
+        if i and str(i) not in ("-1", "0"):
+            ids += [x for x in str(i).split("|") if x and x not in ("-1", "0")]
     names = []
     for tname, rows in idx.traits.items():
         for r in rows:
-            if str(r.get("checkId")) in [str(i) for i in ids if i]:
+            if str(r.get("checkId")) in ids:
                 names.append(tname)
                 break
     return names
@@ -279,7 +283,8 @@ def cmd_guide(idx: Index, kw: str) -> int:
         return 1
 
     name = (off or {}).get("name") or (dj or {}).get("name") or (vv or {}).get("name")
-    print(f"【{name}】金铲铲之战 S19 攻略")
+    title = name if name.startswith("【") else f"【{name}】"
+    print(f"{title} ｜ 金铲铲之战 S19 攻略")
 
     stats = idx.merge_stats(name)
     if stats.get("top4") is not None:
@@ -436,20 +441,9 @@ def _comp_traits(idx: Index, det: dict, units: list[dict]) -> list[str]:
 
 
 def cmd_detail(idx: Index, kw: str, out: str = "") -> int:
-    off = idx.find_official(kw)
-    if not off:
-        dj = idx.find_dataj(kw)
-        if dj:
-            print(f"官方阵容库没有「{kw}」，最接近的统计阵容是「{dj['name']}」，"
-                  f"但它没有官方站位/装备数据，暂时只能出胜率榜。")
-        else:
-            print(f"没找到「{kw}」，先 python jcc.py list 看阵容名")
-        return 1
-    safe = re.sub(r"[^\w\u4e00-\u9fa5]+", "_", off["name"])[:24]
-    path = Path(out or f"cards_jcc/{safe}.png")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    _render_comp(idx, off, path)
-    print(f"阵容图: {path.resolve()}")
+    """单阵容详细图：套用云顶详细卡模板（jcc_hot.build_detail）。"""
+    import jcc_hot
+    jcc_hot.build_detail(kw, out)
     return 0
 
 
@@ -462,44 +456,9 @@ def cmd_random(idx: Index) -> int:
 
 
 def cmd_hot(idx: Index, n: int = 12) -> int:
-    """按 dataj 前四率取热门，拼成每张 6 套的图。"""
-    ranked = sorted([c for c in idx.dataj if c.get("samples", 0) >= 150],
-                    key=lambda c: -(c.get("top4") or 0))[:n]
-    if not ranked:
-        print("没有足够的统计阵容，先 python jcc.py refresh")
-        return 1
-    pages = [ranked[i:i + 6] for i in range(0, len(ranked), 6)]
-    outs = []
-    for pi, page in enumerate(pages, 1):
-        cards = []
-        for c in page:
-            units = [{"id": "", "name": h["name"], "star": h.get("star") or 1,
-                      "carry": bool(h.get("carry")), "loc": "", "equips": []}
-                     for h in c.get("heroes", [])]
-            # 用名字找官方棋子 id
-            for u in units:
-                row = idx.chess_by_name.get(norm(u["name"]))
-                u["id"] = row.get("id") if row else ""
-            cards.append(
-                f'<div class="u"><div class="n" style="font-size:24px;color:#8e2451">'
-                f'{escape(c.get("name") or "")}</div>'
-                f'<div class="cost" style="font-size:20px">前四 {c.get("top4") or 0:.1f}% · '
-                f'登顶 {c.get("win") or 0:.1f}% · {c.get("samples") or 0:,} 局</div>'
-                f'<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px">'
-                + "".join(f'<img src="{escape(idx.unit_icon(u["id"]))}" style="width:56px;height:56px;'
-                          f'border-radius:10px;object-fit:cover">' for u in units if u["id"])
-                + '</div><div class="cost" style="margin-top:8px;font-size:18px">'
-                + escape("/".join((c.get("traits") or [])[:4])) + "</div></div>")
-        html = (f"<style>{CSS}</style><div class='card'><div class='head'>"
-                f"<h1>金铲铲之战 S19 · 热门阵容</h1>"
-                f"<div class='stats'>{pi}/{len(pages)}</div></div>"
-                f"<div style='display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px'>"
-                + "".join(cards) + "</div>"
-                f"<div class='foot'>按 dataj 前四率排序 · 样本≥150 局 · 数据仅供参考</div></div>")
-        out = Path(f"热门阵容图_金铲铲_p{pi}.png")
-        M.render_png(M.page(html, 1180), out, 1180, 2400)
-        outs.append(out)
-        print(f"热门阵容图: {out.resolve()}")
+    """热门阵容图：套用云顶模板（jcc_hot.py），每张 6 套。"""
+    import jcc_hot
+    jcc_hot.build_hot(n)
     return 0
 
 

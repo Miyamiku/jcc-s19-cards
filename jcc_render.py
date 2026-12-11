@@ -58,10 +58,13 @@ body{background:var(--bg);color:var(--ink);
 .ttl{flex:1;min-width:0}
 .ttl .nm{font-size:17px;font-weight:680;line-height:1.35}
 .ttl .mt{color:var(--ink-3);font-size:12px;margin-top:3px}
-.roster{flex:none;display:flex;flex-wrap:nowrap;gap:4px;justify-content:flex-end}
-.roster .u{width:40px;height:40px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#f7dfe4}
-.roster .u.main{border-color:var(--accent)}
-.roster .u img{width:100%;height:100%;object-fit:cover;display:block}
+.roster{flex:none;display:flex;flex-wrap:nowrap;gap:4px;justify-content:flex-end;align-items:flex-start}
+.roster .u{width:40px;flex:none;display:flex;flex-direction:column;gap:2px}
+.roster .u .im{width:40px;height:40px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#f7dfe4;display:block}
+.roster .u.main .im{border-color:var(--accent)}
+.roster .u .im img{width:100%;height:100%;object-fit:cover;display:block}
+.roster .u .nm{font-size:9px;color:var(--ink-2);text-align:center;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .traits{display:flex;flex-wrap:wrap;gap:6px}
 .tr{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 5px;
   border:1px solid var(--line);border-radius:999px;background:#fdeef1;font-size:12px}
