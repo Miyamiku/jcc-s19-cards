@@ -151,8 +151,22 @@ datatft.py                datatft 统计取数（失败抛 SourceUnavailable，�
 doctor.py                 连通性自检（逐源实探，换机器先跑）
 daily_fetch.py            每日定时抓取
 chess.js                  云顶 S19 棋子属性（仅属性对比用，其余云顶文件已清）
-sources/jcc/              全部数据快照
+sources/jcc/              全部数据快照（含 comp_diff / crosscheck 等产物）
 ```
+
+## 推不上去怎么办
+
+`git push` 报 `CONNECT tunnel failed, response 502` 或 `schannel: server closed abruptly`，
+通常是代理对 github.com 的长连接不稳，跟仓库无关。先换 TLS 后端再试：
+
+```bash
+git config http.sslBackend openssl
+git config http.version HTTP/1.1
+git push origin main
+```
+
+本仓库已写入这两条配置。仍然失败就重试几次——`curl https://github.com` 能返回 200 的间隙里
+`git push` 就能过；`api.github.com` 通不代表 `github.com` 通，两者是不同出口。
 
 ## 已知限制
 
