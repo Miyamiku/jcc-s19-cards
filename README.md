@@ -65,6 +65,7 @@ python jcc.py status              # 各源数据时间、规模、图片状态
 python jcc.py refresh             # 抓全部源 + 双源校验
 python jcc.py refresh --images    # 抓完顺便出图
 python jcc.py winrate --min 300   # 生成胜率榜，可调样本门槛
+python jcc.py winrate --top 10 --out 榜单.png   # 限制条数、指定输出文件名
 python jcc.py list                # 列出已入库阵容
 python jcc.py crosscheck          # 只跑双源交叉校验
 python jcc.py compare             # 云顶 vs 金铲铲 棋子属性差异
