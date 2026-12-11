@@ -1,0 +1,2894 @@
+{
+ "game": "金铲铲之战",
+ "season": "S20",
+ "source": "https://jccvvvip.com/comps",
+ "source_note": "jccvvvip 最强阵容推荐，数据在 __RQ_STATE__ 内；community-statistics 源自 dataj.cc，属二次整理，仅用于阵容码与打法参考，统计口径以 dataj / datatft 为准",
+ "fetched": "2026-12-11 12:59:14",
+ "counts": {
+  "community-statistics": 30,
+  "curated-guide": 14
+ },
+ "with_code": 22,
+ "comps": [
+  {
+   "id": "dataj-150",
+   "name": "琴女17",
+   "tier": "T0",
+   "type": "爵士乐",
+   "traits": [
+    "爵士乐",
+    "迅击鼓手",
+    "电子舞曲",
+    "护卫",
+    "经纪人",
+    "主唱",
+    "唱片大亨",
+    "迪斯科",
+    "哥特",
+    "音乐总监"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 2.56"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/150",
+   "rating": 5,
+   "carry": "娑娜",
+   "heroes": [
+    {
+     "name": "娑娜",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "蒙多医生",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蔚",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "泽丽",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "努努和威朗普",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "巴德",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "贾克斯",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#琴女17#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjc1NDM3NDI5",
+   "top4": 82.44,
+   "win": 44.01,
+   "useRate": 0.93,
+   "samples": 3297
+  },
+  {
+   "id": "dataj-132",
+   "name": "爵士金克丝",
+   "tier": "T0",
+   "type": "爵士乐",
+   "traits": [
+    "爵士乐",
+    "离子火花",
+    "安可",
+    "大触打击乐",
+    "法师",
+    "制作人",
+    "主唱",
+    "主宰",
+    "R&B"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.77"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/132",
+   "rating": 5,
+   "carry": "金克丝",
+   "heroes": [
+    {
+     "name": "金克丝",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "希瓦娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "悠米",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "布隆",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卢锡安",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "安妮",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#爵士金克丝#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4ODA5MjQx",
+   "top4": 66.9,
+   "win": 11.61,
+   "useRate": 0.62,
+   "samples": 2187
+  },
+  {
+   "id": "dataj-124",
+   "name": "高能流行",
+   "tier": "T0",
+   "type": "高能流行",
+   "traits": [
+    "高能流行",
+    "编舞师",
+    "法师",
+    "主唱",
+    "独立音乐人",
+    "合成器浪潮",
+    "马里亚奇",
+    "气氛大王"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 2.96"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/124",
+   "rating": 5,
+   "carry": "吉格斯",
+   "heroes": [
+    {
+     "name": "吉格斯",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "提莫",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "萨勒芬妮",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "可酷伯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奈德丽",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "崔丝塔娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "璐璐",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#高能流行#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4Njk4NDE4",
+   "top4": 81.3,
+   "win": 24.55,
+   "useRate": 0.42,
+   "samples": 1503
+  },
+  {
+   "id": "dataj-134",
+   "name": "编舞师阿狸",
+   "tier": "T0",
+   "type": "编舞师",
+   "traits": [
+    "编舞师",
+    "法师",
+    "护卫",
+    "爵士乐",
+    "舞者",
+    "主唱",
+    "合成器浪潮",
+    "心之钢",
+    "R&B"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.70"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/134",
+   "rating": 5,
+   "carry": "阿狸",
+   "heroes": [
+    {
+     "name": "阿狸",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "佛耶戈",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 65.02,
+   "win": 22.98,
+   "useRate": 0.41,
+   "samples": 1458
+  },
+  {
+   "id": "dataj-128",
+   "name": "赌德莱文",
+   "tier": "T0",
+   "type": "花式射手",
+   "traits": [
+    "花式射手",
+    "主宰",
+    "五杀乐队",
+    "大触打击乐",
+    "探戈"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.09"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/128",
+   "rating": 5,
+   "carry": "德莱文",
+   "heroes": [
+    {
+     "name": "德莱文",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "卡莎",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "布隆",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "崔斯特",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "约里克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "古拉加斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "纳尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奥拉夫",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#赌德莱文#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk5MTUyMjg3",
+   "top4": 77.63,
+   "win": 20.46,
+   "useRate": 0.37,
+   "samples": 1310
+  },
+  {
+   "id": "dataj-139",
+   "name": "离子火花",
+   "tier": "T0",
+   "type": "离子火花",
+   "traits": [
+    "离子火花",
+    "制作人",
+    "主唱",
+    "8比特",
+    "灵罗吉他"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.61"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/139",
+   "rating": 5,
+   "carry": "金克丝",
+   "heroes": [
+    {
+     "name": "金克丝",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "阿萝拉",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "格温",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "希瓦娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "厄运小姐",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "提伯斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "安妮",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "伊莉丝",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 70.52,
+   "win": 13.68,
+   "useRate": 0.2,
+   "samples": 709
+  },
+  {
+   "id": "dataj-131",
+   "name": "古典乐烬",
+   "tier": "T0",
+   "type": "古典乐",
+   "traits": [
+    "古典乐",
+    "爵士乐",
+    "安可",
+    "法师",
+    "护卫",
+    "主唱",
+    "心之钢",
+    "R&B"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.94"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/131",
+   "rating": 5,
+   "carry": "烬",
+   "heroes": [
+    {
+     "name": "烬",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "弗拉基米尔",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "锤石",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卢锡安",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "内瑟斯",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#古典乐烬#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk5MDM5ODc1",
+   "top4": 63.92,
+   "win": 8.04,
+   "useRate": 0.14,
+   "samples": 510
+  },
+  {
+   "id": "dataj-149",
+   "name": "国风95",
+   "tier": "T0",
+   "type": "国风",
+   "traits": [
+    "国风",
+    "经纪人",
+    "护卫",
+    "天才",
+    "音乐制作人",
+    "8比特",
+    "唱片大亨",
+    "节奏大师",
+    "乐风仙子",
+    "心之钢",
+    "R&B"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.42"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/149",
+   "rating": 5,
+   "carry": "霞",
+   "heroes": [
+    {
+     "name": "霞",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "李青",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "孙悟空",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "迦娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "芮尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蒙多医生",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "厄运小姐",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "拉露恩",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#国风95#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4NDY0NTIw",
+   "top4": 71.99,
+   "win": 18.26,
+   "useRate": 0.14,
+   "samples": 482
+  },
+  {
+   "id": "dataj-130",
+   "name": "天才玛尔扎哈",
+   "tier": "T0",
+   "type": "天才",
+   "traits": [
+    "天才",
+    "主宰",
+    "心之钢",
+    "一只怪乐团",
+    "作曲家"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.56"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/130",
+   "rating": 5,
+   "carry": "玛尔扎哈",
+   "heroes": [
+    {
+     "name": "玛尔扎哈",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "拉露恩",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "布隆",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "纳什男爵",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "拉克丝",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "妮蔻",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 68.67,
+   "win": 15.45,
+   "useRate": 0.13,
+   "samples": 466
+  },
+  {
+   "id": "dataj-151",
+   "name": "真实伤害",
+   "tier": "T0",
+   "type": "真实伤害",
+   "traits": [
+    "真实伤害",
+    "护卫",
+    "经纪人",
+    "舞者",
+    "音乐制作人",
+    "8比特",
+    "唱片大亨",
+    "说唱女王",
+    "心之钢"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.73"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/151",
+   "rating": 5,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "蒙多医生",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "厄运小姐",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "亚索",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "永恩",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "赛娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "凯南",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 67.07,
+   "win": 13.9,
+   "useRate": 0.12,
+   "samples": 410
+  },
+  {
+   "id": "dataj-125",
+   "name": "赌妮蔻",
+   "tier": "T0",
+   "type": "K/DA",
+   "traits": [
+    "K/DA",
+    "护卫",
+    "天才",
+    "主宰",
+    "独立音乐人"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.66"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/125",
+   "rating": 5,
+   "carry": "妮蔻",
+   "heroes": [
+    {
+     "name": "妮蔻",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "萨勒芬妮",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "古拉加斯",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "莉莉娅",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "伊芙琳",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卡莎",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#赌妮蔻#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk5NzEzMDYx",
+   "top4": 69.85,
+   "win": 9.54,
+   "useRate": 0.11,
+   "samples": 388
+  },
+  {
+   "id": "dataj-138",
+   "name": "五杀摇滚",
+   "tier": "T0",
+   "type": "五杀乐队",
+   "traits": [
+    "五杀乐队",
+    "摇滚恶魔",
+    "法师",
+    "迅击鼓手",
+    "主宰"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.46"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/138",
+   "rating": 5,
+   "carry": "凯尔",
+   "heroes": [
+    {
+     "name": "凯尔",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "莫德凯撒",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "约里克",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "洛克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "佛耶戈",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卡尔萨斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "纳尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奥拉夫",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 72.31,
+   "win": 14.52,
+   "useRate": 0.11,
+   "samples": 372
+  },
+  {
+   "id": "dataj-136",
+   "name": "摇滚VN",
+   "tier": "T0",
+   "type": "摇滚恶魔",
+   "traits": [
+    "摇滚恶魔",
+    "五杀乐队",
+    "花式射手",
+    "主宰"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.70"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/136",
+   "rating": 5,
+   "carry": "薇恩",
+   "heroes": [
+    {
+     "name": "薇恩",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "洛克",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "派克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "约里克",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卡蜜尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "韦鲁斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "纳尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奥拉夫",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#摇滚VN#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4OTIwMzAx",
+   "top4": 68.44,
+   "win": 9.93,
+   "useRate": 0.08,
+   "samples": 282
+  },
+  {
+   "id": "dataj-126",
+   "name": "6护卫烈娜塔",
+   "tier": "T0",
+   "type": "护卫",
+   "traits": [
+    "护卫",
+    "编舞师",
+    "古典乐",
+    "合成器浪潮",
+    "心之钢"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.77"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/126",
+   "rating": 5,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "贾克斯",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "内瑟斯",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "提伯斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "莉莉娅",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 65.98,
+   "win": 4.12,
+   "useRate": 0.03,
+   "samples": 97
+  },
+  {
+   "id": "dataj-146",
+   "name": "救生员值班中",
+   "tier": "T0",
+   "type": "海之歌",
+   "traits": [
+    "海之歌",
+    "法师",
+    "主唱",
+    "主宰"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.88"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/146",
+   "rating": 5,
+   "carry": "雷克顿",
+   "heroes": [
+    {
+     "name": "雷克顿",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "艾希",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "扎克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "格雷福斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "辛德拉",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "佐伊",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "塔里克",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 64.71,
+   "win": 0,
+   "useRate": 0.01,
+   "samples": 51
+  },
+  {
+   "id": "dataj-148",
+   "name": "举高点，提伯斯！我看不到舞台",
+   "tier": "T0",
+   "type": "离子火花",
+   "traits": [
+    "离子火花",
+    "护卫",
+    "主唱",
+    "灵罗吉他",
+    "心之钢"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.89"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/148",
+   "rating": 5,
+   "carry": "安妮",
+   "heroes": [
+    {
+     "name": "安妮",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "提伯斯",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "格温",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "希瓦娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿萝拉",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "金克丝",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "伊莉丝",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 66.67,
+   "win": 2.78,
+   "useRate": 0.01,
+   "samples": 36
+  },
+  {
+   "id": "dataj-145",
+   "name": "他是电 他是光",
+   "tier": "T0",
+   "type": "护卫",
+   "traits": [
+    "护卫",
+    "真实伤害",
+    "心之钢"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 2.87"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/145",
+   "rating": 5,
+   "carry": "凯南",
+   "heroes": [
+    {
+     "name": "凯南",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "赛娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "贾克斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "内瑟斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "莉莉娅",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 83.87,
+   "win": 12.9,
+   "useRate": 0.01,
+   "samples": 31
+  },
+  {
+   "id": "dataj-142",
+   "name": "爆梗重拳",
+   "tier": "T0",
+   "type": "心之钢",
+   "traits": [
+    "心之钢",
+    "护卫",
+    "经纪人",
+    "舞者"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 3.39"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/142",
+   "rating": 5,
+   "carry": "瑟提",
+   "heroes": [
+    {
+     "name": "瑟提",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "厄斐琉斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "拉露恩",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "永恩",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "伊泽瑞尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "凯隐",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 83.33,
+   "win": 11.11,
+   "useRate": 0.01,
+   "samples": 18
+  },
+  {
+   "id": "panda-WB0XdRsQOo1GAexidRDc0EwmnJc-爵士九五泽丽95",
+   "name": "爵士九五泽丽95",
+   "tier": "T0",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "泽丽",
+   "heroes": [
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "芮尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蒙多医生",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "巴德",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "泽丽",
+     "role": "主C",
+     "items": []
+    }
+   ],
+   "code": "#爵士九五泽丽95#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjYzMzQyNTQw",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-FLLMd762ToE67rxSsQtcXeRtnsb-4古典百爆烬",
+   "name": "4古典百爆烬",
+   "tier": "T0",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "烬",
+   "heroes": [
+    {
+     "name": "锤石",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "弗拉基米尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "内瑟斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "烬",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "卢锡安",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#4古典百爆烬#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjYzMDU5NDIy",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-CKKKdoP8wo2CRwxMOhocSfFunue-爵士金丝猫2.0",
+   "name": "爵士金丝猫2.0",
+   "tier": "T0",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "希瓦娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "安妮",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "布隆",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "悠米",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "金克丝",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卢锡安",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#爵士金丝猫2.0#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjYyODA1NTMz",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-Rzu2d18LDoaP9pxbmKfcr35Nnof-牛牛兔兔",
+   "name": "牛牛兔兔",
+   "tier": "T0",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "洛克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿利斯塔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "派克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "巴德",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿萝拉",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#牛牛兔兔#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjYzNDkzNDgy",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-GWPddNHYzoWGORxpelKcFKZan6i-【爵士编舞师-阿狸】3编舞",
+   "name": "【爵士编舞师-阿狸】3编舞",
+   "tier": "T0",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "阿狸",
+   "heroes": [
+    {
+     "name": "蒙多医生",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿狸",
+     "role": "主C",
+     "items": []
+    }
+   ],
+   "code": "#【爵士编舞师-阿狸】3编舞#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjYzNjQ2Nzc2",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-HRZndJz80oS4X0xGHincqYAOnFf-4射德子",
+   "name": "4射德子",
+   "tier": "T0",
+   "type": "赌狗阵容",
+   "traits": [],
+   "tags": [
+    "赌狗",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "布隆",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "古拉加斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "俄洛伊",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿木木",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "德莱文",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "崔斯特",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卡莎",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "纳尔",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#4射德子#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjYzODExMTkw",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-QcuRdB9ywoh2q5xtqiKceSv4nvd-【天才蚂蚱-玛尔扎哈】5天",
+   "name": "【天才蚂蚱-玛尔扎哈】5天",
+   "tier": "T0",
+   "type": "赌狗阵容",
+   "traits": [],
+   "tags": [
+    "赌狗",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "玛尔扎哈",
+   "heroes": [
+    {
+     "name": "艾克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "布隆",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "拉克丝",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "妮蔻",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "悠米",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "拉露恩",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "玛尔扎哈",
+     "role": "主C",
+     "items": []
+    }
+   ],
+   "code": "#【天才蚂蚱-玛尔扎哈】5天#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjYzODk2MTk2",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-Ubkrdw0jToJfVTxPAOEcV3pAnVe-合奏十七",
+   "name": "合奏十七",
+   "tier": "T0",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 5,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蒙多医生",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿狸",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "娑娜",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#合奏十七#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjY0MTQ5MjE2",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "dataj-135",
+   "name": "K/DA阿狸",
+   "tier": "T1",
+   "type": "K/DA",
+   "traits": [
+    "K/DA",
+    "编舞师",
+    "护卫",
+    "合成器浪潮"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 4.16"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/135",
+   "rating": 4,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿狸",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "伊芙琳",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卡莎",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "古拉加斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "莉莉娅",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "妮蔻",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 59.49,
+   "win": 10.13,
+   "useRate": 0.02,
+   "samples": 79
+  },
+  {
+   "id": "dataj-144",
+   "name": "狂斧渐强音",
+   "tier": "T1",
+   "type": "主宰",
+   "traits": [
+    "主宰",
+    "海之歌",
+    "五杀乐队",
+    "法师"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 4.21"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/144",
+   "rating": 4,
+   "carry": "奥拉夫",
+   "heroes": [
+    {
+     "name": "奥拉夫",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "卡尔萨斯",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "塔里克",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "约里克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "扎克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "格雷福斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "布隆",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "安妮",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 68.42,
+   "win": 0,
+   "useRate": 0.01,
+   "samples": 19
+  },
+  {
+   "id": "panda-W5bvd8B6coDU7DxHZI1ccYqrnmH-KDA妮蔻",
+   "name": "KDA妮蔻",
+   "tier": "T1",
+   "type": "赌狗阵容",
+   "traits": [],
+   "tags": [
+    "赌狗",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 4,
+   "carry": "妮蔻",
+   "heroes": [
+    {
+     "name": "古拉加斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "伊芙琳",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "莉莉娅",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "妮蔻",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "萨勒芬妮",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#KDA妮蔻#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjY0MzgyMDI0",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-IpgkduGvYoHNogxU0VqcyhPvnHz-高能流行炸弹人",
+   "name": "高能流行炸弹人",
+   "tier": "T1",
+   "type": "赌狗阵容",
+   "traits": [],
+   "tags": [
+    "赌狗",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 4,
+   "carry": "吉格斯",
+   "heroes": [
+    {
+     "name": "可酷伯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "崔丝塔娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "璐璐",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "萨勒芬妮",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "提莫",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "吉格斯",
+     "role": "主C",
+     "items": []
+    }
+   ],
+   "code": "#高能流行炸弹人#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjY0NDgxNTQx",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-GKqqdNDlwo5pFnxQvuRcBk5jniv-电-凯南",
+   "name": "电-凯南",
+   "tier": "T1",
+   "type": "赌狗阵容",
+   "traits": [],
+   "tags": [
+    "赌狗",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 4,
+   "carry": "凯南",
+   "heroes": [
+    {
+     "name": "内瑟斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "莉莉娅",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "凯南",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "贾克斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "赛娜",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#电-凯南#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjY1NDkzODc2",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-VUh8dpw5coVIkax6a9zc4X8zn5S-【爵士拼多多-天使凯尔】3",
+   "name": "【爵士拼多多-天使凯尔】3",
+   "tier": "T1",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 4,
+   "carry": "凯尔",
+   "heroes": [
+    {
+     "name": "约里克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奥拉夫",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "凯尔",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卡蜜尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "巴德",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#【爵士拼多多-天使凯尔】3#MjIwMDM0MzI4Mjc1MTkwODMxNzk2MjY1NTE0ODcy",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "tactics-花式射手-德莱文-布隆-0",
+   "name": "花式射手 德莱文 & 布隆",
+   "tier": "T1",
+   "type": "花式射手",
+   "traits": [
+    "花式射手"
+   ],
+   "tags": [
+    "公开对局统计",
+    "平均名次 4.23"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://tactics.tools/zh/team-compositions",
+   "rating": 4,
+   "carry": "德莱文",
+   "heroes": [
+    {
+     "name": "布隆",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "德莱文",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "崔斯特",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "主坦",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "dataj-133",
+   "name": "兔兔牛牛",
+   "tier": "T2",
+   "type": "摇滚恶魔",
+   "traits": [
+    "摇滚恶魔",
+    "法师",
+    "非主流",
+    "爵士乐",
+    "迅击鼓手",
+    "主唱",
+    "R&B",
+    "节奏大师",
+    "乡村音乐"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 4.54"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/133",
+   "rating": 3,
+   "carry": "阿萝拉",
+   "heroes": [
+    {
+     "name": "阿萝拉",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "洛克",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "阿利斯塔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "派克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "芮尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "梅尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "巴德",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#兔兔牛牛#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4NTc0MDk0",
+   "top4": 51.29,
+   "win": 6.9,
+   "useRate": 0.07,
+   "samples": 232
+  },
+  {
+   "id": "dataj-127",
+   "name": "赌EZ",
+   "tier": "T2",
+   "type": "安可",
+   "traits": [
+    "安可",
+    "心之钢",
+    "古典乐",
+    "护卫",
+    "爵士乐",
+    "主唱"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 4.44"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/127",
+   "rating": 3,
+   "carry": "伊泽瑞尔",
+   "heroes": [
+    {
+     "name": "伊泽瑞尔",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "卢锡安",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "内瑟斯",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "烬",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "悠米",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "瑟提",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 55.74,
+   "win": 1.64,
+   "useRate": 0.02,
+   "samples": 61
+  },
+  {
+   "id": "panda-DbM3dmK5Ool3nCxKweJcgSQMnth-鳄鱼专属",
+   "name": "鳄鱼专属",
+   "tier": "T2",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选",
+    "无阵容码"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 3,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "希瓦娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "雷克顿",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "佐伊",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾希",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "巴德",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "panda-B9GOd0zWMofHpRxZfY3cvOAmn3b-六护卫列娜塔",
+   "name": "六护卫列娜塔",
+   "tier": "T2",
+   "type": "运营阵容",
+   "traits": [],
+   "tags": [
+    "运营",
+    "社区精选",
+    "无阵容码"
+   ],
+   "sourceType": "curated-guide",
+   "sourceUrl": "https://scnnsdjuvj00.feishu.cn/wiki/ZyFLwcz8Bi6TzmkQiVJcpSJDnid",
+   "rating": 3,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "内瑟斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "莉莉娅",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "凯南",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "盖伦",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "奎桑提",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "贾克斯",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "tactics-天才-玛尔扎哈-阿木木-1",
+   "name": "天才 玛尔扎哈 & 阿木木",
+   "tier": "T2",
+   "type": "天才",
+   "traits": [
+    "天才"
+   ],
+   "tags": [
+    "公开对局统计",
+    "平均名次 4.40"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://tactics.tools/zh/team-compositions",
+   "rating": 3,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "妮蔻",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "拉克丝",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "玛尔扎哈",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "tactics-主宰-薇恩-扎克-2",
+   "name": "主宰 薇恩 & 扎克",
+   "tier": "T2",
+   "type": "主宰",
+   "traits": [
+    "主宰"
+   ],
+   "tags": [
+    "公开对局统计",
+    "平均名次 4.42"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://tactics.tools/zh/team-compositions",
+   "rating": 3,
+   "carry": "薇恩",
+   "heroes": [
+    {
+     "name": "奥拉夫",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "薇恩",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "约里克",
+     "role": "主坦",
+     "items": []
+    },
+    {
+     "name": "纳尔",
+     "role": "主C",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "tactics-舞者-阿木木-佛耶戈-3",
+   "name": "舞者 阿木木 & 佛耶戈",
+   "tier": "T2",
+   "type": "舞者",
+   "traits": [
+    "舞者"
+   ],
+   "tags": [
+    "公开对局统计",
+    "平均名次 4.44"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://tactics.tools/zh/team-compositions",
+   "rating": 3,
+   "carry": "",
+   "heroes": [
+    {
+     "name": "凯隐",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "卡蜜尔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿木木",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "贝蕾亚",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "tactics-摇滚恶魔-阿利斯塔-阿萝拉-4",
+   "name": "摇滚恶魔 阿利斯塔 & 阿萝拉",
+   "tier": "T2",
+   "type": "摇滚恶魔",
+   "traits": [
+    "摇滚恶魔"
+   ],
+   "tags": [
+    "公开对局统计",
+    "平均名次 4.51"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://tactics.tools/zh/team-compositions",
+   "rating": 3,
+   "carry": "斯维因",
+   "heroes": [
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "阿利斯塔",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿萝拉",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": null,
+   "win": null,
+   "useRate": null,
+   "samples": null
+  },
+  {
+   "id": "dataj-141",
+   "name": "泽丽95",
+   "tier": "T2",
+   "type": "爵士乐",
+   "traits": [
+    "爵士乐",
+    "迅击鼓手",
+    "电子舞曲",
+    "护卫",
+    "经纪人",
+    "主唱",
+    "唱片大亨",
+    "迪斯科",
+    "哥特"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 4.69"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/141",
+   "rating": 2,
+   "carry": "泽丽",
+   "heroes": [
+    {
+     "name": "泽丽",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "史密奇",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "蒙多医生",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "努努和威朗普",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蔚",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "巴德",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "加里奥",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "贾克斯",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "#泽丽95#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjc1NTQzMjQw",
+   "top4": 46.85,
+   "win": 5.07,
+   "useRate": 0.21,
+   "samples": 730
+  },
+  {
+   "id": "dataj-143",
+   "name": "我又蹦又唱",
+   "tier": "T2",
+   "type": "K/DA",
+   "traits": [
+    "K/DA",
+    "护卫",
+    "天才",
+    "主宰"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 4.88"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/143",
+   "rating": 2,
+   "carry": "莉莉娅",
+   "heroes": [
+    {
+     "name": "莉莉娅",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "妮蔻",
+     "role": "副C",
+     "items": []
+    },
+    {
+     "name": "蕾欧娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿狸",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "艾克",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "伊芙琳",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "古拉加斯",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 44,
+   "win": 8,
+   "useRate": 0.01,
+   "samples": 25
+  },
+  {
+   "id": "dataj-147",
+   "name": "齿痕",
+   "tier": "T2",
+   "type": "离子火花",
+   "traits": [
+    "离子火花",
+    "主唱",
+    "法师",
+    "迪斯科",
+    "灵罗吉他"
+   ],
+   "tags": [
+    "第三方公开统计",
+    "平均名次 5.00"
+   ],
+   "sourceType": "community-statistics",
+   "sourceUrl": "https://www.dataj.cc/comp/147",
+   "rating": 2,
+   "carry": "伊莉丝",
+   "heroes": [
+    {
+     "name": "伊莉丝",
+     "role": "主C",
+     "items": []
+    },
+    {
+     "name": "希瓦娜",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "阿萝拉",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "格温",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "努努和威朗普",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "金克丝",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "提伯斯",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "斯维因",
+     "role": "工具人",
+     "items": []
+    },
+    {
+     "name": "安妮",
+     "role": "工具人",
+     "items": []
+    }
+   ],
+   "code": "",
+   "top4": 42.86,
+   "win": 0,
+   "useRate": 0.01,
+   "samples": 21
+  }
+ ]
+}

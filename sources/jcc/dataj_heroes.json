@@ -1,0 +1,3397 @@
+{
+ "source": "https://www.dataj.cc/hero",
+ "fetched": "2026-12-11 12:40:54",
+ "heroes": [
+  {
+   "name": "约里克",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png",
+   "price": 4,
+   "samples": 9296,
+   "useRate": 3.07,
+   "avg": 4.31,
+   "top4": 53.95,
+   "win": 12.05,
+   "threeStarRate": 0.23,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 22.56,
+     "samples": 3770
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 12.45,
+     "samples": 2081
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 12.05,
+     "samples": 2013
+    }
+   ]
+  },
+  {
+   "name": "奥拉夫",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png",
+   "price": 1,
+   "samples": 9232,
+   "useRate": 3.05,
+   "avg": 4.4,
+   "top4": 52.08,
+   "win": 11.59,
+   "threeStarRate": 3.22,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 11.65,
+     "samples": 112
+    },
+    {
+     "name": "巨人腰带",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png",
+     "useRate": 7.6,
+     "samples": 73
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 6.76,
+     "samples": 65
+    }
+   ]
+  },
+  {
+   "name": "梅尔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png",
+   "price": 4,
+   "samples": 8089,
+   "useRate": 2.67,
+   "avg": 4.37,
+   "top4": 52.73,
+   "win": 12.49,
+   "threeStarRate": 0.22,
+   "equips": [
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 18.64,
+     "samples": 3156
+    },
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 11.88,
+     "samples": 2012
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 9.02,
+     "samples": 1527
+    }
+   ]
+  },
+  {
+   "name": "加里奥",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png",
+   "price": 3,
+   "samples": 8075,
+   "useRate": 2.67,
+   "avg": 4.36,
+   "top4": 52.97,
+   "win": 13.34,
+   "threeStarRate": 0.14,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 11.62,
+     "samples": 675
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 8.95,
+     "samples": 520
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 7.57,
+     "samples": 440
+    }
+   ]
+  },
+  {
+   "name": "斯维因",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png",
+   "price": 3,
+   "samples": 7701,
+   "useRate": 2.54,
+   "avg": 4.3,
+   "top4": 53.66,
+   "win": 15.67,
+   "threeStarRate": 5.18,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 12.15,
+     "samples": 699
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 8.88,
+     "samples": 511
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 8.41,
+     "samples": 484
+    }
+   ]
+  },
+  {
+   "name": "盖伦",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png",
+   "price": 4,
+   "samples": 7676,
+   "useRate": 2.53,
+   "avg": 4.21,
+   "top4": 55.26,
+   "win": 16.71,
+   "threeStarRate": 0.25,
+   "equips": [
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 24.53,
+     "samples": 4206
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 21.75,
+     "samples": 3730
+    },
+    {
+     "name": "冕卫",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+     "useRate": 12.72,
+     "samples": 2181
+    }
+   ]
+  },
+  {
+   "name": "布隆",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png",
+   "price": 3,
+   "samples": 7014,
+   "useRate": 2.32,
+   "avg": 4.57,
+   "top4": 48.7,
+   "win": 8.71,
+   "threeStarRate": 4.23,
+   "equips": [
+    {
+     "name": "薄暮法袍",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+     "useRate": 12.19,
+     "samples": 658
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 10.23,
+     "samples": 552
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 8.21,
+     "samples": 443
+    }
+   ]
+  },
+  {
+   "name": "凯尔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayle.png",
+   "price": 4,
+   "samples": 6180,
+   "useRate": 2.04,
+   "avg": 4.29,
+   "top4": 54.56,
+   "win": 13.07,
+   "threeStarRate": 0.18,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 28.46,
+     "samples": 4749
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 22.79,
+     "samples": 3802
+    },
+    {
+     "name": "巨人捕手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+     "useRate": 7.4,
+     "samples": 1235
+    }
+   ]
+  },
+  {
+   "name": "巴德",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_bard.png",
+   "price": 3,
+   "samples": 5258,
+   "useRate": 1.74,
+   "avg": 4.28,
+   "top4": 54.53,
+   "win": 12.93,
+   "threeStarRate": 0.19,
+   "equips": [
+    {
+     "name": "巴德的旅者号角",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/s19_bardhorn.png",
+     "useRate": 19.88,
+     "samples": 407
+    },
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 7.52,
+     "samples": 154
+    },
+    {
+     "name": "红霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+     "useRate": 6.16,
+     "samples": 126
+    }
+   ]
+  },
+  {
+   "name": "佛耶戈",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png",
+   "price": 3,
+   "samples": 5150,
+   "useRate": 1.7,
+   "avg": 4.6,
+   "top4": 48.8,
+   "win": 11.36,
+   "threeStarRate": 0.19,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 21.89,
+     "samples": 181
+    },
+    {
+     "name": "暴风之剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+     "useRate": 7.62,
+     "samples": 63
+    },
+    {
+     "name": "拳套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png",
+     "useRate": 3.75,
+     "samples": 31
+    }
+   ]
+  },
+  {
+   "name": "萨勒芬妮",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine_change02.png",
+   "price": 2,
+   "samples": 4933,
+   "useRate": 1.63,
+   "avg": 3.82,
+   "top4": 62.13,
+   "win": 19.32,
+   "threeStarRate": 85.4,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 15.96,
+     "samples": 2220
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 14.7,
+     "samples": 2045
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 12.7,
+     "samples": 1766
+    }
+   ]
+  },
+  {
+   "name": "奎桑提",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png",
+   "price": 3,
+   "samples": 4434,
+   "useRate": 1.46,
+   "avg": 4.71,
+   "top4": 45.87,
+   "win": 12.61,
+   "threeStarRate": 1.56,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 10.11,
+     "samples": 171
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 9.52,
+     "samples": 161
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 8.16,
+     "samples": 138
+    }
+   ]
+  },
+  {
+   "name": "蕾欧娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png",
+   "price": 4,
+   "samples": 4369,
+   "useRate": 1.44,
+   "avg": 4.64,
+   "top4": 47.22,
+   "win": 13.78,
+   "threeStarRate": 0.37,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 15.78,
+     "samples": 735
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 10.52,
+     "samples": 490
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 9,
+     "samples": 419
+    }
+   ]
+  },
+  {
+   "name": "洛克",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_locke.png",
+   "price": 4,
+   "samples": 4269,
+   "useRate": 1.41,
+   "avg": 4.26,
+   "top4": 55.05,
+   "win": 12.49,
+   "threeStarRate": 0.59,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 25.82,
+     "samples": 1014
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 7.44,
+     "samples": 292
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 6.54,
+     "samples": 257
+    }
+   ]
+  },
+  {
+   "name": "崔斯特",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_twistedfate.png",
+   "price": 5,
+   "samples": 3797,
+   "useRate": 1.25,
+   "avg": 3.97,
+   "top4": 60.39,
+   "win": 16.62,
+   "threeStarRate": 0.18,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 15.24,
+     "samples": 990
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 8.79,
+     "samples": 571
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 8.7,
+     "samples": 565
+    }
+   ]
+  },
+  {
+   "name": "纳尔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png",
+   "price": 1,
+   "samples": 3714,
+   "useRate": 1.23,
+   "avg": 4.6,
+   "top4": 48.12,
+   "win": 9.53,
+   "threeStarRate": 2.32,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 9.39,
+     "samples": 45
+    },
+    {
+     "name": "金铲铲冠冕",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+     "useRate": 7.93,
+     "samples": 38
+    },
+    {
+     "name": "反曲之弓",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+     "useRate": 7.31,
+     "samples": 35
+    }
+   ]
+  },
+  {
+   "name": "希瓦娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png",
+   "price": 4,
+   "samples": 3305,
+   "useRate": 1.09,
+   "avg": 4.51,
+   "top4": 49.8,
+   "win": 11.5,
+   "threeStarRate": 1.79,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 26.34,
+     "samples": 2125
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 15.05,
+     "samples": 1214
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 11.32,
+     "samples": 913
+    }
+   ]
+  },
+  {
+   "name": "安妮",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_annie.png",
+   "price": 2,
+   "samples": 3237,
+   "useRate": 1.07,
+   "avg": 4.69,
+   "top4": 46.06,
+   "win": 9.85,
+   "threeStarRate": 15.6,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 21.85,
+     "samples": 472
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 10.74,
+     "samples": 232
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 8.52,
+     "samples": 184
+    }
+   ]
+  },
+  {
+   "name": "扎克",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zac.png",
+   "price": 4,
+   "samples": 3152,
+   "useRate": 1.04,
+   "avg": 4.45,
+   "top4": 51.27,
+   "win": 9.01,
+   "threeStarRate": 0.54,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 22.96,
+     "samples": 1670
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 14.18,
+     "samples": 1031
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 12.35,
+     "samples": 898
+    }
+   ]
+  },
+  {
+   "name": "薇恩",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vayne.png",
+   "price": 4,
+   "samples": 3106,
+   "useRate": 1.03,
+   "avg": 4.6,
+   "top4": 48.04,
+   "win": 8.82,
+   "threeStarRate": 0.97,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 30.14,
+     "samples": 2655
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 21.54,
+     "samples": 1898
+    },
+    {
+     "name": "锐利之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+     "useRate": 12.35,
+     "samples": 1088
+    }
+   ]
+  },
+  {
+   "name": "芮尔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_rell.png",
+   "price": 5,
+   "samples": 2985,
+   "useRate": 0.99,
+   "avg": 3.47,
+   "top4": 69.75,
+   "win": 21.57,
+   "threeStarRate": 0.07,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 13.66,
+     "samples": 367
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 9.01,
+     "samples": 242
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 8.56,
+     "samples": 230
+    }
+   ]
+  },
+  {
+   "name": "阿狸",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ahri.png",
+   "price": 4,
+   "samples": 2977,
+   "useRate": 0.98,
+   "avg": 4.68,
+   "top4": 46.19,
+   "win": 12.87,
+   "threeStarRate": 0.47,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 15.61,
+     "samples": 742
+    },
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 10.04,
+     "samples": 477
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 9.05,
+     "samples": 430
+    }
+   ]
+  },
+  {
+   "name": "德莱文",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png",
+   "price": 3,
+   "samples": 2967,
+   "useRate": 0.98,
+   "avg": 4.66,
+   "top4": 47.05,
+   "win": 8.09,
+   "threeStarRate": 6.27,
+   "equips": [
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 18.47,
+     "samples": 782
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 18.09,
+     "samples": 766
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 9.28,
+     "samples": 393
+    }
+   ]
+  },
+  {
+   "name": "史密奇",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_smeech.png",
+   "price": 5,
+   "samples": 2790,
+   "useRate": 0.92,
+   "avg": 2.91,
+   "top4": 81.83,
+   "win": 27.89,
+   "threeStarRate": 0.04,
+   "equips": [
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 12.82,
+     "samples": 622
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 9.26,
+     "samples": 449
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 8.78,
+     "samples": 426
+    }
+   ]
+  },
+  {
+   "name": "金克丝",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jinx.png",
+   "price": 4,
+   "samples": 2771,
+   "useRate": 0.91,
+   "avg": 4.58,
+   "top4": 48.14,
+   "win": 10.72,
+   "threeStarRate": 1.23,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 30.15,
+     "samples": 2395
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 26.99,
+     "samples": 2144
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 11.2,
+     "samples": 890
+    }
+   ]
+  },
+  {
+   "name": "塔里克",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png",
+   "price": 1,
+   "samples": 2765,
+   "useRate": 0.91,
+   "avg": 4.51,
+   "top4": 50.42,
+   "win": 9.04,
+   "threeStarRate": 62.53,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 16.69,
+     "samples": 239
+    },
+    {
+     "name": "薄暮法袍",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+     "useRate": 12.36,
+     "samples": 177
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 6.98,
+     "samples": 100
+    }
+   ]
+  },
+  {
+   "name": "拉露恩",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png",
+   "price": 4,
+   "samples": 2722,
+   "useRate": 0.9,
+   "avg": 5.0,
+   "top4": 40.85,
+   "win": 7.83,
+   "threeStarRate": 0.04,
+   "equips": [
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 12.26,
+     "samples": 265
+    },
+    {
+     "name": "红霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+     "useRate": 11.89,
+     "samples": 257
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 8.01,
+     "samples": 173
+    }
+   ]
+  },
+  {
+   "name": "俄洛伊",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_illaoi.png",
+   "price": 2,
+   "samples": 2720,
+   "useRate": 0.9,
+   "avg": 4.43,
+   "top4": 51.95,
+   "win": 10.33,
+   "threeStarRate": 74.85,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 25.65,
+     "samples": 1566
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 14.31,
+     "samples": 874
+    },
+    {
+     "name": "圣盾使的誓约",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+     "useRate": 12.32,
+     "samples": 752
+    }
+   ]
+  },
+  {
+   "name": "吉格斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ziggs.png",
+   "price": 1,
+   "samples": 2485,
+   "useRate": 0.82,
+   "avg": 4.05,
+   "top4": 57.14,
+   "win": 22.62,
+   "threeStarRate": 94.69,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 19.77,
+     "samples": 454
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 9.8,
+     "samples": 225
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 8.23,
+     "samples": 189
+    }
+   ]
+  },
+  {
+   "name": "雷克顿",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_renekton.png",
+   "price": 2,
+   "samples": 2454,
+   "useRate": 0.81,
+   "avg": 4.36,
+   "top4": 53.42,
+   "win": 10.15,
+   "threeStarRate": 77.55,
+   "equips": [
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 11.28,
+     "samples": 513
+    },
+    {
+     "name": "薄暮法袍",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+     "useRate": 10.84,
+     "samples": 493
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 9.17,
+     "samples": 417
+    }
+   ]
+  },
+  {
+   "name": "莫德凯撒",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mordekaiser.png",
+   "price": 5,
+   "samples": 2438,
+   "useRate": 0.8,
+   "avg": 4.13,
+   "top4": 57.14,
+   "win": 14.48,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 25.81,
+     "samples": 1731
+    },
+    {
+     "name": "水银",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2041.png",
+     "useRate": 14.87,
+     "samples": 997
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 11.96,
+     "samples": 802
+    }
+   ]
+  },
+  {
+   "name": "艾希",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ashe.png",
+   "price": 2,
+   "samples": 2409,
+   "useRate": 0.8,
+   "avg": 4.33,
+   "top4": 53.88,
+   "win": 10.05,
+   "threeStarRate": 94.19,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 24.38,
+     "samples": 1728
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 20.3,
+     "samples": 1439
+    },
+    {
+     "name": "锐利之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+     "useRate": 15.67,
+     "samples": 1111
+    }
+   ]
+  },
+  {
+   "name": "璐璐",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lulu.png",
+   "price": 2,
+   "samples": 2381,
+   "useRate": 0.79,
+   "avg": 4.0,
+   "top4": 57.96,
+   "win": 23.48,
+   "threeStarRate": 83.45,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 19.35,
+     "samples": 280
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 9.68,
+     "samples": 140
+    },
+    {
+     "name": "适应性头盔",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+     "useRate": 7.39,
+     "samples": 107
+    }
+   ]
+  },
+  {
+   "name": "可酷伯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kobuko.png",
+   "price": 1,
+   "samples": 2380,
+   "useRate": 0.79,
+   "avg": 4.0,
+   "top4": 58.11,
+   "win": 23.45,
+   "threeStarRate": 99.12,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 37.96,
+     "samples": 2597
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 16.08,
+     "samples": 1100
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 12.23,
+     "samples": 837
+    }
+   ]
+  },
+  {
+   "name": "卢锡安",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lucian.png",
+   "price": 2,
+   "samples": 2349,
+   "useRate": 0.78,
+   "avg": 4.81,
+   "top4": 43.81,
+   "win": 8.9,
+   "threeStarRate": 0.47,
+   "equips": [
+    {
+     "name": "暴风之剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+     "useRate": 14.11,
+     "samples": 56
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 13.6,
+     "samples": 54
+    },
+    {
+     "name": "金铲铲冠冕",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+     "useRate": 6.8,
+     "samples": 27
+    }
+   ]
+  },
+  {
+   "name": "卡尔萨斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_karthus.png",
+   "price": 2,
+   "samples": 2299,
+   "useRate": 0.76,
+   "avg": 4.4,
+   "top4": 51.81,
+   "win": 12.31,
+   "threeStarRate": 14.57,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 18.59,
+     "samples": 274
+    },
+    {
+     "name": "大天使之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+     "useRate": 12.82,
+     "samples": 189
+    },
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 8.68,
+     "samples": 128
+    }
+   ]
+  },
+  {
+   "name": "崔丝塔娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_tristana.png",
+   "price": 2,
+   "samples": 2284,
+   "useRate": 0.75,
+   "avg": 4.01,
+   "top4": 57.97,
+   "win": 23.56,
+   "threeStarRate": 72.24,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 20.38,
+     "samples": 258
+    },
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 8.29,
+     "samples": 105
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 8.06,
+     "samples": 102
+    }
+   ]
+  },
+  {
+   "name": "奈德丽",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_nidalee.png",
+   "price": 5,
+   "samples": 2232,
+   "useRate": 0.74,
+   "avg": 3.2,
+   "top4": 73.97,
+   "win": 27.87,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 13.09,
+     "samples": 273
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 9.11,
+     "samples": 190
+    },
+    {
+     "name": "五杀乐队纹章",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41909.png",
+     "useRate": 6.62,
+     "samples": 138
+    }
+   ]
+  },
+  {
+   "name": "玛尔扎哈",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png",
+   "price": 3,
+   "samples": 2206,
+   "useRate": 0.73,
+   "avg": 4.98,
+   "top4": 41.8,
+   "win": 7.21,
+   "threeStarRate": 23.98,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 18.59,
+     "samples": 581
+    },
+    {
+     "name": "巨人捕手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+     "useRate": 12.22,
+     "samples": 382
+    },
+    {
+     "name": "大天使之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+     "useRate": 10.17,
+     "samples": 318
+    }
+   ]
+  },
+  {
+   "name": "提莫",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_teemo.png",
+   "price": 5,
+   "samples": 2117,
+   "useRate": 0.7,
+   "avg": 3.57,
+   "top4": 64.9,
+   "win": 26.26,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 18.58,
+     "samples": 1053
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 14.75,
+     "samples": 836
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 10.1,
+     "samples": 572
+    }
+   ]
+  },
+  {
+   "name": "努努和威朗普",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_nunu.png",
+   "price": 5,
+   "samples": 1833,
+   "useRate": 0.61,
+   "avg": 3.22,
+   "top4": 73.27,
+   "win": 28.21,
+   "threeStarRate": 0.33,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 17.16,
+     "samples": 268
+    },
+    {
+     "name": "离子火花",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2019.png",
+     "useRate": 4.61,
+     "samples": 72
+    },
+    {
+     "name": "适应性头盔",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+     "useRate": 4.61,
+     "samples": 72
+    }
+   ]
+  },
+  {
+   "name": "永恩",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png",
+   "price": 4,
+   "samples": 1744,
+   "useRate": 0.58,
+   "avg": 4.8,
+   "top4": 45.01,
+   "win": 10.49,
+   "threeStarRate": 1.26,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 27.7,
+     "samples": 1211
+    },
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 20.01,
+     "samples": 875
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 13.04,
+     "samples": 570
+    }
+   ]
+  },
+  {
+   "name": "内瑟斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_nasus.png",
+   "price": 2,
+   "samples": 1743,
+   "useRate": 0.58,
+   "avg": 4.55,
+   "top4": 48.71,
+   "win": 14.8,
+   "threeStarRate": 53.07,
+   "equips": [
+    {
+     "name": "泰坦的坚决",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
+     "useRate": 19.54,
+     "samples": 586
+    },
+    {
+     "name": "大天使之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+     "useRate": 17.31,
+     "samples": 519
+    },
+    {
+     "name": "冕卫",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+     "useRate": 10.04,
+     "samples": 301
+    }
+   ]
+  },
+  {
+   "name": "悠米",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yuumi.png",
+   "price": 4,
+   "samples": 1628,
+   "useRate": 0.54,
+   "avg": 4.7,
+   "top4": 46.19,
+   "win": 7.56,
+   "threeStarRate": 1.72,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 11.29,
+     "samples": 202
+    },
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 8.55,
+     "samples": 153
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 8.27,
+     "samples": 148
+    }
+   ]
+  },
+  {
+   "name": "贾克斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jax.png",
+   "price": 2,
+   "samples": 1537,
+   "useRate": 0.51,
+   "avg": 4.36,
+   "top4": 52.57,
+   "win": 13.73,
+   "threeStarRate": 33.25,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 17.73,
+     "samples": 170
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 9.7,
+     "samples": 93
+    },
+    {
+     "name": "泰坦的坚决",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
+     "useRate": 7.82,
+     "samples": 75
+    }
+   ]
+  },
+  {
+   "name": "艾克",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png",
+   "price": 3,
+   "samples": 1502,
+   "useRate": 0.5,
+   "avg": 5.02,
+   "top4": 40.68,
+   "win": 6.66,
+   "threeStarRate": 22.17,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 18,
+     "samples": 282
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 9.19,
+     "samples": 144
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 8.68,
+     "samples": 136
+    }
+   ]
+  },
+  {
+   "name": "伊莉丝",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png",
+   "price": 1,
+   "samples": 1307,
+   "useRate": 0.43,
+   "avg": 4.52,
+   "top4": 49.89,
+   "win": 13.93,
+   "threeStarRate": 7.88,
+   "equips": [
+    {
+     "name": "薄暮法袍",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+     "useRate": 10.58,
+     "samples": 44
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 10.34,
+     "samples": 43
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 8.41,
+     "samples": 35
+    }
+   ]
+  },
+  {
+   "name": "莉莉娅",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lillia.png",
+   "price": 1,
+   "samples": 1237,
+   "useRate": 0.41,
+   "avg": 4.38,
+   "top4": 51.58,
+   "win": 16.09,
+   "threeStarRate": 69.85,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 17.79,
+     "samples": 137
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 8.05,
+     "samples": 62
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 6.88,
+     "samples": 53
+    }
+   ]
+  },
+  {
+   "name": "烈娜塔·戈拉斯克",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_renata.png",
+   "price": 2,
+   "samples": 1237,
+   "useRate": 0.41,
+   "avg": 4.54,
+   "top4": 48.99,
+   "win": 14.15,
+   "threeStarRate": 63.14,
+   "equips": [
+    {
+     "name": "大天使之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+     "useRate": 19.2,
+     "samples": 442
+    },
+    {
+     "name": "海克斯科技枪刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2003.png",
+     "useRate": 11.86,
+     "samples": 273
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 9.77,
+     "samples": 225
+    }
+   ]
+  },
+  {
+   "name": "蒙多医生",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_drmundo.png",
+   "price": 5,
+   "samples": 1219,
+   "useRate": 0.4,
+   "avg": 4.97,
+   "top4": 41.1,
+   "win": 9.19,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 11.98,
+     "samples": 43
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 9.19,
+     "samples": 33
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 6.13,
+     "samples": 22
+    }
+   ]
+  },
+  {
+   "name": "凯南",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kennen.png",
+   "price": 1,
+   "samples": 1145,
+   "useRate": 0.38,
+   "avg": 4.74,
+   "top4": 45.68,
+   "win": 11.7,
+   "threeStarRate": 61.48,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 15.27,
+     "samples": 146
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 10.15,
+     "samples": 97
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 9.94,
+     "samples": 95
+    }
+   ]
+  },
+  {
+   "name": "洛",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_rakan.png",
+   "price": 5,
+   "samples": 1073,
+   "useRate": 0.35,
+   "avg": 2.29,
+   "top4": 91.33,
+   "win": 38.4,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 12.32,
+     "samples": 235
+    },
+    {
+     "name": "圣盾使的誓约",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+     "useRate": 5.19,
+     "samples": 99
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 5.14,
+     "samples": 98
+    }
+   ]
+  },
+  {
+   "name": "格温",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gwen.png",
+   "price": 5,
+   "samples": 1056,
+   "useRate": 0.35,
+   "avg": 4.15,
+   "top4": 55.68,
+   "win": 16.38,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 11.42,
+     "samples": 206
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 8.26,
+     "samples": 149
+    },
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 5.71,
+     "samples": 103
+    }
+   ]
+  },
+  {
+   "name": "锤石",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_thresh.png",
+   "price": 4,
+   "samples": 925,
+   "useRate": 0.31,
+   "avg": 4.86,
+   "top4": 43.03,
+   "win": 12.65,
+   "threeStarRate": 0.22,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 14.64,
+     "samples": 416
+    },
+    {
+     "name": "圣盾使的誓约",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+     "useRate": 12.67,
+     "samples": 360
+    },
+    {
+     "name": "冕卫",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+     "useRate": 11.69,
+     "samples": 332
+    }
+   ]
+  },
+  {
+   "name": "古拉加斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gragas.png",
+   "price": 2,
+   "samples": 882,
+   "useRate": 0.29,
+   "avg": 5.17,
+   "top4": 37.19,
+   "win": 7.6,
+   "threeStarRate": 47.62,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 22.77,
+     "samples": 240
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 10.91,
+     "samples": 115
+    },
+    {
+     "name": "冕卫",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+     "useRate": 8.92,
+     "samples": 94
+    }
+   ]
+  },
+  {
+   "name": "拉克丝",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png",
+   "price": 2,
+   "samples": 878,
+   "useRate": 0.29,
+   "avg": 4.73,
+   "top4": 44.65,
+   "win": 12.87,
+   "threeStarRate": 26.99,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 18.02,
+     "samples": 173
+    },
+    {
+     "name": "巨人捕手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+     "useRate": 10.31,
+     "samples": 99
+    },
+    {
+     "name": "班克斯的魔法帽",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+     "useRate": 8.85,
+     "samples": 85
+    }
+   ]
+  },
+  {
+   "name": "阿萝拉",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_aurora.png",
+   "price": 4,
+   "samples": 873,
+   "useRate": 0.29,
+   "avg": 4.37,
+   "top4": 51.43,
+   "win": 18.44,
+   "threeStarRate": 3.44,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 13.79,
+     "samples": 199
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 11.3,
+     "samples": 163
+    },
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 9.77,
+     "samples": 141
+    }
+   ]
+  },
+  {
+   "name": "蔚",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vi.png",
+   "price": 5,
+   "samples": 850,
+   "useRate": 0.28,
+   "avg": 3.46,
+   "top4": 70.12,
+   "win": 22.0,
+   "threeStarRate": 0.12,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 12.66,
+     "samples": 116
+    },
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 11.03,
+     "samples": 101
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 6.99,
+     "samples": 64
+    }
+   ]
+  },
+  {
+   "name": "弗拉基米尔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vladimir.png",
+   "price": 5,
+   "samples": 847,
+   "useRate": 0.28,
+   "avg": 4.65,
+   "top4": 46.4,
+   "win": 14.17,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 9.92,
+     "samples": 100
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 9.42,
+     "samples": 95
+    },
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 8.63,
+     "samples": 87
+    }
+   ]
+  },
+  {
+   "name": "提伯斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_tibbers.png",
+   "price": 3,
+   "samples": 764,
+   "useRate": 0.25,
+   "avg": 4.25,
+   "top4": 53.14,
+   "win": 16.62,
+   "threeStarRate": 6.68,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 10.78,
+     "samples": 66
+    },
+    {
+     "name": "薄暮法袍",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+     "useRate": 9.48,
+     "samples": 58
+    },
+    {
+     "name": "日炎斗篷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+     "useRate": 8.82,
+     "samples": 54
+    }
+   ]
+  },
+  {
+   "name": "烬",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jhin.png",
+   "price": 4,
+   "samples": 745,
+   "useRate": 0.25,
+   "avg": 4.85,
+   "top4": 42.42,
+   "win": 12.75,
+   "threeStarRate": 1.21,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 29.91,
+     "samples": 573
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 18.32,
+     "samples": 351
+    },
+    {
+     "name": "锐利之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+     "useRate": 13.83,
+     "samples": 265
+    }
+   ]
+  },
+  {
+   "name": "妮蔻",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_neeko.png",
+   "price": 1,
+   "samples": 712,
+   "useRate": 0.24,
+   "avg": 5.2,
+   "top4": 36.52,
+   "win": 4.35,
+   "threeStarRate": 27.39,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 15.57,
+     "samples": 52
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 11.38,
+     "samples": 38
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 11.38,
+     "samples": 38
+    }
+   ]
+  },
+  {
+   "name": "霞",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png",
+   "price": 4,
+   "samples": 709,
+   "useRate": 0.23,
+   "avg": 4.63,
+   "top4": 48.24,
+   "win": 10.3,
+   "threeStarRate": 2.96,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 22.13,
+     "samples": 337
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 14.71,
+     "samples": 224
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 9.65,
+     "samples": 147
+    }
+   ]
+  },
+  {
+   "name": "泽丽",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zeri.png",
+   "price": 5,
+   "samples": 700,
+   "useRate": 0.23,
+   "avg": 3.57,
+   "top4": 69.57,
+   "win": 19.43,
+   "threeStarRate": 0.14,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 17.36,
+     "samples": 191
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 11.64,
+     "samples": 128
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 10.09,
+     "samples": 111
+    }
+   ]
+  },
+  {
+   "name": "蒙多医生",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_drmundo.png",
+   "price": 5,
+   "samples": 686,
+   "useRate": 0.23,
+   "avg": 2.66,
+   "top4": 81.34,
+   "win": 42.42,
+   "threeStarRate": 0.29,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 18.53,
+     "samples": 287
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 14.59,
+     "samples": 226
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 9.23,
+     "samples": 143
+    }
+   ]
+  },
+  {
+   "name": "萨勒芬妮",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine_change01.png",
+   "price": 2,
+   "samples": 642,
+   "useRate": 0.21,
+   "avg": 6.67,
+   "top4": 9.66,
+   "win": 1.09,
+   "threeStarRate": 22.9,
+   "equips": [
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 14.45,
+     "samples": 194
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 14.22,
+     "samples": 191
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 12.43,
+     "samples": 167
+    }
+   ]
+  },
+  {
+   "name": "厄运小姐",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_missfortune.png",
+   "price": 5,
+   "samples": 630,
+   "useRate": 0.21,
+   "avg": 4.2,
+   "top4": 55.08,
+   "win": 13.65,
+   "threeStarRate": 0.32,
+   "equips": [
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 15.32,
+     "samples": 123
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 10.83,
+     "samples": 87
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 9.46,
+     "samples": 76
+    }
+   ]
+  },
+  {
+   "name": "瑟提",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png",
+   "price": 1,
+   "samples": 610,
+   "useRate": 0.2,
+   "avg": 4.9,
+   "top4": 43.77,
+   "win": 12.46,
+   "threeStarRate": 10.49,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 11.89,
+     "samples": 17
+    },
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 9.79,
+     "samples": 14
+    },
+    {
+     "name": "薄暮法袍",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+     "useRate": 6.29,
+     "samples": 9
+    }
+   ]
+  },
+  {
+   "name": "阿木木",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_amumu.png",
+   "price": 3,
+   "samples": 603,
+   "useRate": 0.2,
+   "avg": 5.04,
+   "top4": 40.63,
+   "win": 5.47,
+   "threeStarRate": 70.48,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 30.85,
+     "samples": 521
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 12.67,
+     "samples": 214
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 11.9,
+     "samples": 201
+    }
+   ]
+  },
+  {
+   "name": "卡莎",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kaisa.png",
+   "price": 3,
+   "samples": 572,
+   "useRate": 0.19,
+   "avg": 6.1,
+   "top4": 16.96,
+   "win": 2.45,
+   "threeStarRate": 15.03,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 20.19,
+     "samples": 105
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 9.42,
+     "samples": 49
+    },
+    {
+     "name": "海妖之怒",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+     "useRate": 9.04,
+     "samples": 47
+    }
+   ]
+  },
+  {
+   "name": "娑娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sona_kda.png",
+   "price": 5,
+   "samples": 570,
+   "useRate": 0.19,
+   "avg": 3.83,
+   "top4": 59.47,
+   "win": 37.54,
+   "threeStarRate": 0.18,
+   "equips": [
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 19.34,
+     "samples": 357
+    },
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 17.82,
+     "samples": 329
+    },
+    {
+     "name": "适应性头盔",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+     "useRate": 17.82,
+     "samples": 329
+    }
+   ]
+  },
+  {
+   "name": "莎弥拉",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_samira.png",
+   "price": 2,
+   "samples": 563,
+   "useRate": 0.19,
+   "avg": 5.71,
+   "top4": 26.29,
+   "win": 3.91,
+   "threeStarRate": 7.82,
+   "equips": [
+    {
+     "name": "锐利之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+     "useRate": 10.16,
+     "samples": 25
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 9.76,
+     "samples": 24
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 9.35,
+     "samples": 23
+    }
+   ]
+  },
+  {
+   "name": "永恩",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png",
+   "price": 4,
+   "samples": 542,
+   "useRate": 0.18,
+   "avg": 5.0,
+   "top4": 40.59,
+   "win": 7.93,
+   "threeStarRate": 1.11,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 15.73,
+     "samples": 145
+    },
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 9.11,
+     "samples": 84
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 7.81,
+     "samples": 72
+    }
+   ]
+  },
+  {
+   "name": "孙悟空",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png",
+   "price": 4,
+   "samples": 493,
+   "useRate": 0.16,
+   "avg": 4.48,
+   "top4": 50.71,
+   "win": 11.16,
+   "threeStarRate": 1.22,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 23.86,
+     "samples": 268
+    },
+    {
+     "name": "振奋盔甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+     "useRate": 11.67,
+     "samples": 131
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 10.24,
+     "samples": 115
+    }
+   ]
+  },
+  {
+   "name": "辛德拉",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png",
+   "price": 3,
+   "samples": 492,
+   "useRate": 0.16,
+   "avg": 4.74,
+   "top4": 47.56,
+   "win": 8.54,
+   "threeStarRate": 21.75,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 22.96,
+     "samples": 118
+    },
+    {
+     "name": "班克斯的魔法帽",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+     "useRate": 10.12,
+     "samples": 52
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 8.17,
+     "samples": 42
+    }
+   ]
+  },
+  {
+   "name": "厄斐琉斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_aphelios.png",
+   "price": 5,
+   "samples": 427,
+   "useRate": 0.14,
+   "avg": 5.13,
+   "top4": 37.47,
+   "win": 8.43,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 31.29,
+     "samples": 348
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 22.03,
+     "samples": 245
+    },
+    {
+     "name": "海妖之怒",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+     "useRate": 8.27,
+     "samples": 92
+    }
+   ]
+  },
+  {
+   "name": "派克",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_pyke.png",
+   "price": 5,
+   "samples": 407,
+   "useRate": 0.13,
+   "avg": 4.67,
+   "top4": 48.16,
+   "win": 9.83,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 14.74,
+     "samples": 74
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 14.14,
+     "samples": 71
+    },
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 10.16,
+     "samples": 51
+    }
+   ]
+  },
+  {
+   "name": "贝蕾亚",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_briar.png",
+   "price": 3,
+   "samples": 401,
+   "useRate": 0.13,
+   "avg": 4.2,
+   "top4": 52.87,
+   "win": 24.69,
+   "threeStarRate": 10.22,
+   "equips": [
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 13.62,
+     "samples": 38
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 13.62,
+     "samples": 38
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 10.39,
+     "samples": 29
+    }
+   ]
+  },
+  {
+   "name": "凯隐",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayn.png",
+   "price": 1,
+   "samples": 365,
+   "useRate": 0.12,
+   "avg": 5.17,
+   "top4": 36.99,
+   "win": 7.95,
+   "threeStarRate": 8.22,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 12.96,
+     "samples": 7
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 7.41,
+     "samples": 4
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 5.56,
+     "samples": 3
+    }
+   ]
+  },
+  {
+   "name": "亚索",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yasuo.png",
+   "price": 4,
+   "samples": 359,
+   "useRate": 0.12,
+   "avg": 4.92,
+   "top4": 41.78,
+   "win": 9.47,
+   "threeStarRate": 0.56,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 21.59,
+     "samples": 198
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 13.74,
+     "samples": 126
+    },
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 11.89,
+     "samples": 109
+    }
+   ]
+  },
+  {
+   "name": "芸阿娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yunara.png",
+   "price": 1,
+   "samples": 356,
+   "useRate": 0.12,
+   "avg": 4.44,
+   "top4": 50.0,
+   "win": 23.03,
+   "threeStarRate": 15.45,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 21.31,
+     "samples": 39
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 13.11,
+     "samples": 24
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 9.29,
+     "samples": 17
+    }
+   ]
+  },
+  {
+   "name": "赛娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_senna.png",
+   "price": 3,
+   "samples": 328,
+   "useRate": 0.11,
+   "avg": 5.24,
+   "top4": 35.67,
+   "win": 8.23,
+   "threeStarRate": 22.87,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 20.35,
+     "samples": 106
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 12.86,
+     "samples": 67
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 9.21,
+     "samples": 48
+    }
+   ]
+  },
+  {
+   "name": "迦娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_janna.png",
+   "price": 5,
+   "samples": 302,
+   "useRate": 0.1,
+   "avg": 4.15,
+   "top4": 57.62,
+   "win": 14.57,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 11.4,
+     "samples": 49
+    },
+    {
+     "name": "莫雷洛秘典",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+     "useRate": 9.53,
+     "samples": 41
+    },
+    {
+     "name": "天祈绘卷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/s19_scrollofheavenlyprayer.png",
+     "useRate": 9.53,
+     "samples": 41
+    }
+   ]
+  },
+  {
+   "name": "阿利斯塔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alistar.png",
+   "price": 4,
+   "samples": 301,
+   "useRate": 0.1,
+   "avg": 4.67,
+   "top4": 45.85,
+   "win": 11.96,
+   "threeStarRate": 1.0,
+   "equips": [
+    {
+     "name": "石像鬼石板甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+     "useRate": 16.23,
+     "samples": 98
+    },
+    {
+     "name": "圣盾使的誓约",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+     "useRate": 15.56,
+     "samples": 94
+    },
+    {
+     "name": "狂徒铠甲",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+     "useRate": 12.42,
+     "samples": 75
+    }
+   ]
+  },
+  {
+   "name": "纳什男爵",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_baronnashor.png",
+   "price": 5,
+   "samples": 291,
+   "useRate": 0.1,
+   "avg": 3.1,
+   "top4": 76.29,
+   "win": 23.71,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 11.36,
+     "samples": 90
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 9.6,
+     "samples": 76
+    },
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 8.33,
+     "samples": 66
+    }
+   ]
+  },
+  {
+   "name": "李青",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leesin.png",
+   "price": 5,
+   "samples": 278,
+   "useRate": 0.09,
+   "avg": 3.49,
+   "top4": 69.42,
+   "win": 18.35,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "天祈绘卷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/s19_scrollofheavenlyprayer.png",
+     "useRate": 11.71,
+     "samples": 48
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 10.24,
+     "samples": 42
+    },
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 10,
+     "samples": 41
+    }
+   ]
+  },
+  {
+   "name": "佐伊",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zoe.png",
+   "price": 1,
+   "samples": 245,
+   "useRate": 0.08,
+   "avg": 4.98,
+   "top4": 43.67,
+   "win": 3.67,
+   "threeStarRate": 60.0,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 16.24,
+     "samples": 44
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 12.18,
+     "samples": 33
+    },
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 8.49,
+     "samples": 23
+    }
+   ]
+  },
+  {
+   "name": "阿卡丽(真实伤害)",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_akali_td.png",
+   "price": 5,
+   "samples": 235,
+   "useRate": 0.08,
+   "avg": 4.38,
+   "top4": 51.91,
+   "win": 12.77,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 9.72,
+     "samples": 42
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 8.33,
+     "samples": 36
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 5.56,
+     "samples": 24
+    }
+   ]
+  },
+  {
+   "name": "格雷福斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_graves.png",
+   "price": 4,
+   "samples": 215,
+   "useRate": 0.07,
+   "avg": 4.88,
+   "top4": 45.58,
+   "win": 8.37,
+   "threeStarRate": 2.79,
+   "equips": [
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 10.03,
+     "samples": 35
+    },
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 8.88,
+     "samples": 31
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 8.31,
+     "samples": 29
+    }
+   ]
+  },
+  {
+   "name": "伊芙琳",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_evelynn.png",
+   "price": 3,
+   "samples": 171,
+   "useRate": 0.06,
+   "avg": 5.46,
+   "top4": 29.82,
+   "win": 6.43,
+   "threeStarRate": 41.52,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 13.39,
+     "samples": 32
+    },
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 12.55,
+     "samples": 30
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 11.3,
+     "samples": 27
+    }
+   ]
+  },
+  {
+   "name": "伊泽瑞尔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ezreal.png",
+   "price": 2,
+   "samples": 166,
+   "useRate": 0.05,
+   "avg": 5.42,
+   "top4": 34.34,
+   "win": 3.61,
+   "threeStarRate": 6.02,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 17.02,
+     "samples": 8
+    },
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 10.64,
+     "samples": 5
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 8.51,
+     "samples": 4
+    }
+   ]
+  },
+  {
+   "name": "卡蜜尔",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_camille.png",
+   "price": 2,
+   "samples": 154,
+   "useRate": 0.05,
+   "avg": 4.99,
+   "top4": 40.26,
+   "win": 10.39,
+   "threeStarRate": 1.3,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 30.77,
+     "samples": 4
+    },
+    {
+     "name": "五杀乐队纹章",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41909.png",
+     "useRate": 15.38,
+     "samples": 2
+    },
+    {
+     "name": "反曲之弓",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+     "useRate": 7.69,
+     "samples": 1
+    }
+   ]
+  },
+  {
+   "name": "奇亚娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_qiyana.png",
+   "price": 2,
+   "samples": 153,
+   "useRate": 0.05,
+   "avg": 5.69,
+   "top4": 28.76,
+   "win": 7.19,
+   "threeStarRate": 33.99,
+   "equips": [
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 15.89,
+     "samples": 24
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 15.23,
+     "samples": 23
+    },
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 10.6,
+     "samples": 16
+    }
+   ]
+  },
+  {
+   "name": "塔莉娅",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taliyah.png",
+   "price": 5,
+   "samples": 150,
+   "useRate": 0.05,
+   "avg": 3.76,
+   "top4": 68.0,
+   "win": 13.33,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 11.52,
+     "samples": 28
+    },
+    {
+     "name": "虚空之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+     "useRate": 10.7,
+     "samples": 26
+    },
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 9.88,
+     "samples": 24
+    }
+   ]
+  },
+  {
+   "name": "凯南",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kennen.png",
+   "price": 1,
+   "samples": 143,
+   "useRate": 0.05,
+   "avg": 2.8,
+   "top4": 78.32,
+   "win": 39.86,
+   "threeStarRate": 94.41,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 29.84,
+     "samples": 128
+    },
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 21.91,
+     "samples": 94
+    },
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 19.81,
+     "samples": 85
+    }
+   ]
+  },
+  {
+   "name": "娑娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sona_pentakill.png",
+   "price": 5,
+   "samples": 113,
+   "useRate": 0.04,
+   "avg": 2.02,
+   "top4": 90.27,
+   "win": 59.29,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 16.78,
+     "samples": 49
+    },
+    {
+     "name": "适应性头盔",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+     "useRate": 15.07,
+     "samples": 44
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 13.01,
+     "samples": 38
+    }
+   ]
+  },
+  {
+   "name": "娑娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sona_heartsteel.png",
+   "price": 5,
+   "samples": 101,
+   "useRate": 0.03,
+   "avg": 3.4,
+   "top4": 70.3,
+   "win": 33.66,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 20.3,
+     "samples": 54
+    },
+    {
+     "name": "适应性头盔",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+     "useRate": 14.66,
+     "samples": 39
+    },
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 10.15,
+     "samples": 27
+    }
+   ]
+  },
+  {
+   "name": "阿卡丽(K/DA)",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_akali_kda.png",
+   "price": 5,
+   "samples": 82,
+   "useRate": 0.03,
+   "avg": 5.11,
+   "top4": 35.37,
+   "win": 8.54,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 13.98,
+     "samples": 13
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 11.83,
+     "samples": 11
+    },
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 10.75,
+     "samples": 10
+    }
+   ]
+  },
+  {
+   "name": "韦鲁斯",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_varus.png",
+   "price": 1,
+   "samples": 80,
+   "useRate": 0.03,
+   "avg": 5.63,
+   "top4": 27.5,
+   "win": 3.75,
+   "threeStarRate": 16.25,
+   "equips": [
+    {
+     "name": "最后的轻语",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+     "useRate": 11.76,
+     "samples": 4
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 8.82,
+     "samples": 3
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 8.82,
+     "samples": 3
+    }
+   ]
+  },
+  {
+   "name": "雷克顿",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_renekton.png",
+   "price": 2,
+   "samples": 73,
+   "useRate": 0.02,
+   "avg": 5.62,
+   "top4": 27.4,
+   "win": 2.74,
+   "threeStarRate": 84.93,
+   "equips": [
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 20.95,
+     "samples": 44
+    },
+    {
+     "name": "斯特拉克的挑战护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+     "useRate": 19.05,
+     "samples": 40
+    },
+    {
+     "name": "泰坦的坚决",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
+     "useRate": 18.1,
+     "samples": 38
+    }
+   ]
+  },
+  {
+   "name": "卡特琳娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_katarina.png",
+   "price": 1,
+   "samples": 72,
+   "useRate": 0.02,
+   "avg": 5.08,
+   "top4": 40.28,
+   "win": 18.06,
+   "threeStarRate": 8.33,
+   "equips": [
+    {
+     "name": "夜之锋刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+     "useRate": 11.76,
+     "samples": 2
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 11.76,
+     "samples": 2
+    },
+    {
+     "name": "强袭者的链枷",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/strikersflail.png",
+     "useRate": 11.76,
+     "samples": 2
+    }
+   ]
+  },
+  {
+   "name": "安妮",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_annie.png",
+   "price": 2,
+   "samples": 38,
+   "useRate": 0.01,
+   "avg": 5.21,
+   "top4": 36.84,
+   "win": 0.0,
+   "threeStarRate": 84.21,
+   "equips": [
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 25.89,
+     "samples": 29
+    },
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 16.96,
+     "samples": 19
+    },
+    {
+     "name": "大天使之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+     "useRate": 10.71,
+     "samples": 12
+    }
+   ]
+  },
+  {
+   "name": "娑娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sona_ionicspark.png",
+   "price": 5,
+   "samples": 33,
+   "useRate": 0.01,
+   "avg": 3.15,
+   "top4": 78.79,
+   "win": 24.24,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "适应性头盔",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+     "useRate": 23.4,
+     "samples": 22
+    },
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 14.89,
+     "samples": 14
+    },
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 12.77,
+     "samples": 12
+    }
+   ]
+  },
+  {
+   "name": "奥拉夫",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png",
+   "price": 1,
+   "samples": 27,
+   "useRate": 0.01,
+   "avg": 5.22,
+   "top4": 33.33,
+   "win": 0.0,
+   "threeStarRate": 96.3,
+   "equips": [
+    {
+     "name": "鬼索的狂暴之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+     "useRate": 37.5,
+     "samples": 30
+    },
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 18.75,
+     "samples": 15
+    },
+    {
+     "name": "海妖之怒",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+     "useRate": 11.25,
+     "samples": 9
+    }
+   ]
+  },
+  {
+   "name": "萨勒芬妮",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine.png",
+   "price": 2,
+   "samples": 27,
+   "useRate": 0.01,
+   "avg": 7.81,
+   "top4": 0.0,
+   "win": 0.0,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "朔极之矛",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+     "useRate": 11.43,
+     "samples": 4
+    },
+    {
+     "name": "女神之泪",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png",
+     "useRate": 8.57,
+     "samples": 3
+    },
+    {
+     "name": "秘法手套",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+     "useRate": 8.57,
+     "samples": 3
+    }
+   ]
+  },
+  {
+   "name": "瑟提",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png",
+   "price": 1,
+   "samples": 21,
+   "useRate": 0.01,
+   "avg": 4.71,
+   "top4": 52.38,
+   "win": 0.0,
+   "threeStarRate": 100.0,
+   "equips": [
+    {
+     "name": "无尽之刃",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+     "useRate": 30.16,
+     "samples": 19
+    },
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 20.63,
+     "samples": 13
+    },
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 7.94,
+     "samples": 5
+    }
+   ]
+  },
+  {
+   "name": "莉莉娅",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lillia.png",
+   "price": 1,
+   "samples": 13,
+   "useRate": 0.0,
+   "avg": 5.23,
+   "top4": 30.77,
+   "win": 7.69,
+   "threeStarRate": 100.0,
+   "equips": [
+    {
+     "name": "汲取剑",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+     "useRate": 12.12,
+     "samples": 4
+    },
+    {
+     "name": "泰坦的坚决",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
+     "useRate": 12.12,
+     "samples": 4
+    },
+    {
+     "name": "大天使之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+     "useRate": 12.12,
+     "samples": 4
+    }
+   ]
+  },
+  {
+   "name": "伊莉丝",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png",
+   "price": 1,
+   "samples": 8,
+   "useRate": 0.0,
+   "avg": 6.5,
+   "top4": 0.0,
+   "win": 0.0,
+   "threeStarRate": 75.0,
+   "equips": [
+    {
+     "name": "正义之手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+     "useRate": 27.78,
+     "samples": 5
+    },
+    {
+     "name": "珠光护手",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+     "useRate": 22.22,
+     "samples": 4
+    },
+    {
+     "name": "泰坦的坚决",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
+     "useRate": 11.11,
+     "samples": 2
+    }
+   ]
+  },
+  {
+   "name": "娑娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sona_truedamage.png",
+   "price": 5,
+   "samples": 4,
+   "useRate": 0.0,
+   "avg": 2.25,
+   "top4": 75.0,
+   "win": 75.0,
+   "threeStarRate": 0.0,
+   "equips": [
+    {
+     "name": "蓝霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+     "useRate": 30,
+     "samples": 3
+    },
+    {
+     "name": "红霸符",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+     "useRate": 20,
+     "samples": 2
+    },
+    {
+     "name": "大天使之杖",
+     "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+     "useRate": 20,
+     "samples": 2
+    }
+   ]
+  },
+  {
+   "name": "娑娜",
+   "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sona.png",
+   "price": 5,
+   "samples": 1,
+   "useRate": 0.0,
+   "avg": 2.0,
+   "top4": 100.0,
+   "win": 0.0,
+   "threeStarRate": 0.0,
+   "equips": []
+  }
+ ]
+}

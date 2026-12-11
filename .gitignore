@@ -1,35 +1,24 @@
 # 抓取与渲染的中间产物
-_tmp_html/
-_tmp_hot/
+_tmp_*/
 _tmp_*.html
 _p*.png
+_probe/
 *.pyc
 __pycache__/
 
-# 抓取的原始网页与调试文件（体积大，可重新抓取）
-raw/
-tactics_tools_raw.html
-qq_tft_strategy.html
-s19_comp_cards.html
-themewebsite.js
-tftlib.umd.js
-tftdatalib.umd.js
+# 无头 Chrome 的持久化配置目录（探测/渲染用）
+.chrome-prof/
+.prof/
 
-# 官方详情原始 JSON（约 31MB，可由 fetch_detail.py 重新抓取）
-qq_official_s19_detail.json
-qq_official_s19_comps.json
-tactics_tools_s19_comps.json
-s19_teamplanner.json
-
-# 生成的图片产物
+# 生成的图片产物（本地生成，不入库）
 *.png
 cards/
 
-# fetch log
+# 抓取日志
 daily_fetch.log
 
 # 助手/IDE 专用配置（不属于项目本身）
 .workbuddy/
 
-# 旧版合并图备份
-*_old_full.png.bak
+# 渲染时的临时目录（Chrome profile / 截图中间产物）
+tmp*/

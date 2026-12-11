@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""金铲铲之战 S20 阵容数据工具 · 统一入口。
+
+数据源（全部为国服，无外服、无需登录）：
+  腾讯官方阵容库  game.gtimg.cn/.../jkzlkauto        42 套官方阵容（评级 / 站位 / 装备 / 海克斯 / 阵容码）
+  腾讯官方资料库  game.gtimg.cn/.../jkzlk/js         棋子 / 羁绊 / 装备 / 海克斯 + 全部图标
+  dataj          www.dataj.cc                        阵容与弈子统计（主统计源，带真实样本量）
+  datatft        jcc.datatft.com                     弈子 / 羁绊 / 装备统计（第二统计源，23.5 万局）
+  jccvvvip       jccvvvip.com                        阵容码与打法（统计为 dataj 二次整理，不作口径）
+
+命令：
+  python jcc.py winrate [--min 150]   生成胜率榜一图流
+  python jcc.py crosscheck            两源弈子统计交叉校验
+  python jcc.py list                  列出已入库阵容
+  python jcc.py refresh               抓取全部数据源（含校验）
+  python jcc.py status                查看各源数据时间与规模
+  python jcc.py compare               云顶 vs 金铲铲 棋子属性差异
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+SRC = BASE / "sources" / "jcc"
+
+# (脚本, 说明, 是否可跳过失败)
+FETCHERS = [
+    ("fetch_jcc.py", "腾讯官方阵容库 + 资料库", False),
+    ("fetch_dataj.py", "dataj 阵容榜 + 弈子统计", False),
+    ("fetch_jcc_comps.py", "datatft 阵容榜 + 静态包", True),
+    ("fetch_vvvip.py", "jccvvvip 阵容码与打法", True),
+]
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def run(script: str, *args: str) -> int:
+    """在当前目录下跑一个脚本，透传输出。"""
+    cmd = [sys.executable, str(BASE / script), *args]
+    return subprocess.call(cmd, cwd=str(BASE))
+
+
+def load(name: str) -> dict | None:
+    p = SRC / name
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+# ---------------------------------------------------------------- 命令
+
+def cmd_winrate(args: argparse.Namespace) -> int:
+    return run("make_jcc_winrate.py", "--min", str(args.min))
+
+
+def cmd_crosscheck(args: argparse.Namespace) -> int:
+    return run("jcc_crosscheck.py", "--md")
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    return run("jcc_compare.py", "--json")
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    dj = load("dataj_comps.json")
+    comps = (dj or {}).get("comps") or []
+    if not comps:
+        log("没有阵容数据，先运行：python jcc.py refresh")
+        return 1
+
+    vv = {(c.get("name") or ""): c for c in (load("vvvip_comps.json") or {}).get("comps", [])}
+    rows = sorted(comps, key=lambda c: -(c.get("top4") or 0))
+    log(f"共 {len(rows)} 套（dataj 统计口径）\n")
+    log(f"{'#':>3}  {'阵容':22} {'前四率':>7} {'登顶率':>7} {'均名':>6} "
+        f"{'样本':>7}  {'羁绊'}")
+    for i, c in enumerate(rows, 1):
+        name = (c.get("name") or "").strip()[:22]
+        traits = "/".join((c.get("traits") or [])[:4])
+        log(f"{i:>3}  {name:24} {c.get('top4') or 0:>6.1f}% {c.get('win') or 0:>6.1f}% "
+            f"{c.get('avg') or 0:>6.2f} {c.get('samples') or 0:>7,}  {traits}")
+    if vv:
+        log(f"\n另有 jccvvvip 收录 {len(vv)} 套（含阵容码 {sum(1 for v in vv.values() if v.get('code'))} 套）")
+    return 0
+
+
+def cmd_refresh(args: argparse.Namespace) -> int:
+    log(f"开始抓取 · {datetime.now():%Y-%m-%d %H:%M:%S}")
+    failed = []
+    for script, desc, optional in FETCHERS:
+        log(f"\n=== {desc}（{script}）===")
+        code = run(script)
+        if code != 0:
+            if optional:
+                log(f"  {desc} 失败（可选源，继续）")
+            else:
+                log(f"  {desc} 失败")
+                failed.append(desc)
+    log("\n=== 双源交叉校验 ===")
+    run("jcc_crosscheck.py", "--md")
+
+    if args.images:
+        log("\n=== 出图 ===")
+        run("make_jcc_winrate.py", "--min", str(args.min))
+
+    log("")
+    if failed:
+        log(f"完成，但有 {len(failed)} 个必需源失败：{'、'.join(failed)}")
+        return 1
+    log("全部完成")
+    return 0
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    meta = load("meta.json") or {}
+    log(f"版本：{meta.get('season', '?')} {meta.get('season_name', '')} "
+        f"v{meta.get('version', '?')}（mode {meta.get('mode', '?')}）")
+    if meta.get("fetched"):
+        log(f"官方资料抓取于 {meta['fetched']}")
+
+    log("\n【数据源状态】")
+    checks = [
+        ("腾讯官方阵容库", "lineup.json", lambda d: f"{len(d.get('lineup_list') or [])} 套"),
+        ("腾讯官方资料库", "chess.js", lambda d: f"{len(d.get('data') or {})} 条棋子记录"),
+        ("腾讯官方羁绊", "trait.js", lambda d: f"{len(d.get('data') or {})} 个羁绊"),
+        ("dataj 阵容", "dataj_comps.json",
+         lambda d: f"{len(d.get('comps') or [])} 套 · 样本 {sum(c.get('samples') or 0 for c in d.get('comps') or []):,}"),
+        ("dataj 弈子", "dataj_heroes.json", lambda d: f"{len(d.get('heroes') or [])} 个"),
+        ("datatft 统计", "datatft_explore.json",
+         lambda d: f"{len(d.get('units') or [])} 弈子 / {len(d.get('traits') or [])} 羁绊 / "
+                   f"{len(d.get('equips') or [])} 装备 · {(d.get('base') or {}).get('count', 0):,} 局"),
+        ("datatft 阵容榜", "comps.json", lambda d: f"{len(d.get('comps') or [])} 套"),
+        ("jccvvvip 阵容码", "vvvip_comps.json",
+         lambda d: f"{len(d.get('comps') or [])} 套 · 含码 {d.get('with_code', 0)} 套"),
+        ("双源校验", "crosscheck.json",
+         lambda d: f"共有 {(d.get('stats') or {}).get('common')} 弈子 · "
+                   f"前四率平均偏差 {(d.get('stats') or {}).get('top4_mae')}pp"),
+    ]
+    for label, filename, fmt in checks:
+        d = load(filename)
+        if d is None:
+            log(f"  {label:14} 缺失")
+            continue
+        try:
+            detail = fmt(d)
+        except (AttributeError, TypeError):
+            detail = "结构异常"
+        stamp = d.get("fetched") or d.get("_fetchedAt") or d.get("generated") or ""
+        log(f"  {label:14} {detail}" + (f"  ({stamp})" if stamp else ""))
+
+    out = BASE / "金铲铲胜率榜_S20.png"
+    if out.exists():
+        mtime = datetime.fromtimestamp(out.stat().st_mtime)
+        log(f"\n胜率榜图片：{out.name}（{mtime:%m-%d %H:%M}，{out.stat().st_size // 1024} KB）")
+    else:
+        log("\n胜率榜图片：尚未生成，运行 python jcc.py winrate")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="金铲铲之战 S20 阵容数据工具")
+    sub = ap.add_subparsers(dest="cmd")
+
+    p = sub.add_parser("winrate", help="生成胜率榜一图流")
+    p.add_argument("--min", type=int, default=150, help="样本门槛（默认 150）")
+    p.set_defaults(func=cmd_winrate)
+
+    sub.add_parser("crosscheck", help="两源弈子统计交叉校验").set_defaults(func=cmd_crosscheck)
+    sub.add_parser("compare", help="云顶 vs 金铲铲 属性差异").set_defaults(func=cmd_compare)
+    sub.add_parser("list", help="列出已入库阵容").set_defaults(func=cmd_list)
+    sub.add_parser("status", help="查看数据源状态").set_defaults(func=cmd_status)
+
+    p = sub.add_parser("refresh", help="抓取全部数据源")
+    p.add_argument("--images", action="store_true", help="顺便出图")
+    p.add_argument("--min", type=int, default=150, help="出图时的样本门槛")
+    p.set_defaults(func=cmd_refresh)
+
+    args = ap.parse_args()
+    if not getattr(args, "func", None):
+        ap.print_help()
+        return 0
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -19,6 +19,7 @@
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 import time
@@ -27,7 +28,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 LOG = BASE / "daily_fetch.log"
-TASK_NAME = "TFT-DailyFetch"
+TASK_NAME = "JCC-DailyFetch"
 
 sys.path.insert(0, str(BASE))
 
@@ -41,25 +42,28 @@ def log(msg: str) -> None:
 
 def run_once() -> bool:
     """执行一次完整抓取 + 出图。返回是否成功。"""
-    import tft
+    import jcc
 
     log("开始每日抓取")
     try:
-        if not tft.cmd_refresh(["--images"]):
-            log("每日抓取或出图失败，请检查上面的步骤输出")
-            return False
+        code = jcc.cmd_refresh(argparse.Namespace(images=True, min=150))
     except Exception as exc:
         log(f"!! 抓取异常: {exc!r}")
         return False
+    if code != 0:
+        log("部分数据源失败，已按可跳过的源继续；详见上面的步骤输出")
 
-    # 汇报抓取结果
+    # 汇报结果
     try:
         import json
-        det = BASE / "qq_official_s19_detail.json"
-        if det.exists():
-            d = json.loads(det.read_text(encoding="utf-8"))
-            log(f"官方数据: 版本 {d.get('version')} 统计日期 {d.get('date')} "
-                f"阵容 {len(d.get('comps') or [])} 套")
+        meta = BASE / "sources" / "jcc" / "meta.json"
+        dj = BASE / "sources" / "jcc" / "dataj_comps.json"
+        if meta.exists() and dj.exists():
+            m = json.loads(meta.read_text(encoding="utf-8"))
+            d = json.loads(dj.read_text(encoding="utf-8"))
+            rows = d.get("comps") or []
+            log(f"金铲铲 {m.get('season')} v{m.get('version')}："
+                f"dataj {len(rows)} 套 / 样本 {sum(c.get('samples') or 0 for c in rows):,} 局")
     except Exception as exc:
         log(f"读取结果失败: {exc!r}")
 

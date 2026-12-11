@@ -1,5 +1,26 @@
 # 更新日志
 
+## 2026-12-11 · 转为金铲铲专用，移除云顶遗留，新增两个数据源
+
+### 项目转向
+
+- 从云顶之弈 S19 转为**金铲铲之战 S20**（棱彩音乐盛典，资料库 `19.19.2` / mode 19）。两套游戏独立平衡，数据不可互套。
+- 移除 13 个云顶脚本：`fetch_tft_meta.py`、`fetch_detail.py`、`fetch_multi_sources.py`、`fetch_codex.py`、`build_cards.py`、`make_card_images.py`、`make_foreign_images.py`、`make_hot_comp_image.py`、`make_lolchess_images.py`、`make_multi_report.py`、`merge_foreign_rank.py`、`render_all.py`、`test_rank_sources.py`。
+- 入口从 `tft.py` 换成 `jcc.py`，命令变为 `status / refresh / winrate / list / crosscheck / compare`。
+- 渲染引擎抽出独立模块 `jcc_render.py`（CSS + page/shoot/trim/render_png），后续阵容图直接复用。
+- 清理 `.gitignore` 里的云顶路径，补上 `_probe/`、`.chrome-prof/`。
+
+### 新增数据源
+
+- **jccvvvip** `jccvvvip.com`：44 套阵容（30 套社区统计 + 14 套精选攻略），其中 22 套带阵容码，可直接游戏内导入。抓取脚本 `fetch_vvvip.py`，纯 HTTP 解析页面里的 `window.__RQ_STATE__`，不受接口限流影响。注意其统计是对 dataj 的二次整理，只取阵容码与打法标签。
+- **datatft 统计转正**：此前只存快照未参与流程，现作为第二统计源接入，提供 94 弈子 / 108 羁绊 / 145 装备 / 305 星级组合、23.5 万局的统计。
+
+### 交叉校验
+
+- 新增 `jcc_crosscheck.py`：把 datatft 与 dataj 的弈子统计逐一对齐（共 93 个），输出 `crosscheck_report.md`。
+  当前偏差：前四率平均 3.2pp（最大 15.5pp）、登顶率平均 1.6pp（最大 3.3pp）、平均名次 0.12。偏差在 3pp 量级，两源口径接近。
+- 修掉两个会造假的坑：dataj 把同一英雄拆多条（娑娜 570/113/33/1 局），按名字覆盖会取到 1 局那条，得出「前四率 100%」；现改为按样本量加权合并。datatft 的 key 拼写与官方不一致（`DA_Seraphine19_Indie` 对 `DA_SeraphineIndie19`、`DA_19_Ahri` 前后缀写反），映射集中到 `DT_ALIAS_NAME`。
+
 ## 2026-12-11 · 国服名称核验、前四率榜与外服对照
 
 ### 榜单
