@@ -36,6 +36,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from jcc_season import current_season
+
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "sources" / "jcc"
 SITE = "https://jcc.datatft.com"
@@ -216,7 +218,7 @@ def main() -> int:
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     payload = {
         "game": "金铲铲之战",
-        "season": "S20",
+        "season": current_season(OUT_DIR / "meta.json"),
         "source": COMPS_PAGE,
         "source_note": "datatft 金铲铲站阵容榜，默认口径（铂金及以上 / 最近 5 天），无头 Chrome 渲染后解析",
         "fetched": stamp,

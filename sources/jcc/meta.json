@@ -1,7 +1,8 @@
 {
  "game": "金铲铲之战",
  "version": "19.19.2",
- "season": "S20",
+ "season": "S19",
+ "season_official": "S20",
  "mode": "19",
  "season_name": "棱彩音乐盛典",
  "lineup_url": "https://game.gtimg.cn/images/lol/act/jkzlkauto/json/lineupJson/m20/11/19/lineup_detail_total.json",

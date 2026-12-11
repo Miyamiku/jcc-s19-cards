@@ -24,6 +24,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from jcc_season import current_season
+
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "sources" / "jcc"
 URL = "https://www.dataj.cc/comp"
@@ -182,7 +184,7 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
         "game": "金铲铲之战",
-        "season": "S20",
+        "season": current_season(OUT_DIR / "meta.json"),
         "source": URL,
         "source_note": "dataj 金铲铲大数据站阵容排行，服务端渲染页面内嵌统计；出场率单位为 %",
         "fetched": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

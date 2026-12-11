@@ -1,12 +1,25 @@
 # 更新日志
 
+## 2026-12-11 · 赛季号改为跟版本号走（S20 → S19）
+
+- **对外标签统一为 S19**。腾讯 `versiondataconfig.js` 把当前这套写作 `S20`（19.19.2 / mode 19），
+  但云顶 `chess.js` 的 `2026.S19 / 16.24` 与它同源：云顶 101 个棋子与配置 `S20` 名单重合 **91**，
+  与配置 `S19`（英雄联盟传奇）只重 **61**，差异全是乐器/偶像单位的本地化名
+  （尤克里里 ↔ 小提琴、炼狱偶像 ↔ 地狱偶像）。即**同一套内容、编号差一位**，按用户要求跟版本号走。
+- 新增 `jcc_season.py` 集中换算：`display_season()`（配置号 → 展示号）、`current_season()`（读 meta）。
+  `meta.json` 现在同时存 `season`（S19，展示）与 `season_official`（S20，配置原文）；
+  抓取 URL 仍用配置原文（`lineupJson/m20/11/19`、`js/19/19.19.2-S20`），不能跟着标签改。
+- `jcc_compare.py` 不再用硬编码 `SEASON_MAP`，改成两边归一后比较；归一后不一致直接拒绝数值对比。
+- 产出改名 `金铲铲胜率榜_S19.png`；图内标题与副标题写明「赛季 S19 棱彩音乐盛典 v19.19.2
+  （跟云顶版本号；金铲铲配置原文写作 S20，两套编号差一位）」。
+
 ## 2026-12-11 · 全量自检与修复
 
 - **属性对比的匹配逻辑重写**（`jcc_compare.py`）。原来只按名字比，把 12 个被拆成变体的棋子算成「仅一侧有」：
   金铲铲写「阿卡丽(K/DA)」「阿卡丽(真实伤害)」，云顶写 `raceIds`；「塔莉娅 / 塔莉垭」还有一个错字。
   现按 **(归一化名, 形态)** 配对，形态从括号标记和 `raceIds` 两端对齐，结果从「91 同名 / 8 差异 / 23 条单侧噪点」
   变成 **94 同名 / 6 差异 / 0 条单侧**。0 费单位（克隆体、乐器、召唤物，`species/class = -1`）全部排除。
-- 补上赛季映射：云顶 `2026.S19` ↔ 金铲铲 `S20`（同一套音乐盛典，编号差一位）。映射不上时直接拒绝比较，
+- 补上赛季映射：云顶 `2026.S19` ↔ 金铲铲 `S20`（同一套音乐盛典，编号差一位；后统一改称 S19，见上条）。映射不上时直接拒绝比较，
   不再只按文件时间判断「版本同步」。
 - 无蓝条棋子的写法差异（云顶 4/4、金铲铲 0/0）不再报成属性差异 —— 史密奇、烬两条假阳性消失。
 - **抓取失败不再覆盖旧快照**。datatft 限流时接口返回 `{"success":false,"message":"系统异常…"}`，
@@ -29,7 +42,7 @@
 
 ### 项目转向
 
-- 从云顶之弈 S19 转为**金铲铲之战 S20**（棱彩音乐盛典，资料库 `19.19.2` / mode 19）。两套游戏独立平衡，数据不可互套。
+- 从云顶之弈 S19 转为**金铲铲之战**（棱彩音乐盛典，资料库 `19.19.2` / mode 19；配置写 S20，现统一标 S19）。两套游戏独立平衡，数据不可互套。
 - 移除 13 个云顶脚本：`fetch_tft_meta.py`、`fetch_detail.py`、`fetch_multi_sources.py`、`fetch_codex.py`、`build_cards.py`、`make_card_images.py`、`make_foreign_images.py`、`make_hot_comp_image.py`、`make_lolchess_images.py`、`make_multi_report.py`、`merge_foreign_rank.py`、`render_all.py`、`test_rank_sources.py`。
 - 入口从 `tft.py` 换成 `jcc.py`，命令变为 `status / refresh / winrate / list / crosscheck / compare`。
 - 渲染引擎抽出独立模块 `jcc_render.py`（CSS + page/shoot/trim/render_png），后续阵容图直接复用。

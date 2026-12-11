@@ -24,6 +24,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from jcc_season import display_season
+
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "sources" / "jcc"
 
@@ -99,16 +101,19 @@ def resolve_version() -> dict:
     conf = max(newest, key=lambda r: _vkey(str(r.get("version", "0"))))
 
     mode = str(conf.get("mode") or "19")
-    season = str(conf.get("season") or "S20")
+    official = str(conf.get("season") or "S20")
+    season = display_season(official)          # 对外标签，跟云顶版本号走
     ver = str(conf.get("version") or "")
     # 资料库目录直接用配置里的 herourl，例如 /19/19.19.2-S20/chess.js
     hero_url = str(conf.get("herourl") or "")
-    lib = f"{CDN}/js{hero_url.rsplit('/', 1)[0]}" if hero_url else f"{CDN}/js/{mode}/{ver}-{season}"
-    # 阵容库：m{赛季数字}/{渠道}/{mode}
-    season_num = season[1:] if season.startswith("S") else season
+    lib = (f"{CDN}/js{hero_url.rsplit('/', 1)[0]}" if hero_url
+           else f"{CDN}/js/{mode}/{ver}-{official}")
+    # 阵容库：m{配置赛季数字}/{渠道}/{mode}，这里必须用配置原文
+    season_num = official[1:] if official.startswith("S") else official
     return {
         "version": ver,
         "season": season,
+        "season_official": official,
         "mode": mode,
         "name": conf.get("name"),
         "lib": lib,
@@ -187,7 +192,8 @@ def fetch_datatft() -> dict:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     ver = resolve_version()
-    log(f"金铲铲版本 {ver['version']} / {ver['season']} / mode {ver['mode']} / {ver['name']}")
+    log(f"金铲铲版本 {ver['version']} / {ver['season']}（配置原文 {ver['season_official']}）"
+        f" / mode {ver['mode']} / {ver['name']}")
 
     if "--check" in sys.argv:
         print(json.dumps({k: v for k, v in ver.items() if k != "raw"},
@@ -198,6 +204,7 @@ def main() -> None:
         "game": "金铲铲之战",
         "version": ver["version"],
         "season": ver["season"],
+        "season_official": ver["season_official"],
         "mode": ver["mode"],
         "season_name": ver["name"],
         "lineup_url": ver["lineup"],

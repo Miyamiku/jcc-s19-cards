@@ -205,7 +205,7 @@ def main() -> int:
 
     if args.md:
         lines = [
-            "# 金铲铲 S20 双源交叉校验",
+            "# 金铲铲 S19 双源交叉校验",
             "",
             f"生成时间：{payload['generated']}",
             "",

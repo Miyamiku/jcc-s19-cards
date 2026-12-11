@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成金铲铲之战 S20 胜率榜一图流。
+"""生成金铲铲之战 S19 胜率榜一图流。
 
 数据：
   sources/jcc/dataj_comps.json    dataj 金铲铲大数据 · 阵容排行（含样本量）
@@ -14,7 +14,7 @@
   阵容名用统计源（dataj）原名，官方阵容库只作评级对照，改名为「官方同款」。
 
 用法：
-  python make_jcc_winrate.py               生成 金铲铲胜率榜_S20.png
+  python make_jcc_winrate.py               生成 金铲铲胜率榜_S19.png
   python make_jcc_winrate.py --min 300     改样本门槛
   python make_jcc_winrate.py --top 20      只出一半
 """
@@ -43,6 +43,14 @@ ALIAS = {
 
 def load(name: str) -> dict:
     return json.loads((SRC / name).read_text(encoding="utf-8"))
+
+
+def load_meta() -> dict:
+    """赛季与版本，取自抓取时写下的 meta.json。"""
+    try:
+        return json.loads((SRC / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
 
 
 def _chess_rows() -> list[dict]:
@@ -264,7 +272,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--min", type=int, default=150, help="样本门槛（局，默认 150）")
     ap.add_argument("--top", type=int, default=30, help="最多展示几套")
-    ap.add_argument("--out", default="金铲铲胜率榜_S20.png")
+    ap.add_argument("--out", default="金铲铲胜率榜_S19.png")
     args = ap.parse_args()
 
     comps = prepare(args.min)
@@ -275,12 +283,19 @@ def main() -> int:
     total = sum(c["samples"] for c in comps)
     matched = sum(1 for c in comps if c["offTier"])
 
-    head = ('<div class="head"><h1>金铲铲之战 S20 胜率榜 · 一图流</h1>'
+    meta = load_meta()
+    season = meta.get("season") or "S19"
+    label = " ".join(x for x in (
+        season, meta.get("season_name") or "",
+        f"v{meta.get('version')}" if meta.get("version") else "") if x)
+    head = ('<div class="head"><h1>金铲铲之战 %s 胜率榜 · 一图流</h1>'
             '<div class="sub">数据源 <b>dataj 金铲铲大数据</b>（%d 套 · 入榜样本 %s 局）'
             '　·　评级对照 <b>腾讯官方阵容库</b>（%d 套已匹配）<br>'
             '仅统计样本 ≥ <b>%d</b> 局的阵容，按 <b>登顶率</b>的 Wilson 95%% 置信下界排序；'
-            '小样本虚高会被下界压下去</div></div>'
-            % (len(comps), f"{total:,}", matched, args.min))
+            '小样本虚高会被下界压下去<br>赛季 <b>%s</b>'
+            '（跟云顶版本号；金铲铲配置原文写作 %s，两套编号差一位）</div></div>'
+            % (season, len(comps), f"{total:,}", matched, args.min, label,
+               meta.get("season_official") or "S20"))
     foot = ('数据来源：dataj 金铲铲大数据站阵容排行（铂金及以上口径，样本量取自站点原始字段）'
             '· 羁绊图标与棋子头像取自腾讯官方资料库 · 腾讯官方阵容库按「主 C 名 + 棋子集合 '
             'Jaccard ≥ 55%」匹配，只取评级，阵容名仍用统计源原名。'

@@ -19,6 +19,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from jcc_season import display_season
+
 BASE = Path(__file__).resolve().parent
 JCC = BASE / "sources" / "jcc"
 
@@ -35,8 +37,13 @@ VARIANT_HINT = [
     ("真实伤害", "TrueDamage19"),
 ]
 
-# 云顶赛季编号与金铲铲错开一位：云顶 2026.S19 与 金铲铲 S20 是同一套内容
-SEASON_MAP = {"2026.S19": "S20"}
+# 云顶 chess.js 的赛季字段形如 "2026.S19"，金铲铲配置写 "S20"：
+# 两边归一成云顶编号再比，归一后不一致说明内容不是同一套，不做数值对比
+def _season_of(raw: str | None, mobile: bool = False) -> str:
+    text = str(raw or "")
+    m = re.search(r"S\d+", text)
+    token = m.group(0) if m else text.strip()
+    return display_season(token) if mobile else token
 
 # (展示名, 云顶字段, 金铲铲字段, 是否取整)
 FIELDS = [
@@ -185,9 +192,9 @@ def load_sides() -> tuple[dict, dict, dict]:
         "jcc_version": jc_raw.get("version"),
         "jcc_season": jc_season,
         "jcc_time": jc_raw.get("time"),
-        # 云顶赛季编号比金铲铲少一位，映射不上说明两边内容不是同一套
-        "season_pair": f"{pc_season} ↔ {jc_season}",
-        "season_matched": SEASON_MAP.get(pc_season) == jc_season if pc_season in SEASON_MAP else False,
+        # 云顶赛季编号比金铲铲配置少一位，归一后相同才是同一套内容
+        "season_pair": f"{_season_of(pc_season)} ↔ {_season_of(jc_season, mobile=True)}",
+        "season_matched": _season_of(pc_season) == _season_of(jc_season, mobile=True),
     }
     return pc, jc, ver
 
@@ -268,7 +275,10 @@ def main() -> None:
     res = compare()
     v = res["version"]
     print(f"云顶   {v['pc_version']} / {v['pc_season']} / 数据 {v['pc_time']}")
-    print(f"金铲铲 {v['jcc_version']} / {v['jcc_season']} / 数据 {v['jcc_time']}")
+    raw = str(v["jcc_season"])
+    label = display_season(raw)
+    note = f"（配置原文 {raw}）" if label != raw else ""
+    print(f"金铲铲 {v['jcc_version']} / {label}{note} / 数据 {v['jcc_time']}")
     pair = ("同一赛季（云顶编号少一位）" if v.get("season_matched")
             else "赛季对不上，需先确认映射")
     print(f"赛季对应：{v.get('season_pair')} → {pair}")

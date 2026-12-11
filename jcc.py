@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""金铲铲之战 S20 阵容数据工具 · 统一入口。
+"""金铲铲之战 S19 阵容数据工具 · 统一入口。
 
 数据源（全部为国服，无外服、无需登录）：
   腾讯官方阵容库  game.gtimg.cn/.../jkzlkauto        42 套官方阵容（评级 / 站位 / 装备 / 海克斯 / 阵容码）
@@ -141,8 +141,10 @@ def _uniq(data: dict | list | None) -> int:
 
 def cmd_status(args: argparse.Namespace) -> int:
     meta = load("meta.json") or {}
+    official = meta.get("season_official")
+    note = f"（金铲铲配置原文 {official}，与云顶差一位编号）" if official and official != meta.get("season") else ""
     log(f"版本：{meta.get('season', '?')} {meta.get('season_name', '')} "
-        f"v{meta.get('version', '?')}（mode {meta.get('mode', '?')}）")
+        f"v{meta.get('version', '?')}（mode {meta.get('mode', '?')}）{note}")
     if meta.get("fetched"):
         log(f"官方资料抓取于 {meta['fetched']}")
 
@@ -179,7 +181,7 @@ def cmd_status(args: argparse.Namespace) -> int:
         stamp = d.get("fetched") or d.get("_fetchedAt") or d.get("generated") or ""
         log(f"  {label:14} {detail}" + (f"  ({stamp})" if stamp else ""))
 
-    out = BASE / "金铲铲胜率榜_S20.png"
+    out = BASE / "金铲铲胜率榜_S19.png"
     if out.exists():
         mtime = datetime.fromtimestamp(out.stat().st_mtime)
         log(f"\n胜率榜图片：{out.name}（{mtime:%m-%d %H:%M}，{out.stat().st_size // 1024} KB）")
@@ -189,7 +191,7 @@ def cmd_status(args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="金铲铲之战 S20 阵容数据工具")
+    ap = argparse.ArgumentParser(description="金铲铲之战 S19 阵容数据工具")
     sub = ap.add_subparsers(dest="cmd")
 
     p = sub.add_parser("winrate", help="生成胜率榜一图流")

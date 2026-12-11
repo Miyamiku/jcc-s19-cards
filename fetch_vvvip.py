@@ -32,6 +32,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from jcc_season import current_season
+
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "sources" / "jcc"
 PAGE = "https://jccvvvip.com/comps"
@@ -183,7 +185,7 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
         "game": "金铲铲之战",
-        "season": "S20",
+        "season": current_season(OUT_DIR / "meta.json"),
         "source": PAGE,
         "source_note": ("jccvvvip 最强阵容推荐，数据在 __RQ_STATE__ 内；"
                         "community-statistics 源自 dataj.cc，属二次整理，"
