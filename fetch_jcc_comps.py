@@ -9,9 +9,13 @@
 该站接口带签名头（nonce / signature / t），直接请求会返回 42000，因此改用
 无头 Chrome 渲染页面后解析 DOM，拿到与页面完全一致的数字。
 
+现状（2026-12-11 实测）：阵容榜页已切成签名接口 + 空壳 SPA，渲染出的 DOM 里
+没有 comp-component 卡片，阵容榜抓不到；静态数据包 h5data.json 仍可正常更新。
+阵容统计口径以 dataj 为准，本源的阵容榜视为「未接入」，见 README。
+
 产出：
-  sources/jcc/comps.json    阵容榜快照
   sources/jcc/h5data.json   静态数据包（弈子字典，供阵容/属性比对复用）
+  sources/jcc/comps.json    阵容榜快照（仅在站点恢复卡片渲染时写出）
 
 用法：
   python fetch_jcc_comps.py           抓取并落盘
@@ -163,13 +167,32 @@ def main() -> int:
     h5 = h5_url(html)
     log(f"静态数据包: {h5.split('/')[-1]}")
 
-    log("渲染阵容榜 DOM（无头 Chrome，约 20 秒）…")
-    dom = render_dom(COMPS_PAGE)
-    cards = parse_cards(dom)
-    log(f"解析到 {len(cards)} 套阵容")
-
+    # 静态包先落地：阵容榜抓不到时，h5data 仍能更新给别处复用
     log("下载静态数据包…")
     data = json.loads(get(h5))
+    heroes = data.get("heros19") or data.get("heros") or []
+    if not heroes or not (data.get("races19") or data.get("jobs19")):
+        log("!! 静态包结构异常（缺 heros19 / races19），保留旧快照不写")
+        return 1
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "h5data.json").write_text(
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"已写入 h5data.json（{len(heroes)} 个棋子 / "
+        f"{len(data.get('races19') or [])} 种族 / {len(data.get('jobs19') or [])} 职业）")
+
+    log("渲染阵容榜 DOM（无头 Chrome，约 20 秒）…")
+    try:
+        dom = render_dom(COMPS_PAGE)
+    except RuntimeError as exc:
+        log(f"!! 阵容榜抓取失败：{exc}")
+        log("   站点已改为签名接口 + 空壳页，DOM 里没有 comp-component 卡片；")
+        log("   阵容统计仍以 dataj 为准（fetch_dataj.py），此源保持未接入状态。")
+        return 1
+    cards = parse_cards(dom)
+    if not cards:
+        log(f"!! DOM 渲染成功（{len(dom)} 字节）但未解析出阵容卡片，站点结构可能已变更")
+        return 1
+    log(f"解析到 {len(cards)} 套阵容")
 
     rows = []
     for c in cards:
@@ -190,7 +213,6 @@ def main() -> int:
                   f"均名 {r['avg']:.2f}  出场 {r['useRate']}")
         return 0
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     payload = {
         "game": "金铲铲之战",
@@ -203,9 +225,7 @@ def main() -> int:
     }
     (OUT_DIR / "comps.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT_DIR / "h5data.json").write_text(
-        json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    log(f"已写入 {OUT_DIR/'comps.json'}（{len(rows)} 套）与 h5data.json")
+    log(f"已写入 {OUT_DIR/'comps.json'}（{len(rows)} 套）")
     return 0
 
 

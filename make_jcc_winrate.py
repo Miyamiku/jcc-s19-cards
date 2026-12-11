@@ -9,9 +9,9 @@
   sources/jcc/trait.js            官方羁绊图标
 
 口径：
-  综合评分 = 0.4×前四率 + 0.4×登顶率 + 0.2×登场率（榜内归一化）
-  仅统计样本 ≥ --min（默认 200 局）的阵容，避免小样本虚高。
-  排序只用综合评分，副排序用平均名次。
+  排序 = 登顶率的 Wilson 95% 置信下界（并列时看前四率下界，再比平均名次）
+  仅统计样本 ≥ --min（默认 150 局）的阵容，避免小样本虚高。
+  阵容名用统计源（dataj）原名，官方阵容库只作评级对照，改名为「官方同款」。
 
 用法：
   python make_jcc_winrate.py               生成 金铲铲胜率榜_S20.png
@@ -206,12 +206,10 @@ def prepare(min_n: int) -> list[dict]:
 
     if not comps:
         return []
-    top_use = max(c["useRate"] for c in comps) or 1
     for c in comps:
-        c["score"] = 0.4 * c["top4"] + 0.4 * c["win"] + 0.2 * (c["useRate"] / top_use)
         c["_lb"] = wilson_lower(c["top4"] * c["samples"], c["samples"])
         c["_winLb"] = wilson_lower(c["win"] * c["samples"], c["samples"])
-    # 胜率榜按登顶率置信下界排序，下界相同看作弊后比前四率
+    # 按登顶率置信下界排序，下界相同再看前四率下界与平均名次
     comps.sort(key=lambda c: (-c["_winLb"], -c["_lb"], c["avg"]))
     return comps
 
@@ -237,10 +235,14 @@ def table(comps: list[dict]) -> str:
         if c["offTier"]:
             meta.append("官方 %s" % c["offTier"])
         meta.append("%d 人口" % c["size"])
+        # 主名用官方阵容库的名字，官方没有对应阵容时退回统计源原名；
+        # 两边名字不一样时把站点原名写进小字，保证榜单数字能按名字查回去
         title = c["name"]
         if c["offName"]:
             m = re.search(r"【(.+?)】", c["offName"])
             title = m.group(1) if m else c["offName"]
+            if c["name"] and c["name"] != title:
+                meta.append("站点 %s" % c["name"])
         rows.append(
             '<div class="row" style="grid-template-columns:%s">'
             '<div class="rk%s">%d</div>'
@@ -260,7 +262,7 @@ def table(comps: list[dict]) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--min", type=int, default=200, help="样本门槛（局）")
+    ap.add_argument("--min", type=int, default=150, help="样本门槛（局，默认 150）")
     ap.add_argument("--top", type=int, default=30, help="最多展示几套")
     ap.add_argument("--out", default="金铲铲胜率榜_S20.png")
     args = ap.parse_args()
@@ -280,7 +282,8 @@ def main() -> int:
             '小样本虚高会被下界压下去</div></div>'
             % (len(comps), f"{total:,}", matched, args.min))
     foot = ('数据来源：dataj 金铲铲大数据站阵容排行（铂金及以上口径，样本量取自站点原始字段）'
-            '· 羁绊图标与棋子头像取自腾讯官方资料库 · 腾讯官方阵容库与统计源按棋子集合匹配（≥ 60%）。'
+            '· 羁绊图标与棋子头像取自腾讯官方资料库 · 腾讯官方阵容库按「主 C 名 + 棋子集合 '
+            'Jaccard ≥ 55%」匹配，只取评级，阵容名仍用统计源原名。'
             '<br>小样本阵容登顶率波动大，表中已给出置信下界；跨版本的数值不可直接横比。')
     body = '<div class="sheet">%s%s<div class="foot">%s</div></div>' % (head, table(comps), foot)
     png = BASE / args.out

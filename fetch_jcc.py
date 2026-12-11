@@ -155,10 +155,20 @@ def fetch_official(ver: dict) -> dict:
 
 
 def fetch_datatft() -> dict:
-    """datatft 金铲铲：最近五天、铂金及以上 的对局统计。"""
+    """datatft 金铲铲：最近五天、铂金及以上 的对局统计。
+
+    接口偶尔返回空 body（限流 / 维护）。这种情况下绝不覆盖旧快照：
+    宁可报错让调用方知道本轮没更新，也不能把上一份可用的统计冲掉。
+    """
     log("datatft 统计（api.datatft.com/data/explore）")
     payload = post_json(DATATFT, {})
     body = payload.get("data") or {}
+    units = body.get("units") or []
+    if not units:
+        hint = payload.get("message") or f"code={payload.get('code')}"
+        raise RuntimeError(
+            f"datatft 返回空统计（{hint}），保留上一次快照；"
+            "多为 IP 级限流，隔一段时间再抓")
     out = {
         "_source": DATATFT,
         "_fetched": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -167,7 +177,7 @@ def fetch_datatft() -> dict:
     }
     (OUT / "datatft_explore.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"  弈子 {len(body.get('units') or [])} / 羁绊 {len(body.get('traits') or [])} "
+    log(f"  弈子 {len(units)} / 羁绊 {len(body.get('traits') or [])} "
         f"/ 装备 {len(body.get('equips') or [])}")
     return out
 
@@ -196,7 +206,20 @@ def main() -> None:
     }
 
     fetch_official(ver)
-    stats = fetch_datatft()
+    try:
+        stats = fetch_datatft()
+        meta["stats_fresh"] = True
+    except RuntimeError as exc:
+        log(f"!! {exc}")
+        stats = {}
+        meta["stats_fresh"] = False
+        old = OUT / "datatft_explore.json"
+        if old.exists():
+            try:
+                stats = json.loads(old.read_text(encoding="utf-8"))
+                log("   沿用上一份统计快照")
+            except json.JSONDecodeError:
+                stats = {}
     meta["units"] = len(stats.get("units") or [])
     meta["traits"] = len(stats.get("traits") or [])
     meta["equips"] = len(stats.get("equips") or [])

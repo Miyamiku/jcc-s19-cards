@@ -8,6 +8,7 @@ __pycache__/
 
 # 无头 Chrome 的持久化配置目录（探测/渲染用）
 .chrome-prof/
+.render-prof/
 .prof/
 
 # 生成的图片产物（本地生成，不入库）

@@ -17,7 +17,7 @@ python jcc.py refresh         # 抓全部数据源（联网，约 1~3 分钟）
 python jcc.py winrate         # 生成胜率榜一图流
 ```
 
-出图需要本机装有 Chrome 或 Edge（datatft 的阵容榜要无头浏览器渲染）。
+出图与资料库抓取需要本机装有 Chrome 或 Edge：截图靠无头浏览器，官方资料库不用，但 datatft 的阵容榜要渲染（当前该源已接不通，见「已知限制」）。
 
 ## 数据源
 
@@ -26,7 +26,7 @@ python jcc.py winrate         # 生成胜率榜一图流
 | 源 | 提供什么 | 性质 |
 |---|---|---|
 | **腾讯官方阵容库** `jkzlkauto` | 42 套官方阵容：S/A 评级、站位、装备、海克斯、三星需求、变阵、阵容码 | 官方一手，静态 JSON |
-| **腾讯官方资料库** `jkzlk/js` | 棋子 487 条、羁绊 108、装备 172、海克斯 364、任务 32，含全部图标 | 官方一手，静态 JSON |
+| **腾讯官方资料库** `jkzlk/js` | 104 个棋子（487 条含星级）、49 个羁绊（108 条含档位）、装备 172、海克斯 351、任务 32，含全部图标 | 官方一手，静态 JSON |
 | **dataj** `www.dataj.cc` | 30 套阵容 + 110 弈子统计，带真实样本量、三星星率、推荐装备 | 第三方统计，**主统计源** |
 | **datatft** `jcc.datatft.com` | 94 弈子 / 108 羁绊 / 145 装备 / 305 星级组合统计，23.5 万局 | 第三方统计，**第二统计源** |
 | **jccvvvip** `jccvvvip.com` | 44 套阵容，含 22 套阵容码 + 打法标签 + AI 审阅 | 二次整理，仅取阵容码与打法 |
@@ -61,7 +61,7 @@ python jcc.py compare             # 云顶 vs 金铲铲 棋子属性差异
 python fetch_jcc.py               # 官方阵容库 + 资料库 + datatft 静态包
 python fetch_jcc.py --check       # 只看当前版本号，不写文件
 python fetch_dataj.py             # dataj 阵容榜 + 弈子统计（纯 HTTP）
-python fetch_jcc_comps.py         # datatft 阵容榜（需无头 Chrome，站点限流时失败）
+python fetch_jcc_comps.py         # datatft 静态包（阵容榜已接不通，只更新 h5data）
 python fetch_vvvip.py             # jccvvvip 阵容码（纯 HTTP）
 ```
 
@@ -86,9 +86,17 @@ python daily_fetch.py --uninstall # 移除计划任务
 **dataj 会把同一英雄拆成多条。** 例如娑娜有 570 / 113 / 33 / 1 局几条记录。直接按名字覆盖会取到只
 1 局那条，于是出现「前四率 100%」这种假值。必须按样本量加权合并。
 
-**datatft 接口带签名头。** `api.datatft.com` 直连返回 `42000`（需要 nonce/signature/did），只能靠
-无头浏览器渲染页面再解析 DOM。抓得太频繁会被限流（连页面都只渲染骨架），脚本已做持久化配置目录 +
-退避重试，失败时保留上一次快照。
+**datatft 的阵容榜接不通（2026-12 起）。** 弈子统计走 `api.datatft.com/data/explore`（匿名 POST
+即可，23.5 万局）；阵容榜页 `/comps` 已改为「签名接口 + 空壳 SPA」，无头 Chrome 渲染出的 DOM 里
+没有 `comp-component` 卡片，说明数据来自带 nonce/signature 的私有接口。`fetch_jcc_comps.py` 因此
+仍然只负责更新静态包 `h5data.json`，阵容榜在 `jcc.py status` 里标为「未接入」。榜单口径只认 dataj。
+
+**云顶与金铲铲的赛季编号错开一位。** 云顶 `2026.S19` 与金铲铲 `S20` 是同一套内容（音乐盛典），
+`jcc_compare.py` 的 `SEASON_MAP` 记录这个映射；映射不上时直接拒绝比较，避免拿两个赛季的数值硬比。
+
+**一对一比较要带「形态」。** 金铲铲把同一棋子拆成「阿卡丽(K/DA)」「阿卡丽(真实伤害)」两条，
+云顶用 `raceIds` 区分。只按名字比会把变体算成「仅一侧有」，按 (归一化名, 形态) 配对才准。
+另外 0 费单位（克隆体、乐器、召唤物）不是正式棋子，`species/class = -1` 的一律排除。
 
 **名称写法不统一。** dataj 写「烈娜塔戈拉斯克 / 阿卡丽」，官方写「烈娜塔·戈拉斯克 / 阿卡丽(真实伤害)」；
 datatft 的 key 还有 `DA_Seraphine19_Indie`（官方写作 `DA_SeraphineIndie19`）和 `DA_19_Ahri` 两种拼错。
@@ -108,15 +116,17 @@ fetch_vvvip.py            jccvvvip 阵容码与打法
 jcc_crosscheck.py         datatft × dataj 弈子交叉校验
 jcc_compare.py            云顶 vs 金铲铲 棋子属性差异
 make_jcc_winrate.py       胜率榜一图流渲染
+jcc_render.py             HTML → PNG 渲染（无头 Chrome + 自动裁边）
 daily_fetch.py            每日定时抓取
-chess.js / trait.js ...   云顶 S19 棋子羁绊映射（属性对比用，保留）
+chess.js                  云顶 S19 棋子属性（仅属性对比用，其余云顶文件已清）
 sources/jcc/              全部数据快照
 ```
 
 ## 已知限制
 
-- **datatft 阵容榜可能抓不到**。站点限流是 IP 级的，抓到骨架时脚本会报错并保留旧快照；
-  弈子统计（`datatft_explore.json`）走的是另一条路径，通常仍可用。
+- **datatft 阵容榜接不通**。站点 `/comps` 改成签名接口后，无头浏览器渲染出的是空壳页（DOM 1 MB
+  但没有卡片节点），脚本会明确报「未解析出阵容卡片」并提前退出，不再白跑一轮重试；静态包
+  `h5data.json` 仍然会先更新。弈子统计（`datatft_explore.json`）不受影响。
 - **jccvvvip 的统计数字不能直接用**。它和 dataj 同一套原始数据，但展示口径不同
   （例如琴女17，jccvvvip 记 3297 样本 / 82.4% 前四，dataj 记 436 样本 / 54.8%），
   只能取阵容码和打法标签。

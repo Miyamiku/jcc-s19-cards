@@ -7,14 +7,15 @@ find_chrome()/shoot()/trim()/render_png()。金铲铲的胜率榜与后续阵容
 
 from __future__ import annotations
 
+import shutil
 import subprocess
-import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import mkdtemp
 
 from PIL import Image, ImageChops
 
 BASE = Path(__file__).resolve().parent
+PROFILE = BASE / ".render-prof"
 
 CHROME = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -26,10 +27,6 @@ CHROME = [
     "/usr/bin/chromium",
     "/usr/bin/chromium-browser",
 ]
-
-ROWS, COLS = 4, 7
-
-
 
 CSS = """
 :root{
@@ -157,9 +154,6 @@ body{background:var(--bg);color:var(--ink);
 .row .num.fo.none{color:var(--ink-3);font-weight:400}
 """
 
-HEX_W, HEX_H, HEX_GAP = 46, 53, 3
-
-
 
 
 def page(body, width):
@@ -178,13 +172,15 @@ def find_chrome():
 def shoot(html_path, png_path, width, height):
     extra = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-crashpad"] \
         if "/" == str(html_path)[0] or Path("/opt/chrome-linux/chrome").exists() else []
-    with TemporaryDirectory(dir=png_path.parent, ignore_cleanup_errors=True) as profile:
-        subprocess.run(
-            [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
-             f"--user-data-dir={profile}", "--force-device-scale-factor=2",
-             "--window-size=%d,%d" % (width, height), "--virtual-time-budget=15000",
-             "--screenshot=%s" % png_path, html_path.as_uri()] + extra,
-            capture_output=True, timeout=240, check=True)
+    # profile 用固定目录复用：每次新建会生成上千个文件，删的时候容易被安全策略拦下，
+    # 还会把 13 MB 残留留在项目里。复用后单次渲染只剩 html + png 两个临时文件。
+    PROFILE.mkdir(exist_ok=True)
+    subprocess.run(
+        [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+         f"--user-data-dir={PROFILE}", "--force-device-scale-factor=2",
+         "--window-size=%d,%d" % (width, height), "--virtual-time-budget=15000",
+         "--screenshot=%s" % png_path, html_path.as_uri()] + extra,
+        capture_output=True, timeout=240, check=True)
     if not png_path.exists():
         raise RuntimeError("截图失败 %s" % png_path)
 
@@ -205,14 +201,21 @@ def trim(png_path):
 
 
 def render_png(html, out, width, height):
-    """每次独立截图，裁边成功后再替换目标图片。"""
-    with TemporaryDirectory(dir=out.parent) as tmp:
-        hp = Path(tmp) / "card.html"
-        png = Path(tmp) / "card.png"
+    """每次独立截图，裁边成功后再替换目标图片。
+
+    临时目录必须显式清理：Windows 上 Chrome 会短暂占住 profile 目录，
+    TemporaryDirectory 的自动清理会失败并把 13 MB 残留留在项目里。
+    """
+    tmp = Path(mkdtemp(dir=str(out.parent), prefix="tmp-render-"))
+    try:
+        hp = tmp / "card.html"
+        png = tmp / "card.png"
         hp.write_text(html, encoding="utf-8")
         shoot(hp, png, width, height)
         trim(png)
         png.replace(out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     return out
 
 

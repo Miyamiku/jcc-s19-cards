@@ -5,38 +5,15 @@
   "pc_time": "2026-12-09 18:38:13",
   "jcc_version": "19.19.2",
   "jcc_season": "S20",
-  "jcc_time": "2026-12-10 09:40:44"
+  "jcc_time": "2026-12-10 09:40:44",
+  "season_pair": "2026.S19 ↔ S20",
+  "season_matched": true
  },
  "in_sync": true,
- "matched": 91,
- "pc_only": [
-  "克隆体",
-  "塔莉垭",
-  "尤克里里",
-  "排箫",
-  "炼狱偶像",
-  "砂槌",
-  "邦戈鼓",
-  "钢鼓",
-  "阿卡丽",
-  "雨棍"
- ],
- "jcc_only": [
-  "地狱偶像",
-  "塔莉娅",
-  "小号",
-  "小提琴",
-  "峡谷先锋",
-  "手风琴",
-  "架子鼓",
-  "班卓琴",
-  "科加斯",
-  "虚空生物",
-  "阿卡丽(K/DA)",
-  "阿卡丽(真实伤害)",
-  "雕纹魔像"
- ],
- "diff_count": 8,
+ "matched": 94,
+ "pc_only": [],
+ "jcc_only": [],
+ "diff_count": 6,
  "rows": [
   {
    "name": "亚索",
@@ -1404,7 +1381,7 @@
   },
   {
    "name": "史密奇",
-   "changed": true,
+   "changed": false,
    "fields": [
     {
      "label": "生命",
@@ -1460,7 +1437,7 @@
      "pc": 4,
      "jcc": 0,
      "diff": -4,
-     "same": false
+     "same": true
     }
    ]
   },
@@ -1521,6 +1498,68 @@
      "label": "法力上限",
      "pc": 50,
      "jcc": 50,
+     "diff": 0,
+     "same": true
+    }
+   ]
+  },
+  {
+   "name": "塔莉垭",
+   "changed": false,
+   "fields": [
+    {
+     "label": "生命",
+     "pc": 950,
+     "jcc": 950,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "攻击",
+     "pc": 30,
+     "jcc": 30,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "护甲",
+     "pc": 50,
+     "jcc": 50,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "魔抗",
+     "pc": 50,
+     "jcc": 50,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "攻速",
+     "pc": 0.8,
+     "jcc": 0.8,
+     "diff": 0.0,
+     "same": true
+    },
+    {
+     "label": "射程",
+     "pc": 4,
+     "jcc": 4,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "初始法力",
+     "pc": 0,
+     "jcc": 0,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "法力上限",
+     "pc": 40,
+     "jcc": 40,
      "diff": 0,
      "same": true
     }
@@ -3546,7 +3585,7 @@
   },
   {
    "name": "烬",
-   "changed": true,
+   "changed": false,
    "fields": [
     {
      "label": "生命",
@@ -3595,14 +3634,14 @@
      "pc": 4,
      "jcc": 0,
      "diff": -4,
-     "same": false
+     "same": true
     },
     {
      "label": "法力上限",
      "pc": 4,
      "jcc": 0,
      "diff": -4,
-     "same": false
+     "same": true
     }
    ]
   },
@@ -5275,6 +5314,130 @@
      "label": "法力上限",
      "pc": 155,
      "jcc": 155,
+     "diff": 0,
+     "same": true
+    }
+   ]
+  },
+  {
+   "name": "阿卡丽(K/DA)",
+   "changed": false,
+   "fields": [
+    {
+     "label": "生命",
+     "pc": 1200,
+     "jcc": 1200,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "攻击",
+     "pc": 60,
+     "jcc": 60,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "护甲",
+     "pc": 60,
+     "jcc": 60,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "魔抗",
+     "pc": 60,
+     "jcc": 60,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "攻速",
+     "pc": 0.85,
+     "jcc": 0.85,
+     "diff": 0.0,
+     "same": true
+    },
+    {
+     "label": "射程",
+     "pc": 1,
+     "jcc": 1,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "初始法力",
+     "pc": 0,
+     "jcc": 0,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "法力上限",
+     "pc": 45,
+     "jcc": 45,
+     "diff": 0,
+     "same": true
+    }
+   ]
+  },
+  {
+   "name": "阿卡丽(真实伤害)",
+   "changed": false,
+   "fields": [
+    {
+     "label": "生命",
+     "pc": 1200,
+     "jcc": 1200,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "攻击",
+     "pc": 50,
+     "jcc": 50,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "护甲",
+     "pc": 65,
+     "jcc": 65,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "魔抗",
+     "pc": 65,
+     "jcc": 65,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "攻速",
+     "pc": 0.9,
+     "jcc": 0.9,
+     "diff": 0.0,
+     "same": true
+    },
+    {
+     "label": "射程",
+     "pc": 1,
+     "jcc": 1,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "初始法力",
+     "pc": 0,
+     "jcc": 0,
+     "diff": 0,
+     "same": true
+    },
+    {
+     "label": "法力上限",
+     "pc": 50,
+     "jcc": 50,
      "diff": 0,
      "same": true
     }

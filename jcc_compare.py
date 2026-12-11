@@ -14,12 +14,29 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 JCC = BASE / "sources" / "jcc"
+
+# 同一棋子在两站的写法差异（金铲铲写法 -> 云顶写法）
+ALIAS = {
+    "塔莉娅": "塔莉垭",
+    "烈娜塔戈拉斯克": "烈娜塔·戈拉斯克",
+}
+
+# 同一棋子被拆成多个形态时，用括号里的标记对齐云顶的种族 ID 片段
+VARIANT_HINT = [
+    ("k/da", "KDA19"),
+    ("kda", "KDA19"),
+    ("真实伤害", "TrueDamage19"),
+]
+
+# 云顶赛季编号与金铲铲错开一位：云顶 2026.S19 与 金铲铲 S20 是同一套内容
+SEASON_MAP = {"2026.S19": "S20"}
 
 # (展示名, 云顶字段, 金铲铲字段, 是否取整)
 FIELDS = [
@@ -50,7 +67,7 @@ def _same(a: float, b: float, eps: float) -> bool:
 
 
 def _lineup_hero_ids() -> set[str]:
-    """官方阵容库里实际使用的棋子 ID（作为正式 ID 的判定依据）。"""
+    """官方阵容库里实际使用的棋子 ID（正式棋子的判定依据之一）。"""
     path = JCC / "lineup.json"
     if not path.exists():
         return set()
@@ -70,52 +87,113 @@ def _lineup_hero_ids() -> set[str]:
     return ids
 
 
-def load_sides() -> tuple[dict, dict, dict]:
-    """返回 (云顶棋子表, 金铲铲棋子表, 版本信息)。
+def _norm(name: str) -> str:
+    """归一化名字：并掉两站写法差异，再去掉间隔号、空格与括号里的形态标记。"""
+    s = ALIAS.get((name or "").strip(), (name or "").strip())
+    s = re.sub(r"[·・\s]", "", s)
+    s = re.sub(r"\(.*?\)|（.*?）", "", s)
+    return s
 
-    金铲铲 chess.js 按星级存多条（1星 11550 / 2星 21550 / 3星 31550 / 4星 41550），
-    只取 1 星基准值；同名的变身形态用阵容库里出现的正式 ID 优先。
+
+def _variant(name: str) -> str:
+    """取括号里的形态标记，例如「阿卡丽(K/DA)」-> KDA19。"""
+    m = re.search(r"\((.*?)\)|（(.*?)）", name or "")
+    tag = ((m.group(1) or m.group(2) or "") if m else "").strip().lower()
+    for hint, race in VARIANT_HINT:
+        if hint in tag:
+            return race
+    return ""
+
+
+def _pc_variant(row: dict) -> str:
+    """云顶用 raceIds 区分形态，取对应的种族片段作为形态键。"""
+    ids = ",".join(str(row.get(k) or "") for k in ("raceIds", "jobIds", "synergies"))
+    for _, race in VARIANT_HINT:
+        if race in ids:
+            return race
+    return ""
+
+
+def _real_pc(row: dict) -> bool:
+    """云顶侧只留能上场的正式棋子：0 费的是召唤物 / 特殊单位。"""
+    return (_num(row.get("price")) or 0) > 0 and bool((row.get("displayName") or "").strip())
+
+
+def _real_jcc(row: dict) -> bool:
+    """金铲铲侧同：species / class 为 -1 或空说明是召唤物、乐器等特殊单位。"""
+    sp = str(row.get("species") or "").strip()
+    cl = str(row.get("class") or "").strip()
+    return sp not in ("", "-1") or cl not in ("", "-1")
+
+
+def _label(key: tuple[str, str], row: dict) -> str:
+    """展示名：名字带上形态后缀，避免两行同名看不出区别。"""
+    name = (row.get("displayName") or row.get("name") or key[0]).strip()
+    if not key[1]:
+        return name
+    suffix = "K/DA" if key[1] == "KDA19" else "真实伤害"
+    return f"{name}({suffix})"
+
+
+def load_sides() -> tuple[dict, dict, dict]:
+    """返回 (云顶棋子表, 金铲铲棋子表, 版本信息)，键为 (归一化名, 形态)。
+
+    金铲铲把同一棋子拆成「阿卡丽(K/DA)」「阿卡丽(真实伤害)」两条，云顶用 raceIds
+    区分，所以必须带上形态才能一一对上，否则会把变体算成「仅一侧有」。
+    金铲铲 chess.js 按星级存多条（11550 / 21550 / 31550 / 41550），只取 1 星基准值。
     """
     pc_raw = _load(BASE / "chess.js")
     jc_raw = _load(JCC / "chess.js")
 
-    pc = {}
+    pc_rows: dict[str, list[dict]] = {}
     for row in pc_raw["data"]:
-        name = (row.get("displayName") or "").strip()
-        if name:
-            pc[name] = row
+        if _real_pc(row):
+            pc_rows.setdefault(_norm(row["displayName"]), []).append(row)
+
+    pc: dict[tuple[str, str], dict] = {}
+    for name, rows in pc_rows.items():
+        # 只有同名被拆成多条时才用 raceIds 判形态；否则 raceIds 里那个
+        # 真实伤害/KDA 只是棋子所属羁绊，不是形态标记
+        for row in rows:
+            key = (name, _pc_variant(row) if len(rows) > 1 else "")
+            pc.setdefault(key, row)
 
     official_ids = _lineup_hero_ids()
-    candidates: dict[str, list[tuple[int, dict]]] = {}
+    candidates: dict[tuple[str, str], list[tuple[int, dict]]] = {}
     for cid, row in (jc_raw.get("data") or {}).items():
         cid = str(cid)
         if not cid.startswith("1"):       # 只保留 1 星条目
             continue
         name = (row.get("name") or "").strip()
-        if not name:
+        if not name or not _real_jcc(row):
             continue
-        # 排序优先级：阵容库正式 ID > 价位/技能更完整 > ID 更小
+        # 排序优先级：阵容库正式 ID > ID 更小
         rank = 0 if cid in official_ids else 1
-        candidates.setdefault(name, []).append((rank, row))
+        candidates.setdefault((_norm(name), _variant(name)), []).append((rank, row))
 
-    jc = {}
-    for name, items in candidates.items():
+    jc: dict[tuple[str, str], dict] = {}
+    for key, items in candidates.items():
         items.sort(key=lambda x: (x[0], str(x[1].get("id"))))
-        jc[name] = items[0][1]
+        jc[key] = items[0][1]
 
+    pc_season = str(pc_raw.get("season") or "")
+    jc_season = str(jc_raw.get("season") or "")
     ver = {
         "pc_version": pc_raw.get("version"),
-        "pc_season": pc_raw.get("season"),
+        "pc_season": pc_season,
         "pc_time": pc_raw.get("time"),
         "jcc_version": jc_raw.get("version"),
-        "jcc_season": jc_raw.get("season"),
+        "jcc_season": jc_season,
         "jcc_time": jc_raw.get("time"),
+        # 云顶赛季编号比金铲铲少一位，映射不上说明两边内容不是同一套
+        "season_pair": f"{pc_season} ↔ {jc_season}",
+        "season_matched": SEASON_MAP.get(pc_season) == jc_season if pc_season in SEASON_MAP else False,
     }
     return pc, jc, ver
 
 
 def version_in_sync(ver: dict) -> bool:
-    """金铲铲数据不早于云顶数据 -> 视为版本同步，允许对比。"""
+    """赛季内容一致、且金铲铲数据不早于云顶数据 -> 视为版本同步，允许对比。"""
     def parse(s: str | None):
         if not s:
             return None
@@ -126,6 +204,8 @@ def version_in_sync(ver: dict) -> bool:
                 continue
         return None
 
+    if ver.get("season_pair") and not ver.get("season_matched"):
+        return False                    # 赛季都对不上，比数值没有意义
     a, b = parse(ver.get("pc_time")), parse(ver.get("jcc_time"))
     if not a or not b:
         return True                     # 缺时间信息时按同步处理
@@ -136,11 +216,11 @@ def compare(eps_speed: float = 0.001) -> dict:
     pc, jc, ver = load_sides()
     sync = version_in_sync(ver)
 
-    matched = sorted(set(pc) & set(jc))
+    matched = sorted(set(pc) & set(jc), key=lambda k: _label(k, pc[k]))
     rows = []
     diff_names = []
-    for name in matched:
-        p, j = pc[name], jc[name]
+    for key in matched:
+        p, j = pc[key], jc[key]
         fields = []
         changed = False
         for label, pk, jk, as_int in FIELDS:
@@ -152,6 +232,10 @@ def compare(eps_speed: float = 0.001) -> dict:
                 continue
             eps = eps_speed if label == "攻速" else 0.5
             same = _same(pv, jv, eps)
+            # 无蓝条棋子的写法不一致：云顶写 4/4，金铲铲写 0/0，属同一含义
+            if (not same and label in ("初始法力", "法力上限")
+                    and min(pv, jv) == 0 and max(pv, jv) <= 4):
+                same = True
             if not same:
                 changed = True
             fields.append({
@@ -161,16 +245,20 @@ def compare(eps_speed: float = 0.001) -> dict:
                 "diff": (round(jv - pv, 2) if not as_int else int(jv - pv)),
                 "same": same,
             })
+        name = _label(key, p)
         if changed:
             diff_names.append(name)
         rows.append({"name": name, "changed": changed, "fields": fields})
+
+    pc_only = sorted((_label(k, v) for k, v in pc.items() if k not in jc))
+    jc_only = sorted((_label(k, v) for k, v in jc.items() if k not in pc))
 
     return {
         "version": ver,
         "in_sync": sync,
         "matched": len(matched),
-        "pc_only": sorted(set(pc) - set(jc)),
-        "jcc_only": sorted(set(jc) - set(pc)),
+        "pc_only": pc_only,
+        "jcc_only": jc_only,
         "diff_count": len(diff_names),
         "rows": rows,
     }
@@ -181,7 +269,10 @@ def main() -> None:
     v = res["version"]
     print(f"云顶   {v['pc_version']} / {v['pc_season']} / 数据 {v['pc_time']}")
     print(f"金铲铲 {v['jcc_version']} / {v['jcc_season']} / 数据 {v['jcc_time']}")
-    print(f"版本同步：{'是，允许对比' if res['in_sync'] else '否，金铲铲落后，不做对比'}")
+    pair = ("同一赛季（云顶编号少一位）" if v.get("season_matched")
+            else "赛季对不上，需先确认映射")
+    print(f"赛季对应：{v.get('season_pair')} → {pair}")
+    print(f"版本同步：{'是，允许对比' if res['in_sync'] else '否，不做数值对比'}")
     print(f"同名棋子 {res['matched']} 个，属性有差异 {res['diff_count']} 个")
     if res["pc_only"]:
         print(f"仅云顶有：{len(res['pc_only'])} 个 {res['pc_only'][:8]}")

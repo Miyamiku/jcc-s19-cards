@@ -51,7 +51,7 @@ def run_once() -> bool:
         log(f"!! 抓取异常: {exc!r}")
         return False
     if code != 0:
-        log("部分数据源失败，已按可跳过的源继续；详见上面的步骤输出")
+        log("部分必需数据源失败（详见上面的步骤输出）；已用现有快照继续")
 
     # 汇报结果
     try:
@@ -64,11 +64,19 @@ def run_once() -> bool:
             rows = d.get("comps") or []
             log(f"金铲铲 {m.get('season')} v{m.get('version')}："
                 f"dataj {len(rows)} 套 / 样本 {sum(c.get('samples') or 0 for c in rows):,} 局")
+        dt = BASE / "sources" / "jcc" / "datatft_explore.json"
+        if dt.exists():
+            stamp = json.loads(dt.read_text(encoding="utf-8")).get("_fetched")
+            if stamp:
+                age = (datetime.now() - datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S")).days
+                if age >= 2:
+                    log(f"!! datatft 统计已 {age} 天没更新（接口限流），交叉校验用的是旧快照")
     except Exception as exc:
         log(f"读取结果失败: {exc!r}")
 
     log("每日抓取完成")
-    return True
+    # 有必需源失败时返回 False：计划任务里能看到非零结果，不至于静默失败
+    return code == 0
 
 
 # ------------------------------------------------------------------ 常驻模式

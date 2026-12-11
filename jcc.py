@@ -107,11 +107,13 @@ def cmd_refresh(args: argparse.Namespace) -> int:
                 log(f"  {desc} 失败")
                 failed.append(desc)
     log("\n=== 双源交叉校验 ===")
-    run("jcc_crosscheck.py", "--md")
+    if run("jcc_crosscheck.py", "--md") != 0:
+        failed.append("双源校验")
 
     if args.images:
         log("\n=== 出图 ===")
-        run("make_jcc_winrate.py", "--min", str(args.min))
+        if run("make_jcc_winrate.py", "--min", str(args.min)) != 0:
+            failed.append("出图")
 
     log("")
     if failed:
@@ -119,6 +121,22 @@ def cmd_refresh(args: argparse.Namespace) -> int:
         return 1
     log("全部完成")
     return 0
+
+
+# 缺文件时不要笼统写「缺失」：注明是没抓过、还是这条源本身接不通
+MISSING = {
+    "datatft 阵容榜": "未接入（站点阵容榜走签名接口 + 前端渲染，匿名抓取被限流；不影响榜单口径）",
+}
+
+
+def _uniq(data: dict | list | None) -> int:
+    """资料库按星级 / 档位存多条，统计去重后的条目数。
+
+    官方资料库用 name 标识，datatft 统计用 key（同一羁绊有 1/2/3 档多行）。
+    """
+    rows = list(data.values()) if isinstance(data, dict) else list(data or [])
+    return len({(r or {}).get("name") or (r or {}).get("key") for r in rows
+                if (r or {}).get("name") or (r or {}).get("key")})
 
 
 def cmd_status(args: argparse.Namespace) -> int:
@@ -131,13 +149,15 @@ def cmd_status(args: argparse.Namespace) -> int:
     log("\n【数据源状态】")
     checks = [
         ("腾讯官方阵容库", "lineup.json", lambda d: f"{len(d.get('lineup_list') or [])} 套"),
-        ("腾讯官方资料库", "chess.js", lambda d: f"{len(d.get('data') or {})} 条棋子记录"),
-        ("腾讯官方羁绊", "trait.js", lambda d: f"{len(d.get('data') or {})} 个羁绊"),
+        ("腾讯官方资料库", "chess.js",
+         lambda d: f"{_uniq(d.get('data'))} 个棋子（{len(d.get('data') or {})} 条含星级）"),
+        ("腾讯官方羁绊", "trait.js",
+         lambda d: f"{_uniq(d.get('data'))} 个羁绊（{len(d.get('data') or {})} 条含档位）"),
         ("dataj 阵容", "dataj_comps.json",
          lambda d: f"{len(d.get('comps') or [])} 套 · 样本 {sum(c.get('samples') or 0 for c in d.get('comps') or []):,}"),
         ("dataj 弈子", "dataj_heroes.json", lambda d: f"{len(d.get('heroes') or [])} 个"),
         ("datatft 统计", "datatft_explore.json",
-         lambda d: f"{len(d.get('units') or [])} 弈子 / {len(d.get('traits') or [])} 羁绊 / "
+         lambda d: f"{len(d.get('units') or [])} 弈子 / {_uniq(d.get('traits'))} 羁绊 / "
                    f"{len(d.get('equips') or [])} 装备 · {(d.get('base') or {}).get('count', 0):,} 局"),
         ("datatft 阵容榜", "comps.json", lambda d: f"{len(d.get('comps') or [])} 套"),
         ("jccvvvip 阵容码", "vvvip_comps.json",
@@ -149,7 +169,8 @@ def cmd_status(args: argparse.Namespace) -> int:
     for label, filename, fmt in checks:
         d = load(filename)
         if d is None:
-            log(f"  {label:14} 缺失")
+            note = MISSING.get(label, "缺失")
+            log(f"  {label:14} {note}")
             continue
         try:
             detail = fmt(d)
