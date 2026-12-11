@@ -1,5 +1,26 @@
 # 更新日志
 
+## 2026-12-11 · 抓取逻辑全部写进程序，可移植（去掉浏览器与「我这台机器」的依赖）
+
+起因：之前 datatft 统计取不到时我说「等限流解除、明天 12:00 任务会拿到新数据」，这个说法依赖
+本机环境和我的会话，别人 clone 下来跑不通。现在把取数彻底做成程序自身的功能。
+
+- **新增 `netutil.py`**：统一 HTTP 层。退避重试（1.2/2.4/4.8s + 抖动）、按域名限速、把
+  「临时故障」与「对方明确拒绝」区分开（4xx/`success:false` 不重试，避免越试越被封）。
+  四个抓取脚本原先各写一份 `urlopen`，现全部改为调用它。
+- **新增 `datatft.py`**：datatft 统计取数独立成模块，失败抛 `SourceUnavailable`，绝不返回空壳。
+  明确结论：该接口按 IP 拒人，且**无头浏览器同样拿不到**（Chrome 渲染 `/comps`、`/units` 得 1 MB
+  空壳 DOM，零卡片），所以不把 Chrome 变成抓取的前置依赖。可用 `DATATFT_COOKIE` / `DATATFT_TOKEN`
+  环境变量带上登录态或 token，仓库不存凭据。
+- **`fetch_jcc_comps.py` → `fetch_h5data.py`**：只取 CDN 上的 `h5-data-cn-*.json` 静态包（纯 HTTP），
+  删掉阵容榜 DOM 解析与 Chrome 相关代码——那条路本来就走不通。
+- **新增 `doctor.py` / `python jcc.py doctor`**：逐源实探（版本配置、官方阵容库、官方资料库、dataj、
+  datatft、静态包、jccvvvip、无头浏览器），给出耗时与「可用 / 受限 / 失败」。只读不写，15 秒左右。
+  换机器、换网络、别人 clone 后先跑这一条就能定位问题。
+- **交叉校验支持单源降级**：datatft 快照缺失时不再 `KeyError` 崩掉，改为「单源（dataj）」并写出说明；
+  `jcc.py status` 同步显示「单源（dataj），datatft 快照缺失」。
+- README 补「换机器怎么跑」（依赖表、Chrome 只用于出图、cron 替代计划任务）。
+
 ## 2026-12-11 · 赛季号改为跟版本号走（S20 → S19）
 
 - **对外标签统一为 S19**。腾讯 `versiondataconfig.js` 把当前这套写作 `S20`（19.19.2 / mode 19），

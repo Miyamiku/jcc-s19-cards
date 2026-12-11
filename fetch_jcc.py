@@ -18,12 +18,11 @@ from __future__ import annotations
 import json
 import re
 import sys
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import netutil
+from datatft import SourceUnavailable, fetch_explore
 from jcc_season import display_season
 
 BASE = Path(__file__).resolve().parent
@@ -33,49 +32,20 @@ CDN = "https://game.gtimg.cn/images/lol/act/jkzlk"
 VERSION_CONF = f"{CDN}/js/config/versiondataconfig.js"
 LINEUP_TPL = ("https://game.gtimg.cn/images/lol/act/jkzlkauto/json/lineupJson/"
               "m{mode}/{channel}/{season}/lineup_detail_total.json")
-DATATFT = "https://api.datatft.com/data/explore"
 
 # 官方阵容库地址规则里的固定值：金铲铲当前渠道 11
 CHANNEL = "11"
 
-HEADERS = {
-    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
-    "Referer": "https://jcc.qq.com/",
-}
+HEADERS = {"Referer": "https://jcc.qq.com/"}
 
 
 def log(msg: str) -> None:
     print(f"[{datetime.now():%H:%M:%S}] {msg}", flush=True)
 
 
-def get(url: str, retries: int = 3, timeout: int = 40) -> str:
-    last: Exception | None = None
-    for i in range(retries):
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception as exc:            # noqa: BLE001
-            last = exc
-            time.sleep(1.5 * (i + 1))
-    raise RuntimeError(f"下载失败 {url}: {last!r}")
-
-
-def post_json(url: str, body: dict, retries: int = 3) -> dict:
-    data = json.dumps(body).encode()
-    last: Exception | None = None
-    for i in range(retries):
-        try:
-            req = urllib.request.Request(url, data=data, headers={
-                **HEADERS, "Content-Type": "application/json",
-                "Origin": "https://jcc.datatft.com"})
-            with urllib.request.urlopen(req, timeout=40) as r:
-                return json.loads(r.read().decode("utf-8", "replace"))
-        except Exception as exc:            # noqa: BLE001
-            last = exc
-            time.sleep(1.5 * (i + 1))
-    raise RuntimeError(f"请求失败 {url}: {last!r}")
+def get(url: str, retries: int = netutil.RETRIES) -> str:
+    """官方 CDN 取文本，重试与限速统一走 netutil。"""
+    return netutil.http_get(url, HEADERS, retries=retries)
 
 
 # ---------------------------------------------------------------- 版本解析
@@ -160,30 +130,14 @@ def fetch_official(ver: dict) -> dict:
 
 
 def fetch_datatft() -> dict:
-    """datatft 金铲铲：最近五天、铂金及以上 的对局统计。
-
-    接口偶尔返回空 body（限流 / 维护）。这种情况下绝不覆盖旧快照：
-    宁可报错让调用方知道本轮没更新，也不能把上一份可用的统计冲掉。
-    """
+    """datatft 统计。取不到就抛 SourceUnavailable，绝不写入空壳覆盖旧快照。"""
     log("datatft 统计（api.datatft.com/data/explore）")
-    payload = post_json(DATATFT, {})
-    body = payload.get("data") or {}
-    units = body.get("units") or []
-    if not units:
-        hint = payload.get("message") or f"code={payload.get('code')}"
-        raise RuntimeError(
-            f"datatft 返回空统计（{hint}），保留上一次快照；"
-            "多为 IP 级限流，隔一段时间再抓")
-    out = {
-        "_source": DATATFT,
-        "_fetched": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "_fetchedAt": payload.get("timestamp"),
-        **body,
-    }
+    out = fetch_explore()
+    units = out.get("units") or []
     (OUT / "datatft_explore.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"  弈子 {len(units)} / 羁绊 {len(body.get('traits') or [])} "
-        f"/ 装备 {len(body.get('equips') or [])}")
+    log(f"  弈子 {len(units)} / 羁绊 {len(out.get('traits') or [])} "
+        f"/ 装备 {len(out.get('equips') or [])}")
     return out
 
 
@@ -216,7 +170,7 @@ def main() -> None:
     try:
         stats = fetch_datatft()
         meta["stats_fresh"] = True
-    except RuntimeError as exc:
+    except (SourceUnavailable, RuntimeError) as exc:
         log(f"!! {exc}")
         stats = {}
         meta["stats_fresh"] = False

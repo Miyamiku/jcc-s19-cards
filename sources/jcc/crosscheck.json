@@ -1,10 +1,12 @@
 {
- "generated": "2026-12-11 13:41:52",
+ "generated": "2026-12-11 13:49:34",
  "sources": {
   "datatft": "api.datatft.com/data/explore",
   "dataj": "www.dataj.cc/hero"
  },
+ "note": "",
  "stats": {
+  "single_source": false,
   "common": 93,
   "top4_mae": 3.16,
   "top4_max": 15.5,

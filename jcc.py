@@ -33,7 +33,7 @@ SRC = BASE / "sources" / "jcc"
 FETCHERS = [
     ("fetch_jcc.py", "腾讯官方阵容库 + 资料库", False),
     ("fetch_dataj.py", "dataj 阵容榜 + 弈子统计", False),
-    ("fetch_jcc_comps.py", "datatft 阵容榜 + 静态包", True),
+    ("fetch_h5data.py", "datatft 静态包（弈子字典）", True),
     ("fetch_vvvip.py", "jccvvvip 阵容码与打法", True),
 ]
 
@@ -59,6 +59,10 @@ def load(name: str) -> dict | None:
 
 
 # ---------------------------------------------------------------- 命令
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    return run("doctor.py")
+
 
 def cmd_winrate(args: argparse.Namespace) -> int:
     return run("make_jcc_winrate.py", "--min", str(args.min))
@@ -125,8 +129,16 @@ def cmd_refresh(args: argparse.Namespace) -> int:
 
 # 缺文件时不要笼统写「缺失」：注明是没抓过、还是这条源本身接不通
 MISSING = {
-    "datatft 阵容榜": "未接入（站点阵容榜走签名接口 + 前端渲染，匿名抓取被限流；不影响榜单口径）",
+    "datatft 静态包": "缺失（运行 python fetch_h5data.py 补齐）",
 }
+
+
+def _fmt_crosscheck(d: dict) -> str:
+    st = d.get("stats") or {}
+    if st.get("single_source"):
+        return "单源（dataj），datatft 快照缺失"
+    return (f"共有 {st.get('common')} 弈子 · "
+            f"前四率平均偏差 {st.get('top4_mae')}pp")
 
 
 def _uniq(data: dict | list | None) -> int:
@@ -161,12 +173,11 @@ def cmd_status(args: argparse.Namespace) -> int:
         ("datatft 统计", "datatft_explore.json",
          lambda d: f"{len(d.get('units') or [])} 弈子 / {_uniq(d.get('traits'))} 羁绊 / "
                    f"{len(d.get('equips') or [])} 装备 · {(d.get('base') or {}).get('count', 0):,} 局"),
-        ("datatft 阵容榜", "comps.json", lambda d: f"{len(d.get('comps') or [])} 套"),
+        ("datatft 静态包", "h5data.json",
+         lambda d: f"{len(d.get('heros19') or {})} 弈子 / {len(d.get('races19') or {})} 种族"),
         ("jccvvvip 阵容码", "vvvip_comps.json",
          lambda d: f"{len(d.get('comps') or [])} 套 · 含码 {d.get('with_code', 0)} 套"),
-        ("双源校验", "crosscheck.json",
-         lambda d: f"共有 {(d.get('stats') or {}).get('common')} 弈子 · "
-                   f"前四率平均偏差 {(d.get('stats') or {}).get('top4_mae')}pp"),
+        ("双源校验", "crosscheck.json", _fmt_crosscheck),
     ]
     for label, filename, fmt in checks:
         d = load(filename)
@@ -198,6 +209,7 @@ def main() -> int:
     p.add_argument("--min", type=int, default=150, help="样本门槛（默认 150）")
     p.set_defaults(func=cmd_winrate)
 
+    sub.add_parser("doctor", help="连通性自检（换机器先跑这个）").set_defaults(func=cmd_doctor)
     sub.add_parser("crosscheck", help="两源弈子统计交叉校验").set_defaults(func=cmd_crosscheck)
     sub.add_parser("compare", help="云顶 vs 金铲铲 属性差异").set_defaults(func=cmd_compare)
     sub.add_parser("list", help="列出已入库阵容").set_defaults(func=cmd_list)

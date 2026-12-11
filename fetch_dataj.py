@@ -18,41 +18,25 @@ import argparse
 import json
 import re
 import sys
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import netutil
 from jcc_season import current_season
 
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "sources" / "jcc"
 URL = "https://www.dataj.cc/comp"
 URL_HERO = "https://www.dataj.cc/hero"
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 
 def log(msg: str) -> None:
     print(msg, flush=True)
 
 
-def get(url: str, tries: int = 3, timeout: int = 40) -> str:
-    last = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": UA, "Referer": "https://www.dataj.cc/",
-                "Accept": "text/html,application/xhtml+xml,*/*",
-            })
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            last = e
-            if i + 1 < tries:
-                time.sleep(2 * (i + 1))
-    raise RuntimeError(f"请求失败 {url}: {last}")
+def get(url: str, tries: int = netutil.RETRIES) -> str:
+    """dataj 是服务端渲染，纯 HTTP 即可；重试与限速统一走 netutil。"""
+    return netutil.http_get(url, {"Referer": "https://www.dataj.cc/"}, retries=tries)
 
 
 def _object_at(text: str, start: int) -> str:

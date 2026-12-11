@@ -27,40 +27,25 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import urllib.error
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import netutil
 from jcc_season import current_season
 
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "sources" / "jcc"
 PAGE = "https://jccvvvip.com/comps"
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 
 def log(msg: str) -> None:
     print(msg, flush=True)
 
 
-def get(url: str, tries: int = 3, timeout: int = 40) -> str:
-    last = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": UA,
-                "Accept": "text/html,application/xhtml+xml",
-                "Accept-Language": "zh-CN,zh;q=0.9",
-                "Referer": PAGE,
-            })
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            last = e
-            log(f"  请求失败（{i + 1}/{tries}）：{e}")
-    raise RuntimeError(f"抓取失败：{last}")
+def get(url: str, tries: int = netutil.RETRIES) -> str:
+    """页面把数据放在 __RQ_STATE__ 里，纯 HTTP 可取。"""
+    return netutil.http_get(url, {"Referer": PAGE,
+                                  "Accept": "text/html,application/xhtml+xml"}, retries=tries)
 
 
 def _cut_object(text: str, start: int) -> str:

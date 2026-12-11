@@ -142,9 +142,20 @@ def main() -> int:
     ap.add_argument("--md", action="store_true", help="刷新 crosscheck_report.md")
     args = ap.parse_args()
 
-    dt, dj = dt_units(), dj_units()
+    dj = dj_units()
+    dt_file = SRC / "datatft_explore.json"
+    if dt_file.exists():
+        dt = dt_units()
+    else:
+        # 这个源要签名、常被 IP 限流；新机器上首次运行可能就没有。
+        # 少一个对照源不该让整个命令失败，改成单源校验。
+        dt = {}
+        log("!! datatft 统计快照缺失（该源需签名且常限流），本次只做单源校验：dataj")
     both = sorted(set(dt) & set(dj))
-    log(f"datatft 弈子 {len(dt)}，dataj 弈子 {len(dj)}，共有 {len(both)}")
+    if dt:
+        log(f"datatft 弈子 {len(dt)}，dataj 弈子 {len(dj)}，共有 {len(both)}")
+    else:
+        log(f"dataj 弈子 {len(dj)}（单源，无对照）")
 
     rows = []
     for name in both:
@@ -169,6 +180,7 @@ def main() -> int:
 
     d_top4, d_win, d_place = diff("dt_top4", "dj_top4"), diff("dt_win", "dj_win"), diff("dt_place", "dj_place")
     stats = {
+        "single_source": not dt,
         "common": len(both),
         "top4_mae": round(statistics.mean(d_top4), 2) if d_top4 else None,
         "top4_max": round(max(d_top4), 2) if d_top4 else None,
@@ -179,23 +191,27 @@ def main() -> int:
         "only_dj": sorted(set(dj) - set(dt)),
     }
 
-    # 偏差最大的几个，用来判断哪批数据可能跨版本
-    rows.sort(key=lambda r: -(abs((r["dt_top4"] or 0) - (r["dj_top4"] or 0))))
-    log(f"前四率平均偏差 {stats['top4_mae']}pp（最大 {stats['top4_max']}pp）")
-    log(f"登顶率平均偏差 {stats['win_mae']}pp（最大 {stats['win_max']}pp）")
-    log(f"平均名次平均偏差 {stats['place_mae']}")
-    log("偏差最大的 8 个弈子：")
-    for r in rows[:8]:
-        log(f"  {r['name']:8} datatft {r['dt_top4']:5.1f}% / dataj {r['dj_top4']:5.1f}%"
-            f"（{abs(r['dt_top4'] - r['dj_top4']):4.1f}pp）")
+    if not dt:
+        log("单源校验：只落 dataj 的弈子清单，偏差指标留空")
+    else:
+        # 偏差最大的几个，用来判断哪批数据可能跨版本
+        rows.sort(key=lambda r: -(abs((r["dt_top4"] or 0) - (r["dj_top4"] or 0))))
+        log(f"前四率平均偏差 {stats['top4_mae']}pp（最大 {stats['top4_max']}pp）")
+        log(f"登顶率平均偏差 {stats['win_mae']}pp（最大 {stats['win_max']}pp）")
+        log(f"平均名次平均偏差 {stats['place_mae']}")
+        log("偏差最大的 8 个弈子：")
+        for r in rows[:8]:
+            log(f"  {r['name']:8} datatft {r['dt_top4']:5.1f}% / dataj {r['dj_top4']:5.1f}%"
+                f"（{abs(r['dt_top4'] - r['dj_top4']):4.1f}pp）")
 
-    if stats["only_dt"] or stats["only_dj"]:
+    if dt and (stats["only_dt"] or stats["only_dj"]):
         log(f"仅 datatft 有：{len(stats['only_dt'])} 个 {stats['only_dt'][:6]}")
         log(f"仅 dataj 有：{len(stats['only_dj'])} 个 {stats['only_dj'][:6]}")
 
     payload = {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "sources": {"datatft": "api.datatft.com/data/explore", "dataj": "www.dataj.cc/hero"},
+        "note": "" if dt else "datatft 快照缺失，单源校验（dataj）",
         "stats": stats,
         "rows": rows,
     }
@@ -204,6 +220,23 @@ def main() -> int:
     log(f"已写入 {SRC / 'crosscheck.json'}")
 
     if args.md:
+        if not dt:
+            lines = [
+                "# 金铲铲 S19 弈子统计（单源）",
+                "",
+                f"生成时间：{payload['generated']}",
+                "",
+                "datatft 统计快照缺失（接口需签名、常被 IP 限流），本次只校验 dataj 单源，",
+                f"共 {len(dj)} 个弈子。补齐 datatft 后重跑即可恢复双源对照：",
+                "",
+                "```bash",
+                "python fetch_jcc.py        # 取 datatft 统计（网络未被限流时可用）",
+                "python jcc.py crosscheck",
+                "```",
+            ]
+            (BASE / "crosscheck_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            log("已刷新 crosscheck_report.md（单源）")
+            return 0
         lines = [
             "# 金铲铲 S19 双源交叉校验",
             "",

@@ -1,10 +1,9 @@
 {
  "game": "金铲铲之战",
  "season": "S19",
- "season_official": "S20",
  "source": "https://www.dataj.cc/comp",
  "source_note": "dataj 金铲铲大数据站阵容排行，服务端渲染页面内嵌统计；出场率单位为 %",
- "fetched": "2026-12-11 13:29:38",
+ "fetched": "2026-12-11 13:49:20",
  "total_samples": 21719,
  "comps": [
   {
