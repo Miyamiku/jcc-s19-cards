@@ -4,139 +4,6 @@
  "note": "站位 index 按 4x7 棋盘换算：row=(index-1)//7, col=(index-1)%7，第 0 行为最前排",
  "decks": [
   {
-   "name": "클래식 재즈 진",
-   "tier": "S",
-   "tag": "hot",
-   "cost": 102,
-   "units": [
-    "加里奥",
-    "奎桑提",
-    "内瑟斯",
-    "锤石",
-    "弗拉基米尔",
-    "卢锡安",
-    "梅尔",
-    "史密奇",
-    "烬"
-   ],
-   "unit_ids": [
-    "DA_Galio19",
-    "DA_KSante19",
-    "DA_Nasus19",
-    "DA_Thresh19",
-    "DA_Vladimir19",
-    "DA_Lucian19",
-    "DA_Mel19",
-    "DA_Smeech19",
-    "DA_Jhin19"
-   ],
-   "slots": [
-    {
-     "unit": "加里奥",
-     "unit_id": "DA_Galio19",
-     "cost": 3,
-     "star": 2,
-     "row": 0,
-     "col": 0,
-     "items": []
-    },
-    {
-     "unit": "奎桑提",
-     "unit_id": "DA_KSante19",
-     "cost": 3,
-     "star": 2,
-     "row": 0,
-     "col": 1,
-     "items": []
-    },
-    {
-     "unit": "内瑟斯",
-     "unit_id": "DA_Nasus19",
-     "cost": 2,
-     "star": 2,
-     "row": 0,
-     "col": 2,
-     "items": []
-    },
-    {
-     "unit": "锤石",
-     "unit_id": "DA_Thresh19",
-     "cost": 4,
-     "star": 2,
-     "row": 0,
-     "col": 3,
-     "items": [
-      "石像鬼石板甲",
-      "振奋盔甲",
-      "冕卫"
-     ]
-    },
-    {
-     "unit": "弗拉基米尔",
-     "unit_id": "DA_Vladimir19",
-     "cost": 5,
-     "star": 2,
-     "row": 2,
-     "col": 2,
-     "items": [
-      "莫雷洛秘典",
-      "蓝霸符",
-      "适应性头盔"
-     ]
-    },
-    {
-     "unit": "卢锡安",
-     "unit_id": "DA_Lucian19",
-     "cost": 2,
-     "star": 2,
-     "row": 2,
-     "col": 6,
-     "items": []
-    },
-    {
-     "unit": "梅尔",
-     "unit_id": "DA_Mel19",
-     "cost": 4,
-     "star": 2,
-     "row": 3,
-     "col": 3,
-     "items": []
-    },
-    {
-     "unit": "史密奇",
-     "unit_id": "DA_Smeech19",
-     "cost": 7,
-     "star": 2,
-     "row": 3,
-     "col": 4,
-     "items": [
-      "饮血剑",
-      "泰坦的坚决",
-      "斯特拉克的挑战护手"
-     ]
-    },
-    {
-     "unit": "烬",
-     "unit_id": "DA_Jhin19",
-     "cost": 4,
-     "star": 2,
-     "row": 3,
-     "col": 5,
-     "items": [
-      "最后的轻语",
-      "无尽之刃",
-      "死亡之刃"
-     ]
-    }
-   ],
-   "augments": [
-    "ImmortalizedinTheater",
-    "EpicRolldown",
-    "SwordsmithII"
-   ],
-   "season": "set19"
-  },
-  {
    "name": "고밸류 소나",
    "tier": "A",
    "tag": null,
@@ -566,6 +433,139 @@
    "season": "set19"
   },
   {
+   "name": "클래식 재즈 진",
+   "tier": "A",
+   "tag": "hot",
+   "cost": 102,
+   "units": [
+    "加里奥",
+    "奎桑提",
+    "内瑟斯",
+    "锤石",
+    "弗拉基米尔",
+    "卢锡安",
+    "梅尔",
+    "史密奇",
+    "烬"
+   ],
+   "unit_ids": [
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Nasus19",
+    "DA_Thresh19",
+    "DA_Vladimir19",
+    "DA_Lucian19",
+    "DA_Mel19",
+    "DA_Smeech19",
+    "DA_Jhin19"
+   ],
+   "slots": [
+    {
+     "unit": "加里奥",
+     "unit_id": "DA_Galio19",
+     "cost": 3,
+     "star": 2,
+     "row": 0,
+     "col": 0,
+     "items": []
+    },
+    {
+     "unit": "奎桑提",
+     "unit_id": "DA_KSante19",
+     "cost": 3,
+     "star": 2,
+     "row": 0,
+     "col": 1,
+     "items": []
+    },
+    {
+     "unit": "内瑟斯",
+     "unit_id": "DA_Nasus19",
+     "cost": 2,
+     "star": 2,
+     "row": 0,
+     "col": 2,
+     "items": []
+    },
+    {
+     "unit": "锤石",
+     "unit_id": "DA_Thresh19",
+     "cost": 4,
+     "star": 2,
+     "row": 0,
+     "col": 3,
+     "items": [
+      "石像鬼石板甲",
+      "振奋盔甲",
+      "冕卫"
+     ]
+    },
+    {
+     "unit": "弗拉基米尔",
+     "unit_id": "DA_Vladimir19",
+     "cost": 5,
+     "star": 2,
+     "row": 2,
+     "col": 2,
+     "items": [
+      "莫雷洛秘典",
+      "蓝霸符",
+      "适应性头盔"
+     ]
+    },
+    {
+     "unit": "卢锡安",
+     "unit_id": "DA_Lucian19",
+     "cost": 2,
+     "star": 2,
+     "row": 2,
+     "col": 6,
+     "items": []
+    },
+    {
+     "unit": "梅尔",
+     "unit_id": "DA_Mel19",
+     "cost": 4,
+     "star": 2,
+     "row": 3,
+     "col": 3,
+     "items": []
+    },
+    {
+     "unit": "史密奇",
+     "unit_id": "DA_Smeech19",
+     "cost": 7,
+     "star": 2,
+     "row": 3,
+     "col": 4,
+     "items": [
+      "饮血剑",
+      "泰坦的坚决",
+      "斯特拉克的挑战护手"
+     ]
+    },
+    {
+     "unit": "烬",
+     "unit_id": "DA_Jhin19",
+     "cost": 4,
+     "star": 2,
+     "row": 3,
+     "col": 5,
+     "items": [
+      "最后的轻语",
+      "无尽之刃",
+      "死亡之刃"
+     ]
+    }
+   ],
+   "augments": [
+    "ImmortalizedinTheater",
+    "EpicRolldown",
+    "SwordsmithII"
+   ],
+   "season": "set19"
+  },
+  {
    "name": "고밸류 제리",
    "tier": "A",
    "tag": "hot",
@@ -976,6 +976,137 @@
    "season": "set19"
   },
   {
+   "name": "알리스타 오로라",
+   "tier": "A",
+   "tag": null,
+   "cost": 90,
+   "units": [
+    "阿利斯塔",
+    "洛克",
+    "加里奥",
+    "斯维因",
+    "TFT19_Demonvision_InfernalIdol",
+    "派克",
+    "巴德",
+    "梅尔",
+    "阿萝拉"
+   ],
+   "unit_ids": [
+    "DA_Alistar19",
+    "DA_Locke19",
+    "DA_Galio19",
+    "DA_Swain19",
+    "TFT19_Demonvision_InfernalIdol",
+    "DA_Pyke19",
+    "DA_Bard19",
+    "DA_Mel19",
+    "DA_Aurora19"
+   ],
+   "slots": [
+    {
+     "unit": "阿利斯塔",
+     "unit_id": "DA_Alistar19",
+     "cost": 4,
+     "star": 2,
+     "row": 0,
+     "col": 0,
+     "items": [
+      "圣盾使的誓约",
+      "圣盾使的誓约",
+      "圣盾使的誓约"
+     ]
+    },
+    {
+     "unit": "洛克",
+     "unit_id": "DA_Locke19",
+     "cost": 4,
+     "star": 2,
+     "row": 0,
+     "col": 1,
+     "items": [
+      "窃贼手套"
+     ]
+    },
+    {
+     "unit": "加里奥",
+     "unit_id": "DA_Galio19",
+     "cost": 3,
+     "star": 2,
+     "row": 0,
+     "col": 2,
+     "items": []
+    },
+    {
+     "unit": "斯维因",
+     "unit_id": "DA_Swain19",
+     "cost": 3,
+     "star": 2,
+     "row": 0,
+     "col": 3,
+     "items": []
+    },
+    {
+     "unit": "TFT19_Demonvision_InfernalIdol",
+     "unit_id": "TFT19_Demonvision_InfernalIdol",
+     "cost": 0,
+     "star": 1,
+     "row": 0,
+     "col": 4,
+     "items": []
+    },
+    {
+     "unit": "派克",
+     "unit_id": "DA_Pyke19",
+     "cost": 5,
+     "star": 2,
+     "row": 1,
+     "col": 6,
+     "items": []
+    },
+    {
+     "unit": "巴德",
+     "unit_id": "DA_Bard19",
+     "cost": 3,
+     "star": 2,
+     "row": 2,
+     "col": 6,
+     "items": []
+    },
+    {
+     "unit": "梅尔",
+     "unit_id": "DA_Mel19",
+     "cost": 4,
+     "star": 2,
+     "row": 3,
+     "col": 3,
+     "items": [
+      "莫雷洛秘典",
+      "虚空之杖",
+      "朔极之矛"
+     ]
+    },
+    {
+     "unit": "阿萝拉",
+     "unit_id": "DA_Aurora19",
+     "cost": 4,
+     "star": 2,
+     "row": 3,
+     "col": 5,
+     "items": [
+      "朔极之矛",
+      "珠光护手",
+      "强袭者的链枷"
+     ]
+    }
+   ],
+   "augments": [
+    "MoneyHungry",
+    "PromisedProtection",
+    "StaffsmithII"
+   ],
+   "season": "set19"
+  },
+  {
    "name": "재주꾼 베인",
    "tier": "A",
    "tag": null,
@@ -1114,137 +1245,6 @@
     "BodyguardTraining",
     "Espresso",
     "Commander_Ascension"
-   ],
-   "season": "set19"
-  },
-  {
-   "name": "알리스타 오로라",
-   "tier": "A",
-   "tag": null,
-   "cost": 90,
-   "units": [
-    "阿利斯塔",
-    "洛克",
-    "加里奥",
-    "斯维因",
-    "TFT19_Demonvision_InfernalIdol",
-    "派克",
-    "巴德",
-    "梅尔",
-    "阿萝拉"
-   ],
-   "unit_ids": [
-    "DA_Alistar19",
-    "DA_Locke19",
-    "DA_Galio19",
-    "DA_Swain19",
-    "TFT19_Demonvision_InfernalIdol",
-    "DA_Pyke19",
-    "DA_Bard19",
-    "DA_Mel19",
-    "DA_Aurora19"
-   ],
-   "slots": [
-    {
-     "unit": "阿利斯塔",
-     "unit_id": "DA_Alistar19",
-     "cost": 4,
-     "star": 2,
-     "row": 0,
-     "col": 0,
-     "items": [
-      "圣盾使的誓约",
-      "圣盾使的誓约",
-      "圣盾使的誓约"
-     ]
-    },
-    {
-     "unit": "洛克",
-     "unit_id": "DA_Locke19",
-     "cost": 4,
-     "star": 2,
-     "row": 0,
-     "col": 1,
-     "items": [
-      "窃贼手套"
-     ]
-    },
-    {
-     "unit": "加里奥",
-     "unit_id": "DA_Galio19",
-     "cost": 3,
-     "star": 2,
-     "row": 0,
-     "col": 2,
-     "items": []
-    },
-    {
-     "unit": "斯维因",
-     "unit_id": "DA_Swain19",
-     "cost": 3,
-     "star": 2,
-     "row": 0,
-     "col": 3,
-     "items": []
-    },
-    {
-     "unit": "TFT19_Demonvision_InfernalIdol",
-     "unit_id": "TFT19_Demonvision_InfernalIdol",
-     "cost": 0,
-     "star": 1,
-     "row": 0,
-     "col": 4,
-     "items": []
-    },
-    {
-     "unit": "派克",
-     "unit_id": "DA_Pyke19",
-     "cost": 5,
-     "star": 2,
-     "row": 1,
-     "col": 6,
-     "items": []
-    },
-    {
-     "unit": "巴德",
-     "unit_id": "DA_Bard19",
-     "cost": 3,
-     "star": 2,
-     "row": 2,
-     "col": 6,
-     "items": []
-    },
-    {
-     "unit": "梅尔",
-     "unit_id": "DA_Mel19",
-     "cost": 4,
-     "star": 2,
-     "row": 3,
-     "col": 3,
-     "items": [
-      "莫雷洛秘典",
-      "虚空之杖",
-      "朔极之矛"
-     ]
-    },
-    {
-     "unit": "阿萝拉",
-     "unit_id": "DA_Aurora19",
-     "cost": 4,
-     "star": 2,
-     "row": 3,
-     "col": 5,
-     "items": [
-      "朔极之矛",
-      "珠光护手",
-      "强袭者的链枷"
-     ]
-    }
-   ],
-   "augments": [
-    "MoneyHungry",
-    "PromisedProtection",
-    "StaffsmithII"
    ],
    "season": "set19"
   },
@@ -1760,6 +1760,126 @@
    "season": "set19"
   },
   {
+   "name": "잭스 세라핀 리롤",
+   "tier": "A",
+   "tag": "hot",
+   "cost": 60,
+   "units": [
+    "内瑟斯",
+    "蔚",
+    "奎桑提",
+    "蕾欧娜",
+    "莉莉娅",
+    "凯南",
+    "贾克斯",
+    "萨勒芬妮"
+   ],
+   "unit_ids": [
+    "DA_Nasus19",
+    "DA_Vi19",
+    "DA_KSante19",
+    "DA_Leona19",
+    "DA_Lillia19",
+    "DA_Kennen19",
+    "DA_Jax19",
+    "DA_Seraphine19_Indie"
+   ],
+   "slots": [
+    {
+     "unit": "内瑟斯",
+     "unit_id": "DA_Nasus19",
+     "cost": 2,
+     "star": 3,
+     "row": 0,
+     "col": 0,
+     "items": [
+      "石像鬼石板甲",
+      "狂徒铠甲",
+      "振奋盔甲"
+     ]
+    },
+    {
+     "unit": "蔚",
+     "unit_id": "DA_Vi19",
+     "cost": 5,
+     "star": 2,
+     "row": 0,
+     "col": 1,
+     "items": [
+      "窃贼手套"
+     ]
+    },
+    {
+     "unit": "奎桑提",
+     "unit_id": "DA_KSante19",
+     "cost": 3,
+     "star": 2,
+     "row": 0,
+     "col": 2,
+     "items": []
+    },
+    {
+     "unit": "蕾欧娜",
+     "unit_id": "DA_Leona19",
+     "cost": 4,
+     "star": 2,
+     "row": 0,
+     "col": 3,
+     "items": []
+    },
+    {
+     "unit": "莉莉娅",
+     "unit_id": "DA_Lillia19",
+     "cost": 1,
+     "star": 2,
+     "row": 0,
+     "col": 4,
+     "items": []
+    },
+    {
+     "unit": "凯南",
+     "unit_id": "DA_Kennen19",
+     "cost": 1,
+     "star": 2,
+     "row": 0,
+     "col": 5,
+     "items": []
+    },
+    {
+     "unit": "贾克斯",
+     "unit_id": "DA_Jax19",
+     "cost": 2,
+     "star": 3,
+     "row": 0,
+     "col": 6,
+     "items": [
+      "饮血剑",
+      "泰坦的坚决",
+      "朔极之矛"
+     ]
+    },
+    {
+     "unit": "萨勒芬妮",
+     "unit_id": "DA_Seraphine19_Indie",
+     "cost": 2,
+     "star": 3,
+     "row": 2,
+     "col": 6,
+     "items": [
+      "莫雷洛秘典",
+      "虚空之杖",
+      "朔极之矛"
+     ]
+    }
+   ],
+   "augments": [
+    "ChampionAirdrop",
+    "PortableForge",
+    "HeroicGrabBagPlusPlus"
+   ],
+   "season": "set19"
+  },
+  {
    "name": "하이퍼팝 직스 세라핀",
    "tier": "A",
    "tag": null,
@@ -1878,126 +1998,6 @@
     "rerollexe",
     "SoloPlate",
     "StaffsmithII"
-   ],
-   "season": "set19"
-  },
-  {
-   "name": "잭스 세라핀 리롤",
-   "tier": "A",
-   "tag": null,
-   "cost": 60,
-   "units": [
-    "内瑟斯",
-    "蔚",
-    "奎桑提",
-    "蕾欧娜",
-    "莉莉娅",
-    "凯南",
-    "贾克斯",
-    "萨勒芬妮"
-   ],
-   "unit_ids": [
-    "DA_Nasus19",
-    "DA_Vi19",
-    "DA_KSante19",
-    "DA_Leona19",
-    "DA_Lillia19",
-    "DA_Kennen19",
-    "DA_Jax19",
-    "DA_Seraphine19_Indie"
-   ],
-   "slots": [
-    {
-     "unit": "内瑟斯",
-     "unit_id": "DA_Nasus19",
-     "cost": 2,
-     "star": 3,
-     "row": 0,
-     "col": 0,
-     "items": [
-      "石像鬼石板甲",
-      "狂徒铠甲",
-      "振奋盔甲"
-     ]
-    },
-    {
-     "unit": "蔚",
-     "unit_id": "DA_Vi19",
-     "cost": 5,
-     "star": 2,
-     "row": 0,
-     "col": 1,
-     "items": [
-      "窃贼手套"
-     ]
-    },
-    {
-     "unit": "奎桑提",
-     "unit_id": "DA_KSante19",
-     "cost": 3,
-     "star": 2,
-     "row": 0,
-     "col": 2,
-     "items": []
-    },
-    {
-     "unit": "蕾欧娜",
-     "unit_id": "DA_Leona19",
-     "cost": 4,
-     "star": 2,
-     "row": 0,
-     "col": 3,
-     "items": []
-    },
-    {
-     "unit": "莉莉娅",
-     "unit_id": "DA_Lillia19",
-     "cost": 1,
-     "star": 2,
-     "row": 0,
-     "col": 4,
-     "items": []
-    },
-    {
-     "unit": "凯南",
-     "unit_id": "DA_Kennen19",
-     "cost": 1,
-     "star": 2,
-     "row": 0,
-     "col": 5,
-     "items": []
-    },
-    {
-     "unit": "贾克斯",
-     "unit_id": "DA_Jax19",
-     "cost": 2,
-     "star": 3,
-     "row": 0,
-     "col": 6,
-     "items": [
-      "饮血剑",
-      "泰坦的坚决",
-      "朔极之矛"
-     ]
-    },
-    {
-     "unit": "萨勒芬妮",
-     "unit_id": "DA_Seraphine19_Indie",
-     "cost": 2,
-     "star": 3,
-     "row": 2,
-     "col": 6,
-     "items": [
-      "莫雷洛秘典",
-      "虚空之杖",
-      "朔极之矛"
-     ]
-    }
-   ],
-   "augments": [
-    "ChampionAirdrop",
-    "PortableForge",
-    "HeroicGrabBagPlusPlus"
    ],
    "season": "set19"
   },

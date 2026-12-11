@@ -10,9 +10,9 @@
   ],
   "comps": {
    "Master+": 8,
-   "Diamond+": 20,
-   "Emerald+": 21,
-   "Platinum+": 20
+   "Diamond+": 18,
+   "Emerald+": 19,
+   "Platinum+": 21
   }
  },
  "lolchess_gg": {
@@ -30,8 +30,8 @@
  },
  "qq_official": {
   "file": "qq_official_extra.json",
-  "version": "19.1.6105414",
-  "date": "2026-12-10",
+  "version": "19.1.6110175",
+  "date": "2026-12-11",
   "heroes": 94,
   "equips": 100,
   "traits": 100,
@@ -41,5 +41,5 @@
    "全部段位": 646
   }
  },
- "generated_at": "2026-12-10 13:04:29"
+ "generated_at": "2026-12-11 10:16:35"
 }

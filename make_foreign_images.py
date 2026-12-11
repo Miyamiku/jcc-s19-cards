@@ -29,7 +29,7 @@ def short_name(name, carry):
     return (" / ".join(parts[:2]) + " · " + carry) if parts else carry
 
 
-def build_comps(off_comps=None):
+def build_comps(off_comps=None, rank_keys=None):
     tt = load_tt()
     if off_comps is None:
         off_comps = M.prepare()[0] if (BASE / M.OFFICIAL_DETAIL).is_file() else []
@@ -64,6 +64,8 @@ def build_comps(off_comps=None):
     seen = {}
     for r in tt.get("ranks") or []:
         rk = r.get("rank_key")
+        if rank_keys is not None and rk not in rank_keys:
+            continue
         rank_name = RANK_NAMES.get(rk, "")
         pool = (r.get("comps") or {}).get("comps") or []
         for c in pool:
@@ -181,6 +183,8 @@ def build_comps(off_comps=None):
                 "equipFallback": fallback,
                 "assistName": assist_name,
                 "secondName": None,
+                "rosterIds": [u.get("id") for u in lineup_units if u.get("id")],
+                "carryId": next((u["id"] for u in lineup_units if u["name"] == carry), None),
                 "keys": [{"name": u["name"], "img": u["img"],
                           "s2": 1.0 if u["star"] else 0.0,
                           "s3": 1.0 if u["star"] >= 3 else 0.0,
