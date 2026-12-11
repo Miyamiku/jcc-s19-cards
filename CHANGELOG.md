@@ -1,5 +1,13 @@
 # 更新日志
 
+## 2026-12-11 · 仓库更名为 jcc-s19
+
+- 仓库地址改为 `https://github.com/Miyamiku/jcc-s19`（原 `tft-s19-cards`，旧名容易被读成「只有卡牌数据」，
+  实际是全量抓取 + 出图工具）。代码与历史全部保留，commit 不变。
+- README 的推送排障补上**绕代理直连**一条：本次 `git push` 反复 `CONNECT tunnel failed, response 502`，
+  检查发现 `http_proxy=127.0.0.1:59013` 的隧道撑不住 7 MB 数据，`env -u http_proxy ... git push` 一次过。
+  这比反复重试代理可靠得多，因此写进文档。
+
 ## 2026-12-11 · 收尾排查：换季/换机器会出问题的地方
 
 - **计划任务不再绑死集成环境的解释器**。原先 `--install` 直接用 `sys.executable`，在 Windows 上

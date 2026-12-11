@@ -168,6 +168,18 @@ git push origin main
 本仓库已写入这两条配置。仍然失败就重试几次——`curl https://github.com` 能返回 200 的间隙里
 `git push` 就能过；`api.github.com` 通不代表 `github.com` 通，两者是不同出口。
 
+**最省事的办法是绕开代理直连。** 代理的 CONNECT 隧道撑不住 `git push` 的数据量（`RPC failed;
+HTTP 408` 后面紧跟着 `CONNECT tunnel failed, response 502` 就是它）；如果本机能直连 GitHub，
+把代理环境变量摘掉跑一次就行：
+
+```bash
+env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY git push -u origin main
+```
+
+（Windows Git Bash 可用。PowerShell 用 `$env:HTTP_PROXY=$null` 之类逐条清空。）先确认直连通不通：
+`curl --noproxy '*' -s -o /dev/null -w "%{http_code}\n" https://api.github.com/` 返回 200 就可以直推。
+直连通常比代理更快更稳，7 MB 的仓库一次过。
+
 ## 已知限制
 
 - **datatft 的接口是私有的，可能被限流**。`api.datatft.com/data/explore` 对没有站点签名的请求直接返回
