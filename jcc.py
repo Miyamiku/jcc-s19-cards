@@ -2,7 +2,7 @@
 """金铲铲之战 S19 阵容数据工具 · 统一入口。
 
 数据源（全部为国服，无外服、无需登录）：
-  腾讯官方阵容库  game.gtimg.cn/.../jkzlkauto        42 套官方阵容（评级 / 站位 / 装备 / 海克斯 / 阵容码）
+  腾讯官方阵容库  game.gtimg.cn/.../jkzlkauto        40+ 套官方阵容（评级 / 站位 / 装备 / 海克斯 / 阵容码）
   腾讯官方资料库  game.gtimg.cn/.../jkzlk/js         棋子 / 羁绊 / 装备 / 海克斯 + 全部图标
   dataj          www.dataj.cc                        阵容与弈子统计（主统计源，带真实样本量）
   datatft        jcc.datatft.com                     弈子 / 羁绊 / 装备统计（第二统计源，23.5 万局）
@@ -136,6 +136,16 @@ MISSING = {
 }
 
 
+def _fmt_h5(d: dict) -> str:
+    """静态包的键名带赛季号，按前缀取，换季不会静默变 0。"""
+    import fetch_h5data
+    heroes, hk = fetch_h5data.pick(d, "heros")
+    races, rk = fetch_h5data.pick(d, "races")
+    if not heroes:
+        return f"结构异常（无 heros* 键，现有 {', '.join(list(d)[:5])}）"
+    return f"{len(heroes)} 弈子 / {len(races)} 种族（{hk} / {rk}）"
+
+
 def _fmt_crosscheck(d: dict) -> str:
     st = d.get("stats") or {}
     if st.get("single_source"):
@@ -176,8 +186,7 @@ def cmd_status(args: argparse.Namespace) -> int:
         ("datatft 统计", "datatft_explore.json",
          lambda d: f"{len(d.get('units') or [])} 弈子 / {_uniq(d.get('traits'))} 羁绊 / "
                    f"{len(d.get('equips') or [])} 装备 · {(d.get('base') or {}).get('count', 0):,} 局"),
-        ("datatft 静态包", "h5data.json",
-         lambda d: f"{len(d.get('heros19') or {})} 弈子 / {len(d.get('races19') or {})} 种族"),
+        ("datatft 静态包", "h5data.json", _fmt_h5),
         ("jccvvvip 阵容码", "vvvip_comps.json",
          lambda d: f"{len(d.get('comps') or [])} 套 · 含码 {d.get('with_code', 0)} 套"),
         ("双源校验", "crosscheck.json", _fmt_crosscheck),
@@ -192,7 +201,16 @@ def cmd_status(args: argparse.Namespace) -> int:
             detail = fmt(d)
         except (AttributeError, TypeError):
             detail = "结构异常"
-        stamp = d.get("fetched") or d.get("_fetchedAt") or d.get("generated") or ""
+        stamp = (d.get("fetched") or d.get("_fetched") or d.get("_fetchedAt")
+                 or d.get("generated") or "")
+        if label == "datatft 统计" and meta.get("stats_fresh") is False:
+            detail += "（沿用快照，接口被拒）"
+        if not stamp:
+            # 快照可能来自旧版本、没有时间字段；用文件修改时间兜底，
+            # 至少能看出这份数据有多旧（datatft 常沿用旧快照）
+            f = SRC / filename
+            if f.exists():
+                stamp = datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
         log(f"  {label:14} {detail}" + (f"  ({stamp})" if stamp else ""))
 
     out = BASE / "金铲铲胜率榜_S19.png"

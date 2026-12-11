@@ -94,7 +94,9 @@ def resolve_version() -> dict:
 
 # ---------------------------------------------------------------- 抓取
 
-STATIC_FILES = ["chess", "trait", "equip", "hex", "mission", "goop", "card"]
+STATIC_FILES = ["chess", "trait", "equip", "hex", "mission"]
+# 注：goop.js / card.js 本季是空壳（data 为空），抓了也只是两个 0 条目的文件，
+# 已从列表移除；将来官方填了内容再加回来。
 
 
 def fetch_official(ver: dict) -> dict:

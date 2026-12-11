@@ -239,7 +239,7 @@ def table(comps: list[dict]) -> str:
                       for t in c["traits"])
         meta = []
         if c["tier"]:
-            meta.append("数据 %s" % c["tier"])
+            meta.append("dataj %s" % c["tier"])
         if c["offTier"]:
             meta.append("官方 %s" % c["offTier"])
         meta.append("%d 人口" % c["size"])
@@ -305,7 +305,7 @@ def main() -> int:
     M.render_png(M.page(body, 1160), png, 1160, 6000)
     print(f"胜率榜: {png}")
     for i, c in enumerate(comps[:10]):
-        print("  %2d. %-24s 数据%s 官方%s  前四 %.1f%%  登顶 %.1f%%  均名 %.2f  样本 %d"
+        print("  %2d. %-24s dataj %s / 官方 %s  前四 %.1f%%  登顶 %.1f%%  均名 %.2f  样本 %d"
               % (i + 1, (c["offName"] or c["name"])[:22], c["tier"] or "-", c["offTier"] or "-",
                  c["top4"] * 100, c["win"] * 100, c["avg"], c["samples"]))
     return 0

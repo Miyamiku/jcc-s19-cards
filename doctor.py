@@ -72,8 +72,8 @@ def _datatft():
 def _h5():
     url = fetch_h5data.h5_url()
     data = netutil.http_get_json(url, fetch_h5data.HEADERS, retries=1, timeout=15)
-    return bool(data.get("heros19")), (f"{url.split('/')[-1]} · "
-                                       f"{len(data.get('heros19') or {})} 弈子")
+    heroes, key = fetch_h5data.pick(data, "heros")
+    return bool(heroes), f"{url.split('/')[-1]} · {len(heroes)} 弈子（{key or '无 heros* 键'}）"
 
 
 def _vvvip():

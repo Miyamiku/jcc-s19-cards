@@ -49,6 +49,25 @@ def _stamp(value) -> str:
         return "未知"
 
 
+def pick(data: dict, prefix: str) -> tuple[dict, str]:
+    """按前缀取集合。
+
+    静态包的键名带赛季号（heros19 / races19 / jobs19），下个赛季会变成 20，
+    写死就会在换季时静默取到空字典。这里按前缀匹配，优先带数字的完整键。
+    """
+    hits = [k for k in data if k.startswith(prefix)]
+    if not hits:
+        return {}, ""
+
+    def rank(k: str) -> tuple[int, int]:
+        m = re.search(r"(\d+)$", k)
+        # 带赛季号且数字更大的优先（换季时旧键可能还残留），无号键垫底
+        return (1, int(m.group(1))) if m else (0, 0)
+
+    hits.sort(key=rank, reverse=True)
+    return data.get(hits[0]) or {}, hits[0]
+
+
 def h5_url() -> str:
     """页面模板里写着当前静态包文件名，抓一次 HTML 就能拿到，不用猜版本号。"""
     html = netutil.http_get(COMPS_PAGE, HEADERS)
@@ -67,10 +86,15 @@ def main() -> int:
     log(f"静态包 {url.split('/')[-1]}")
     data = json.loads(netutil.http_get(url, HEADERS))
 
-    heroes = data.get("heros19") or {}
-    races = data.get("races19") or {}
-    jobs = data.get("jobs19") or {}
-    log(f"  弈子 {len(heroes)} / 种族 {len(races)} / 职业 {len(jobs)}"
+    heroes, hero_key = pick(data, "heros")
+    races, race_key = pick(data, "races")
+    jobs, job_key = pick(data, "jobs")
+    if not heroes:
+        raise netutil.FetchError(
+            url, f"静态包里找不到 heros* 集合（现有键：{', '.join(list(data)[:8])}），"
+                 "站点可能改了结构，未写入以免覆盖旧快照")
+    log(f"  弈子 {len(heroes)}（{hero_key}）/ 种族 {len(races)}（{race_key}）"
+        f" / 职业 {len(jobs)}（{job_key}）"
         f" · 数据库更新 {_stamp(data.get('databaseUpdateTime'))}")
 
     if args.dry:

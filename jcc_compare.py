@@ -304,7 +304,8 @@ def main() -> None:
             print(f"  {r['name']:<8} " + "  ".join(parts))
 
     if "--json" in sys.argv:
-        out = BASE / "comp_diff.json"
+        # 与其它产物放同一目录，根目录不再散落 JSON
+        out = JCC / "comp_diff.json"
         out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"\n已写出 {out}")
 
