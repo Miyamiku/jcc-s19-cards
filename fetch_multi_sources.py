@@ -22,6 +22,7 @@ import json
 import re
 import time
 import urllib.request
+from tempfile import NamedTemporaryFile
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -108,13 +109,13 @@ class Maps:
 
     def unit_name(self, key: str) -> str:
         u = self._unit(key)
-        return (u or {}).get("displayName") or str(key)
+        return (u or {}).get("displayName") or "棋子名称待核实"
 
     def unit_info(self, key: str) -> dict:
         u = self._unit(key) or {}
         return {
             "id": key,
-            "name": u.get("displayName") or str(key),
+            "name": self.unit_name(key),
             "cost": int(u.get("price") or 0) or None,
             "range": int(u.get("attackRange") or 0) or None,
             "img": u.get("imagePath") or (
@@ -124,11 +125,11 @@ class Maps:
 
     def trait_name(self, key: str) -> str:
         t = self.trait_by_key.get(key) or self.trait_by_id.get(str(key)) or {}
-        return t.get("name") or str(key)
+        return t.get("name") or "羁绊名称待核实"
 
     def item_name(self, key: str) -> str:
         it = self.item_by_key.get(key) or {}
-        return it.get("name") or str(key)
+        return it.get("name") or "装备名称待核实"
 
     def item_img(self, key: str):
         return (self.item_by_key.get(key) or {}).get("imagePath")
@@ -321,6 +322,89 @@ def tt_stats(maps: Maps, patch: int, rank: int) -> dict:
 
 # ---------------------------------------------------------------- B. lolchess.gg
 
+def localize_decks(data, maps):
+    """按国服图鉴重建展示字段，兼容以前保存的韩服攻略快照。"""
+    known_items = {item["name"] for item in maps.item_by_key.values()}
+    for deck in data["decks"]:
+        board = [s for s in deck["slots"] if int(s["row"]) >= 0]
+        for slot in deck["slots"]:
+            slot["unit"] = maps.unit_name(slot.get("unit_id"))
+            slot["items"] = [n if n in known_items else maps.item_name(n) for n in slot["items"]]
+        deck["units"] = [s["unit"] for s in board]
+        deck["unit_ids"] = [s["unit_id"] for s in board if s.get("unit_id")]
+        equipped = sorted((s for s in board if s["items"] and maps._unit(s.get("unit_id"))),
+                          key=lambda s: (-len(s["items"]), -(s.get("cost") or 0)))
+        names = list(dict.fromkeys(s["unit"] for s in equipped or board))
+        deck["name"] = " / ".join(names[:2]) or "外服阵容"
+    version = re.search(r"v?\d+\.\d+[a-z]?", data.get("version") or "")
+    data["version"] = version[0] if version else "版本待核实"
+    return data
+
+
+def load_lolchess():
+    return localize_decks(json.loads((OUT / "lolchess_gg.json").read_text(encoding="utf-8")), Maps())
+
+
+def refresh_lolchess_augments():
+    url = "https://lolchess.gg/augments/set19?hl=en"
+    queries = next_data(http(url))["dehydratedState"]["queries"]
+    data = next(q["state"]["data"] for q in queries if q["queryKey"][0] == "augmentRefs")
+    if data["season"] != "set19" or not data["augments"]:
+        raise ValueError("强化符文映射缺少 S19 数据")
+    ids = {}
+    for row in data["augments"]:
+        if key := row.get("ingameKey"):
+            if ids.setdefault(row["key"], key) != key:
+                raise ValueError("同一个站点符文键出现不同游戏 ID")
+    if not ids:
+        raise ValueError("强化符文表没有可用的游戏 ID")
+    path = OUT / "lolchess_augment_ids.json"
+    with NamedTemporaryFile(dir=OUT, delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        tmp.write_text(json.dumps({"source": url, "season": "set19", "ids": ids}, indent=2), encoding="utf-8")
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def load_tactics():
+    """旧快照可能在展示字段中保留了外文键，读取时重新核对图鉴。"""
+    tt = json.loads((OUT / "tactics_tools.json").read_text(encoding="utf-8"))
+    maps = Maps()
+    units = {u["displayName"] for u in maps.unit_by_key.values()}
+    def unit_name(value):
+        return value if value in units else maps.unit_name(value)
+
+    def localize(pool):
+        for c in pool.get("comps", []) + pool.get("low_sample_comps", []):
+            for u in c["carries"] + c["unit_pool"]:
+                u["name"] = maps.unit_name(u["id"])
+            for t in c["traits"]:
+                t["name"] = maps.trait_name(t["id"])
+            c["name"] = " / ".join(t["name"] for t in c["traits"][:4])
+            if c["carries"]:
+                c["name"] += " · " + c["carries"][0]["name"]
+            for item in c["items"]:
+                item["item"] = maps.item_name(item["item_id"])
+                item["unit"] = unit_name(item["unit"])
+            c["lineup_names"] = [maps.unit_name(v) for v in c["lineup"]]
+            for option in c.get("win_cons", []):
+                option["units"] = [unit_name(v) for v in option["units"]]
+
+    for rank in tt["ranks"]:
+        localize(rank["comps"])
+        stats = rank["stats"]
+        equipment = {x["name"] for x in maps.item_by_key.values()}
+        for u in stats["units"]:
+            u["name"] = maps.unit_name(u["id"])
+            u["top_items"] = [v if v in equipment else maps.item_name(v) for v in u["top_items"]]
+        for t in stats["traits"]:
+            t["name"] = maps.trait_name(t["id"].split("__")[0])
+    if tt.get("prev_patch_diamond"):
+        localize(tt["prev_patch_diamond"])
+    return tt
+
 
 def lolchess(maps: Maps) -> dict:
     pp = next_data(http("https://lolchess.gg/meta"))
@@ -346,12 +430,12 @@ def lolchess(maps: Maps) -> dict:
                     "star": s.get("star"),
                     "row": (idx - 1) // 7,
                     "col": (idx - 1) % 7,
-                    "items": [maps.item_name(items[i]["ingameKey"]) if i in items else i for i in s.get("items") or []],
+                    "items": [maps.item_name((items.get(i) or {}).get("ingameKey")) for i in s.get("items") or []],
                 }
             )
         decks.append(
             {
-                "name": d.get("name"),
+                "name": " / ".join(dict.fromkeys(s["unit"] for s in slots if s["row"] >= 0 and s["items"])) or "外服阵容",
                 "tier": d.get("tier"),
                 "tag": d.get("tag"),
                 "cost": d.get("cost"),
@@ -670,7 +754,8 @@ def main() -> None:
     }
 
     print("[B] lolchess.gg")
-    lc = lolchess(maps)
+    refresh_lolchess_augments()
+    lc = localize_decks(lolchess(maps), maps)
     (OUT / "lolchess_gg.json").write_text(json.dumps(lc, ensure_ascii=False, indent=1), encoding="utf-8")
     index["lolchess_gg"] = {"file": "lolchess_gg.json", "version": lc["version"], "decks": len(lc["decks"])}
 

@@ -189,13 +189,13 @@ def tactics_cards(data: dict, by_key, traits) -> dict:
             p = unit_payload(ch)
             p["star"] = u["star"]
             units.append(p)
-        carry_names = [c["name"] for c in comp["carries"]]
+        carry_names = [by_key[c["id"]]["displayName"] for c in comp["carries"] if c["id"] in by_key]
         board = layout(units, carry_names[0] if carry_names else None)
 
         seen = {}
         for t in comp["traits"]:
             tr = traits.get(t["id"]) or {}
-            name = tr.get("name") or t["id"]
+            name = tr.get("name") or "羁绊名称待核实"
             if name not in seen or t["amount"] > seen[name]["amount"]:
                 seen[name] = {
                     "name": name,
@@ -206,7 +206,7 @@ def tactics_cards(data: dict, by_key, traits) -> dict:
         cards.append(
             {
                 "rank": comp["rank"],
-                "name": comp["name"],
+                "name": " / ".join(carry_names[:2]) or "外服阵容",
                 "carry": " & ".join(carry_names[:2]),
                 "carryImg": None,
                 "traits": [

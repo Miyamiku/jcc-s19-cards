@@ -18,8 +18,8 @@ RANK_NAMES = {0: "Master+", 1: "Diamond+", 2: "Emerald+", 3: "Platinum+"}
 
 
 def load_tt():
-    with (BASE / "sources" / "tactics_tools.json").open(encoding="utf-8") as f:
-        return json.load(f)
+    from fetch_multi_sources import load_tactics
+    return load_tactics()
 
 
 def short_name(name, carry):
@@ -33,10 +33,10 @@ def build_comps(off_comps=None):
     tt = load_tt()
     if off_comps is None:
         off_comps = M.prepare()[0] if (BASE / M.OFFICIAL_DETAIL).is_file() else []
-    off_idx = [(set(u["name"] for u in c["board"]), c) for c in off_comps]
+    off_idx = [({str(k).casefold() for k in c["rosterIds"]}, c) for c in off_comps]
 
     def match_off(units):
-        a = set(units)
+        a = {str(k).casefold() for k in units}
         best = (0.0, None)
         for b, oc in off_idx:
             j = len(a & b) / max(1, len(a | b))
@@ -47,6 +47,8 @@ def build_comps(off_comps=None):
     eq_by_name = {e.get("name"): e for e in M.load("equip.js")["data"] if e.get("name")}
     agg = {}
     for r0 in tt.get("ranks") or []:
+        if r0.get("rank_key") != 1:
+            continue
         for c0 in (r0.get("comps") or {}).get("comps") or []:
             for it0 in c0.get("items") or []:
                 k0 = (it0.get("unit"), it0.get("item"))
@@ -143,10 +145,10 @@ def build_comps(off_comps=None):
                         assist_name = u2["name"]
                         break
             # 国服同阵容补全：海克斯 / 装备用国服官方数据
-            oc = match_off([u["name"] for u in lineup_units])
+            oc = match_off(lineup_ids)
             off_augs, aug_src = [], None
             if oc:
-                if oc.get("augments"):
+                if oc.get("augments") and not oc.get("augmentsInferred"):
                     off_augs = oc["augments"]
                     aug_src = "国服同阵容"
                 if oc.get("carry") == carry and oc.get("equipMain"):

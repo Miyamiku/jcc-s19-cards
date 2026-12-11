@@ -14,6 +14,9 @@ python fetch_detail.py 35
 
 ```bash
 python tft.py winrate          # 胜率榜一图流
+python tft.py winrate --min 200 --sort top4  # 前四率榜，至少 200 个样本
+python tft.py codex            # 查看外服钻石及以上七日榜，棋子使用国服名称
+python fetch_codex.py          # 单独刷新 TFT Codex
 python tft.py hot --n 12       # 热门阵容一图流（12 套）
 python tft.py detail 薇恩      # 指定阵容的详细图
 python tft.py random           # 随机抽一套热门阵容的详细图
@@ -68,6 +71,24 @@ python daily_fetch.py                # 前台常驻模式（无计划任务权�
 | Riot Data Dragon | 棋子/装备/羁绊静态数据 | `sources/ddragon_static.json` |
 
 ## 关键口径
+
+### 如何判断一个来源能回答什么问题
+
+| 来源 | 适合回答的问题 | 采用依据与限制 |
+|---|---|---|
+| [腾讯云顶之弈主题站](https://lol.qq.com/tft/) | 国服名称、国服指定日期的阵容表现 | 国服主榜采用主题站的阵容计数。统计对象是接口选出的成型阵容；登顶率描述进入该样本后的表现，不能据此推算开局硬玩某套的成功率。 |
+| [Riot Data Dragon](https://developer.riotgames.com/docs/tft) | 游戏 ID、简中静态资料 | Riot 发布，可能晚于补丁更新。国服图鉴优先，缺项才按同一 ID 查官方简中。 |
+| [tactics.tools](https://tactics.tools/team-compositions) | 同补丁、同段位的外服均名、登顶率 | 第三方统计站，页面可核对段位、补丁、核心棋子和变阵。主榜采用钻石及以上一档作为对照，各段位样本可能重叠。 |
+| [LoLCHESS](https://lolchess.gg/meta) | 站位、推荐装备和强化符文 | 本程序读取攻略阵容。攻略分级属于推荐意见，未附对局计数的推荐不参与胜率排序。 |
+| [TFT Codex](https://tftcodex.com/about/) | 另一种阵容归类下的外服表现 | 该站披露其通过 Riot 对局接口抽样，并按终局棋子聚类。段位有时取自发现该局的玩家；补丁初期窗口可能跨版本。显示该站分级、时间窗和逐行样本，样本单位为玩家终局棋盘。 |
+
+第三方来源的采纳依据是能否复核样本、指标和版本。站点之间可能收录相同对局，榜单分别显示各站结果。没有可核查的玩家认可率或市场份额数据。
+
+登顶率榜与前四率榜分别按对应指标的 Wilson 95% 下界排序，图中同时显示原始比率和下界。前四计数超过样本数的记录不进入前四率榜。tactics.tools 按原始阵容棋子 ID 集合的交并比达到 60% 才对照；Codex 的门槛为 70%，最佳匹配并列时留空。匹配表示阵容相似，不能据此认定玩法完全一致。
+
+外服棋子、羁绊和装备使用腾讯 S19 图鉴名称，保留国服正式写法（如 K/DA）。LoLCHESS 符文先按该站的 S19 对照表取得游戏 ID，再查国服图鉴或 Riot 简体中文表。没有可靠映射时省略该推荐或标为待核实。
+
+两项外服对照都要求最佳匹配唯一。tactics.tools 提供核心棋子时，国服主 C 必须出现在其前两名核心中；Codex 标明主 C 时，两边主 C 必须一致。例如 LoLCHESS 站点键 `Staffsmith` 对应游戏键 `DA_StaffSmith1`，国服名称是「杖之工匠」；另一游戏键 `DA_Staffsmith` 才是「杖之工匠 II」。
 
 **胜率榜必须加样本门槛。** 官方榜尾部会混入样本仅 20–30 局的阵容，登顶率能到 85%，
 纯属小样本噪声。默认 `--min 50` 过滤，并按 **Wilson 置信下界**（z=1.96）排序而非原始登顶率。

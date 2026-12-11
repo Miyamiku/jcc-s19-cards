@@ -40,8 +40,11 @@ def best_match(target: set, pool: list, key_fn, min_jaccard: float = 0.6):
 
 
 def main() -> None:
-    tt = load("tactics_tools.json")
-    lc = load("lolchess_gg.json")
+    from fetch_multi_sources import load_lolchess, load_tactics
+    tt = load_tactics()
+    from make_hot_comp_image import aug_index
+    lc = load_lolchess()
+    find_aug = aug_index()
     qq = load("qq_official_extra.json")
     dd = load("ddragon_static.json")
     idx = load("index.json")
@@ -50,7 +53,7 @@ def main() -> None:
     w = lines.append
 
     w("# 云顶之弈 S19 多源数据对比报告\n")
-    w(f"生成时间：{idx.get('generated_at')}\n")
+    w(f"原多源快照时间：{idx.get('generated_at')}。TFT Codex 的统计窗口在表中单列。\n")
     w("## 一、数据源一览\n")
     w("| 源 | 性质 | 版本 | 覆盖 | 文件 |")
     w("| --- | --- | --- | --- | --- |")
@@ -61,6 +64,9 @@ def main() -> None:
         + f" | `tactics_tools.json` |"
     )
     w(f"| lolchess.gg | 外服阵容 tier 榜（含站位/装备/强化符文） | {lc['version']} | {len(lc['decks'])} 套 | `lolchess_gg.json` |")
+    if (SRC / "tft_codex.json").is_file():
+        cx = load("tft_codex.json")
+        w(f"| TFT Codex | 外服钻石及以上七日分级榜 | {cx['patch']} | {cx['period']}，{len(cx['comps'])} 套 | `tft_codex.json` |")
     w(
         f"| 腾讯官方主题站 | 国服排位统计 | {qq['version']}（{qq['date']}） | "
         f"棋子 {len(qq['hero_rank'])} / 装备 {len(qq['equip_rank'])} / 羁绊 {len(qq['trait_rank'])}；"
@@ -126,7 +132,8 @@ def main() -> None:
     w("| Tier | 阵容 | 棋子 | 强化符文 |")
     w("| --- | --- | --- | --- |")
     for d in lc["decks"][:20]:
-        w(f"| {d['tier'] or '--'} | {d['name']} | {'、'.join(d['units'])} | {'、'.join(d['augments'][:3])} |")
+        names = [a["name"] for key in d["augments"] if (a := find_aug(key))]
+        w(f"| {d['tier'] or '--'} | {d['name']} | {'、'.join(d['units'])} | {'、'.join(names[:3]) or '待核实'} |")
     w("")
 
     # ---- 官方维度

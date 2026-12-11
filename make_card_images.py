@@ -140,7 +140,7 @@ def trait_chips(traits, items):
         if num <= 1:
             continue
         tr = items.get(t.get("trait_id")) or {}
-        out.append({"name": tr.get("name") or t.get("trait_id"), "num": num,
+        out.append({"name": tr.get("name") or "羁绊名称待核实", "num": num,
                     "img": tr.get("imagePath")})
     out.sort(key=lambda x: -x["num"])
     return out
@@ -287,6 +287,9 @@ def prepare():
             "avg": float(rk.get("avg_rank") or 0),
             "delta": float(rk.get("avg_rank_delta") or 0),
             "useNum": comp_s,
+            "rosterIds": lu.get("chess_ids") or [],
+            "carryId": carry_ch.get("hero_EN_name") or "",
+            "top4Comparable": 0 <= int(rk.get("top4_cnt") or 0) <= comp_s,
             "useRate": float(rk.get("comp_rate") or 0),
             "top4": min(1.0, int(rk.get("top4_cnt") or 0) / comp_s),
             "win": min(1.0, int(rk.get("top1_cnt") or 0) / comp_s),
@@ -599,6 +602,9 @@ def overview_table(comps, emph="avg", foreign=False):
     cols = "30px 44px 1fr 176px 78px 78px 78px 92px"
     if foreign:
         cols += " 96px 96px"
+    has_codex = foreign and any("codex" in c for c in comps)
+    if has_codex:
+        cols += " 98px"
     head = ('<div class="row hd" style="grid-template-columns:%s">'
             '<div></div><div></div><div>阵容</div><div>羁绊</div>'
             '<div style="text-align:right">平均名次</div><div style="text-align:right">前四率</div>'
@@ -606,7 +612,8 @@ def overview_table(comps, emph="avg", foreign=False):
             '%s</div>'
             % (cols,
                '<div style="text-align:right">外服均名</div>'
-               '<div style="text-align:right">外服登顶</div>' if foreign else ""))
+               '<div style="text-align:right">外服登顶</div>' +
+               ('<div style="text-align:right">Codex 均名</div>' if has_codex else "") if foreign else ""))
     rows = []
     for i, c in enumerate(comps):
         trs = "".join('<img src="%s" alt="%s" title="%s %d">' % (t["img"], t["name"], t["name"], t["num"])
@@ -621,20 +628,26 @@ def overview_table(comps, emph="avg", foreign=False):
             else:
                 fo = ('<div class="num fo none">—</div>'
                       '<div class="num fo none">—<small>无匹配</small></div>')
+            if "codex" in c:
+                cx = c["codex"]
+                fo += (f'<div class="num fo">{cx["avg"]:.2f}<small>{cx["samples"]:,} 样本</small></div>'
+                       if cx else '<div class="num fo none">—</div>')
         rows.append(
             '<div class="row" style="grid-template-columns:%s"><div class="rk%s">%d</div>'
             '<div class="cf"><img src="%s" alt=""></div>'
             '<div><div class="nm">%s</div><div class="tg">%s　·　%d 级成型　·　评级 %s</div></div>'
             '<div class="trs">%s</div>'
             '<div class="num%s">%.2f</div>'
-            '<div class="num%s">%.1f%%</div>'
-            '<div class="num%s">%.1f%%</div>'
+            '<div class="num%s">%.1f%%%s</div>'
+            '<div class="num%s">%.1f%%%s</div>'
             '<div class="num">%.1f%%<small>%s 局</small></div>%s</div>'
             % (cols, " t1" if i == 0 else "", i + 1, c["carryImg"], c["name"], c["tag"],
                c["finalLevel"], c["tier"] or "--", trs,
                " em" if emph == "avg" else "", c["avg"],
                " em" if emph == "top4" else "", c["top4"] * 100,
+               f'<small>下界 {c["_lb"]:.1%}</small>' if "_lb" in c and emph == "top4" else "",
                " em" if emph == "win" else "", c["win"] * 100,
+               f'<small>下界 {c["_lb"]:.1%}</small>' if "_lb" in c and emph == "win" else "",
                c["useRate"] * 100, f"{c['useNum']:,}", fo)
         )
     return '<div class="tbl">%s%s</div>' % (head, "".join(rows))

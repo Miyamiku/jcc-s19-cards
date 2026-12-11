@@ -10,7 +10,6 @@
 
 from __future__ import annotations
 
-import html
 import json
 import re
 import time
@@ -188,36 +187,26 @@ def fetch_official(tier_part: str, tier_name: str, maps) -> dict:
 
 
 def fetch_tactics(maps) -> dict:
-    _, chess_by_key, trait_by_id, equip_by_key = maps
+    from fetch_multi_sources import Maps
+    cn = Maps()
     page_html = get(TACTICS_URL)
     m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page_html, re.S)
     if not m:
         raise RuntimeError("tactics.tools: 未找到 __NEXT_DATA__")
     page = json.loads(m.group(1))["props"]["pageProps"]
     initial = page["initialData"]
-    names = [html.unescape(x) for x in re.findall(
-        r'font-montserrat font-semibold">([^<]+)</div>', page_html
-    )]
     patch_match = re.search(r"Patch\s+([0-9.]+[a-z]?)", page_html)
 
     comps = []
     for idx, group in enumerate(initial.get("groups") or []):
         full = group["full"]
         games = full.get("count") or 0
-        fallback_name = None
-        carries_raw = full.get("carryUnits") or []
-        if carries_raw:
-            fallback_name = " & ".join(
-                (chess_by_key.get(uid) or {}).get("displayName") or uid
-                for uid, _ in carries_raw[:2]
-            )
         units = []
         for unit_id, star, count, place in full.get("units") or []:
-            ch = chess_by_key.get(unit_id) or {}
             units.append(
                 {
                     "id": unit_id,
-                    "name": ch.get("displayName") or unit_id,
+                    "name": cn.unit_name(unit_id),
                     "star": star,
                     "count": count,
                     "avg_place": place,
@@ -225,17 +214,15 @@ def fetch_tactics(maps) -> dict:
             )
         carries = []
         for unit_id, score in full.get("carryUnits") or []:
-            ch = chess_by_key.get(unit_id) or {}
             carries.append(
-                {"id": unit_id, "name": ch.get("displayName") or unit_id, "carry_score": score}
+                {"id": unit_id, "name": cn.unit_name(unit_id), "carry_score": score}
             )
         traits = []
         for trait_id, amount, count, place in full.get("traits") or []:
-            tr = trait_by_id.get(trait_id) or {}
             traits.append(
                 {
                     "id": trait_id,
-                    "name": tr.get("name") or trait_id,
+                    "name": cn.trait_name(trait_id),
                     "amount": amount,
                     "count": count,
                     "avg_place": place,
@@ -244,7 +231,7 @@ def fetch_tactics(maps) -> dict:
         comps.append(
             {
                 "rank": idx + 1,
-                "name": (names[idx] if idx < len(names) else None) or fallback_name,
+                "name": " / ".join(c["name"] for c in carries[:2]) or "外服阵容",
                 "team_planner_code": full.get("code"),
                 "games": games,
                 "play_rate": games / initial["count"] if initial.get("count") else None,
@@ -282,7 +269,7 @@ def write_report(official: dict, tactics: dict) -> None:
         "",
         "| 数据源 | 口径 | 数据日期 / 版本 | 样本量 | 说明 |",
         "| --- | --- | --- | --- | --- |",
-        f"| [腾讯官方云顶主题站]({official['source_url']}) | 国服排位，钻石以上 | {official['tiers'][1]['data_date']} | 见每行 use_num | 官方接口直采，最权威的国服口径 |",
+        f"| [腾讯官方云顶主题站]({official['source_url']}) | 国服排位，钻石以上 | {official['tiers'][1]['data_date']} | 见每行 use_num | 腾讯主题站接口样本 |",
         f"| [tactics.tools]({tactics['source_url']}) | 外服排位，默认段位组 | Patch {tactics['patch']} | {tactics['sample_size']:,} 局 | 大样本交叉验证，外服环境 |",
         "",
         "## 国服官方 · 钻石以上阵容榜（按平均名次）",
@@ -290,7 +277,7 @@ def write_report(official: dict, tactics: dict) -> None:
         "| # | 阵容 | 平均名次 | 前四率 | 登顶率 | 登场数 | 登场率 | 主 C |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
-    for i, comp in enumerate(official["tiers"][1]["comps"], 1):
+    for i, comp in enumerate(sorted(official["tiers"][1]["comps"], key=lambda c: c["avg_rank"]), 1):
         lines.append(
             f"| {i} | {comp['name']} | {comp['avg_rank']:.2f} | {pct(comp['top4_rate'])} | "
             f"{pct(comp['win_rate'])} | {comp['use_num']:,} | {pct(comp['use_rate'])} | {comp['main_carry']} |"
@@ -329,8 +316,8 @@ def write_report(official: dict, tactics: dict) -> None:
         "## 说明",
         "",
         "- 百分比字段在 JSON 中为小数（0.7719 = 77.19%）。",
-        "- 官方“大师以上”当日仅返回 1 套阵容，样本量较小；“钻石以上”与“全部段位”更完整。",
-        "- 官方为国服当日数据，tactics.tools 为外服 Patch 19.1d，地区/段位口径不同，不能直接横向比较。",
+        f"- 大师以上返回 {len(official['tiers'][0]['comps'])} 套阵容，各行样本数单列。",
+        f"- 国服为当日数据，外服补丁 {tactics['patch']}。两者分别展示。",
         "- JSON 中的棋子、羁绊、装备中文名由腾讯官方静态数据（`chess.js` / `race.js` / `job.js` / `equip.js`）映射。",
         "",
     ]

@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 import make_card_images as M
+from fetch_multi_sources import load_tactics, load_lolchess
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "热门阵容图_S19.png"
@@ -64,7 +65,6 @@ def official_pool(by_key):
                           for x in lv]
 
     for c in comps:
-        c["_units"] = {u["name"] for u in c["board"]}
         c["_src"] = "official"
         # 星级：只标记有三星要求的棋子（3 星占比 >= 15%），其余不显示星标
         star_map = {}
@@ -85,7 +85,7 @@ def official_pool(by_key):
 
 def foreign_pool(by_id, by_key):
     """tactics.tools Diamond+ 阵容。"""
-    tt = load("sources/tactics_tools.json")
+    tt = load_tactics()
     rank = next(r for r in tt["ranks"] if r["rank_key"] == 1)
     out = []
     for c in rank["comps"]["comps"]:
@@ -117,6 +117,8 @@ def foreign_pool(by_id, by_key):
             "carry": carries[0] if carries else units[0]["name"],
             "carries": carries,
             "units": units,
+            "rosterIds": lineup,
+            "carryIds": {x["id"].casefold() for x in (c.get("carries") or [])[:2]},
             "unitNames": {u["name"] for u in units},
             "avg": float(c["avg_place"]),
             "top4": min(1.0, float(c["top4_rate"])),
@@ -150,95 +152,41 @@ def foreign_pool(by_id, by_key):
     return out, rank
 
 
-def _norm_name(s):
-    """英文名归一化：去大小写、空格、下划线和符号，只留字母数字。"""
-    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
-
-
-# 国服官方个别符文名是玩梗火星文，图上换成玩家常用叫法
-AUG_NAME_FIX = {
-    "丶掷骰犭王人灬": "掷骰狂人",
-}
-
-
 def aug_index():
-    """强化符文索引：ddragon 官方中英文对照优先，hex.js 键匹配兜底。"""
-    hexes = load("hex.js")["data"]
-    for x in hexes.values():
-        if x.get("name") in AUG_NAME_FIX:
-            x["name"] = AUG_NAME_FIX[x["name"]]
+    """站点键 → 同赛季游戏 ID → 腾讯国服图鉴；缺项再查 Riot 简中图鉴。"""
+    from fetch_multi_sources import OUT as sources
+    ids_file = sources / "lolchess_augment_ids.json"
+    refs = load(ids_file) if ids_file.is_file() else {}
+    ids = refs.get("ids", {}) if refs.get("season") == "set19" else {}
+    entries = {x["augments"].casefold(): x for x in load("hex.js")["data"].values() if x.get("augments")}
+    zh_file = sources / "ddragon_augments_zh.json"
+    if zh_file.is_file():
+        zh = load(zh_file)
+        for key, item in zh["data"].items():
+            if re.search(r"[一-鿿]", item.get("name", "")):
+                entries.setdefault(key.casefold(), {"name": item["name"], "augments": key,
+                    "imgUrl": f"https://ddragon.leagueoflegends.com/cdn/{zh['version']}/img/tft-augment/{key}.png"})
 
-    # 层 1：Riot Data Dragon 官方中英文名对照（英文名归一化 → 国服中文名 + 图标）
-    dd_map = {}
-    if (BASE / "sources" / "ddragon_augments_en.json").exists() and \
-       (BASE / "sources" / "ddragon_augments_zh.json").exists():
-        en = load("sources/ddragon_augments_en.json")
-        zh = load("sources/ddragon_augments_zh.json")
-        ver = en.get("version") or zh.get("version") or ""
-        cdn = "https://ddragon.leagueoflegends.com/cdn/%s/img/tft-augment" % ver
-        for key, v in (en.get("data") or {}).items():
-            z = (zh.get("data") or {}).get(key)
-            if not z:
-                continue
-            n = _norm_name(v.get("name"))
-            if n:
-                zh_name = z["name"]
-                dd_map.setdefault(n, {
-                    "name": AUG_NAME_FIX.get(zh_name, zh_name),
-                    "imgUrl": "%s/%s.png" % (cdn, key),
-                    "augments": key,
-                })
-
-    def core(s):
-        s = (s or "").lower()
-        s = re.sub(r"^da_", "", s)
-        s = re.sub(r"^(19|18)_", "", s)
-        s = re.sub(r"_(gold|silver|prismatic|notbroken|plus)$", "", s)
-        s = re.sub(r"(augment|19heroaugment|heroaugment)$", "", s)
-        s = re.sub(r"[^a-z0-9]", "", s)
-        s = re.sub(r"(plus|ii|iii|iv|2|3|10)$", "", s)
-        return s
-
-    idx = {}
-    for x in hexes.values():
-        k = core(x.get("augments"))
-        if k:
-            idx.setdefault(k, []).append(x)
-
-    def find(a):
-        # 1) ddragon 官方英文名对照（外服英文键 → 国服官方中文名）
-        hit = dd_map.get(_norm_name(a))
-        if hit:
-            return hit
-        # 2) hex.js 键归一化模糊匹配
-        k = core(a)
-        if not k:
-            return None
-        if k in idx:
-            return idx[k][0]
-        for kk, v in idx.items():
-            if kk and (kk.endswith(k) or kk.startswith(k) or k in kk):
-                return v[0]
-        return None
-
+    def find(value):
+        return entries.get(ids.get(value, "").casefold())
     return find
 
 
 def lolchess_pool():
     """lolchess.gg 阵容：站位、星级、装备、强化符文。"""
-    data = load("sources/lolchess_gg.json")
+    data = load_lolchess()
     find = aug_index()
     out = []
     for d in data["decks"]:
         augs = []
         for a in d.get("augments") or []:
             x = find(a)
-            augs.append({"key": a, "name": x["name"] if x else a,
-                         "img": (x.get("imgUrl") or "") if x else ""})
+            if x:
+                augs.append({"key": a, "name": x["name"], "img": x.get("imgUrl") or ""})
         out.append({
             "name": d["name"],
             "tier": d.get("tier") or "",
-            "units": set(d.get("units") or []),
+            "units": {str(k).casefold() for k in d["unit_ids"]},
             "slots": d.get("slots") or [],
             "augments": augs,
         })
@@ -247,7 +195,7 @@ def lolchess_pool():
 
 def match_lolchess(comp, decks):
     """按棋子集合 Jaccard 匹配 lolchess.gg 阵容。"""
-    mine = comp.get("_units") or comp.get("unitNames") or set()
+    mine = {str(k).casefold() for k in comp["rosterIds"]}
     best, score = None, 0.0
     for d in decks:
         s = jaccard(mine, d["units"])
@@ -260,10 +208,15 @@ def merge(official, foreign):
     """把外服阵容挂到官方阵容上（棋子集合 Jaccard >= 0.6）。"""
     for o in official:
         best, score = None, 0.0
+        roster = {str(k).casefold() for k in o["rosterIds"]}
         for f in foreign:
-            s = jaccard(o["_units"], f["unitNames"])
+            if f["carryIds"] and o["carryId"].casefold() not in f["carryIds"]:
+                continue
+            s = jaccard(roster, {k.casefold() for k in f["rosterIds"]})
             if s > score:
                 best, score = f, s
+            elif s == score:
+                best = None
         o["foreign"] = best if score >= 0.6 else None
         o["matchScore"] = score
 
@@ -653,7 +606,7 @@ def hot_card(c, idx, traits_map, eq_by_name, unit_img):
     # 推荐强化符文（官方）——固定 3 格，官方缺失时用 lolchess.gg
     aug_cells = []
     aug_src = ""
-    if c["_src"] == "official" and c.get("augments"):
+    if c["_src"] == "official" and c.get("augments") and not c.get("augmentsInferred"):
         for a in c["augments"][:3]:
             aug_cells.append(
                 '<div class="ag">%s<div><div class="an">%s</div>'
@@ -662,7 +615,7 @@ def hot_card(c, idx, traits_map, eq_by_name, unit_img):
                    a["name"], a["avg"]))
     elif lc and lc.get("augments"):
         # 只显示能映射到国服官方中文名的符文，避免图上出现英文 ID
-        picked = [a for a in lc["augments"] if a["name"] != a["key"]][:3]
+        picked = lc["augments"][:3]
         if picked:
             aug_src = "lolchess.gg"
             for a in picked:
