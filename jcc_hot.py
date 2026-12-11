@@ -852,7 +852,8 @@ def build_detail(kw: str, out: str = "") -> Path:
     path = Path(out or ("cards_jcc/%s.png" % safe))
     path.parent.mkdir(parents=True, exist_ok=True)
     M.render_png(html, path, 840, 3600)
-    share = [f"【{off['name']}】金铲铲之战"]
+    title = off["name"] if off["name"].startswith("【") else f"【{off['name']}】"
+    share = [f"{title} ｜ 金铲铲之战"]
     if samples:
         share.append(f"前四率 {top4:.1f}% · 登顶率 {win:.1f}% · {samples:,} 局（dataj）")
     share.extend(f"{label} {value}" for label, value in guide if value)
