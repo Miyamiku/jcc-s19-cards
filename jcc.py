@@ -65,7 +65,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 
 def cmd_winrate(args: argparse.Namespace) -> int:
-    argv = ["make_jcc_winrate.py", "--min", str(args.min), "--top", str(args.top)]
+    argv = ["make_jcc_winrate.py", "--min", str(args.min), "--top", str(args.top),
+            "--metric", args.metric]
     if args.out:
         argv += ["--out", args.out]
     return run(*argv)
@@ -253,6 +254,8 @@ def main() -> int:
     p.add_argument("--min", type=int, default=150, help="样本门槛（默认 150）")
     p.add_argument("--top", type=int, default=30, help="最多上榜几套（默认 30）")
     p.add_argument("--out", default="", help="输出文件名（默认 金铲铲胜率榜_S19.png）")
+    p.add_argument("--metric", choices=("win", "top4", "both"), default="win",
+                   help="登顶榜、稳定上分榜，或同时生成两张")
     p.set_defaults(func=cmd_winrate)
 
     sub.add_parser("doctor", help="连通性自检（换机器先跑这个）").set_defaults(func=cmd_doctor)

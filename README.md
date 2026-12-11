@@ -66,10 +66,16 @@ python jcc.py refresh             # 抓全部源 + 双源校验
 python jcc.py refresh --images    # 抓完顺便出图
 python jcc.py winrate --min 300   # 生成胜率榜，可调样本门槛
 python jcc.py winrate --top 10 --out 榜单.png   # 限制条数、指定输出文件名
+python jcc.py winrate --metric both --top 10   # 同时生成登顶榜和稳定上分榜
+python jcc.py detail 凯尔                     # 生成阵容详情图和分享文案 TXT
 python jcc.py list                # 列出已入库阵容
 python jcc.py crosscheck          # 只跑双源交叉校验
 python jcc.py compare             # 云顶 vs 金铲铲 棋子属性差异
 ```
+
+登顶榜按登顶率的 Wilson 95% 置信下界排序，稳定上分榜按前四率的置信下界排序，两张图都显示样本数。每次出榜会在 `.cache/rankings` 保存统计快照。同版本、同榜单、相同 `--min` 和 `--top` 有两次不同的抓取记录时，会同时输出名次和登顶率变化图。遇到新版本会从第一份快照开始积累。
+
+详情图使用腾讯官方阵容资料，按可用字段显示成型站位、主 C 与前排装备、三星目标、搜牌节奏和替换位。PNG 同目录会生成分享文案，官方提供阵容码时会一并写入。
 
 ## 单源抓取
 

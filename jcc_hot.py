@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+from html import escape
 from pathlib import Path
 
 import jcc_features as F
@@ -665,12 +666,30 @@ def build_detail(kw: str, out: str = "") -> Path:
     rows, seen = [], set()
     order = [carry] + [h["name"] for h in sorted(
         c.get("heroes", []), key=lambda h: (not h.get("sub"), not h.get("core")))]
+    official_items = []
+    for unit in det.get("hero_location") or []:
+        name = F.norm(idx.unit_name(unit.get("hero_id")))
+        items = []
+        for eid in str(unit.get("equipment_id") or "").split(","):
+            erow = idx.equips.get(eid) or {}
+            if erow.get("name"):
+                items.append({"name": erow["name"], "img": erow.get("picture_little") or ""})
+        if not items or not name:
+            continue
+        front = str(unit.get("location") or "").split(",")[0] in {"1", "2"}
+        priority = 0 if unit.get("is_carry_hero") else 1 if front else 2
+        official_items.append((priority, name, items))
+    for priority, name, items in sorted(official_items, key=lambda row: (row[0], -len(row[2]))):
+        if name not in seen:
+            role = ("主 C", "前排", "其他")[priority]
+            rows.append((f"{role} {name}", items))
+            seen.add(name)
     for nm in order:
         nm = F.norm(nm)
         if nm in seen or nm not in eq_by_hero:
             continue
         seen.add(nm)
-        rows.append((("主C " if nm == carry else "副C ") + nm, eq_by_hero[nm]))
+        rows.append((("主 C " if nm == carry else "") + nm, eq_by_hero[nm]))
     if not rows and det.get("equipment_order"):
         items = []
         for eid in str(det["equipment_order"]).split(","):
@@ -705,7 +724,7 @@ def build_detail(kw: str, out: str = "") -> Path:
             row_ch = idx.chess_by_name.get(nm) or {}
             tag = "主C" if h.get("carry") else ("核心" if h.get("core") else "副C")
             keys.append('<div class="key"><img src="%s" alt=""><div><div class="kn">%s</div>'
-                        '<div class="ks">%s · 2 星即可 · %s 费</div></div></div>'
+                        '<div class="ks">%s · %s 费</div></div></div>'
                         % (row_ch.get("picture_little") or "", nm, tag, h.get("price") or "?"))
     if len(keys) < 4:
         shown = {u["name"] for u in board if u["star"] == 3}
@@ -783,12 +802,27 @@ def build_detail(kw: str, out: str = "") -> Path:
         % ('<img src="%s" alt="">' % t["img"] if t["img"] else "", t["name"], t["num"])
         for t in traits)
 
-    prices = [float(h.get("price") or 0) for h in c.get("heroes", []) if h.get("price")]
-    avgp = sum(prices) / len(prices) if prices else 0
-    play = "低费快D" if avgp and avgp <= 2.5 else ("高费运营" if avgp >= 4 else "中期成型")
-    meta = "%s · 成型 %d 级" % (play, final_lv)
+    meta = "成型 %d 级" % final_lv
     if rank:
         meta += " · 第 %d 位" % rank
+
+    swaps = []
+    for swap in det.get("hero_replace") or []:
+        name = idx.unit_name(swap.get("hero_id"))
+        choices = [idx.unit_name(hero_id) for hero_id in
+                   str(swap.get("replace_heros") or "").split(",") if hero_id]
+        if name and choices:
+            swaps.append(f"{name} → {' / '.join(choices)}")
+    guide = [
+        ("升人口 / 搜牌", det.get("d_time")),
+        ("替换位", "；".join(swaps)),
+        ("开局条件", det.get("early_info")),
+        ("装备优先级", det.get("equipment_info")),
+        ("站位要点", det.get("location_info")),
+    ]
+    guide_html = "".join(
+        f'<div class="sec">{label}</div><div class="guide">{escape(str(value))}</div>'
+        for label, value in guide if value)
 
     body = (
         '<div class="sheet"><article class="card">'
@@ -799,24 +833,34 @@ def build_detail(kw: str, out: str = "") -> Path:
         '%s'
         '<div class="sec">成型站位 <em>%s</em></div>%s'
         '<div class="sec">核心装备</div>%s'
-        '%s%s'
+        '%s%s%s'
         '<div class="foot">数据来源：腾讯官方金铲铲阵容库（站位 / 装备 / 海克斯）'
         '· %s · 金铲铲之战 S19</div>'
         '</article></div>'
     ) % (tier, tier or "·", title, meta, roster, chips_html, stats,
          "官方推荐站位" if not auto else "示意站位 · 按棋子自动排布",
          board_html(board, main=carry, w=46, h=53, gap=3, pad=16, labels=True),
-         eq_html, keys_html, aug_html,
+         eq_html, keys_html, guide_html, aug_html,
          ("dataj 金铲铲 S19 阵容统计（样本 %s 局）" % f"{samples:,}") if samples
          else "dataj 暂无该阵容统计")
 
     html = ("<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>"
-            "<style>%s</style></head><body style='width:840px'>%s</body></html>"
+            "<style>%s.guide{font-size:15px;line-height:1.55;padding:2px 16px 10px}"
+            "</style></head><body style='width:840px'>%s</body></html>"
             % (HOT_CSS, body))
     safe = re.sub(r"[^\w\u4e00-\u9fa5]+", "_", off["name"])[:24]
     path = Path(out or ("cards_jcc/%s.png" % safe))
     path.parent.mkdir(parents=True, exist_ok=True)
-    M.render_png(html, path, 840, 2600)
+    M.render_png(html, path, 840, 3600)
+    share = [f"【{off['name']}】金铲铲之战"]
+    if samples:
+        share.append(f"前四率 {top4:.1f}% · 登顶率 {win:.1f}% · {samples:,} 局（dataj）")
+    share.extend(f"{label} {value}" for label, value in guide if value)
+    code = det.get("shareCode")
+    share.append(f"阵容码\n{code}" if code else "阵容码暂无官方资料")
+    share_path = path.with_name(f"{path.stem}_分享文案.txt")
+    share_path.write_text("\n\n".join(share) + "\n", encoding="utf-8")
+    print("分享文案:", share_path.resolve())
     print("阵容图:", path.resolve())
     return path
 

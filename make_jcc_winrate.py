@@ -25,6 +25,7 @@ import argparse
 import json
 import re
 import sys
+from tempfile import NamedTemporaryFile
 from html import escape
 from pathlib import Path
 
@@ -169,7 +170,7 @@ def match_official(comp: dict, carry: str, official: dict) -> dict | None:
     return best if best_j >= 0.55 else None
 
 
-def prepare(min_n: int) -> list[dict]:
+def prepare(min_n: int, source: dict) -> list[dict]:
     global _ID2NAME, _H5
     _H5 = load("h5data.json")
     for row in _chess_rows():
@@ -186,7 +187,7 @@ def prepare(min_n: int) -> list[dict]:
     chess_index = NameIndex(chess)
 
     comps = []
-    for c in load("dataj_comps.json")["comps"]:
+    for c in source["comps"]:
         if c["samples"] < min_n:
             continue
         carry = next((h for h in c["heroes"] if h.get("carry")), None)
@@ -225,7 +226,7 @@ def prepare(min_n: int) -> list[dict]:
 COLS = "30px 46px 1fr 208px 76px 76px 76px 108px"
 
 
-def table(comps: list[dict]) -> str:
+def table(comps: list[dict], metric: str) -> str:
     head = ('<div class="row hd" style="grid-template-columns:%s">'
             '<div></div><div></div><div>阵容</div><div>羁绊</div>'
             '<div style="text-align:right">平均名次</div>'
@@ -258,51 +259,125 @@ def table(comps: list[dict]) -> str:
             '<div><div class="nm">%s</div><div class="tg">%s</div></div>'
             '<div class="trs">%s</div>'
             '<div class="num">%.2f</div>'
-            '<div class="num">%.1f%%<small>下界 %.1f%%</small></div>'
-            '<div class="num em">%.1f%%<small>下界 %.1f%%</small></div>'
+            '<div class="num%s">%.1f%%<small>下界 %.1f%%</small></div>'
+            '<div class="num%s">%.1f%%<small>下界 %.1f%%</small></div>'
             '<div class="num">%.2f%%<small>%s 局</small></div></div>'
             % (COLS, " t1" if i == 0 else "", i + 1, escape(c["carryImg"]), escape(title),
-               "　·　".join(meta), trs, c["avg"], c["top4"] * 100, c["_lb"] * 100,
+               "　·　".join(meta), trs, c["avg"], " em" if metric == "top4" else "",
+               c["top4"] * 100, c["_lb"] * 100, " em" if metric == "win" else "",
                c["win"] * 100, c["_winLb"] * 100,
                c["useRate"] * 100, f"{c['samples']:,}"))
     return '<div class="tbl">%s%s</div>' % (head, "".join(rows))
+
+
+def render_changes(meta, fetched, comps, metric, min_n, top, output):
+    """同一抓取时间重复出图时复用快照，跨版本或口径不比较。"""
+    version = str(meta.get("version") or "")
+    if not fetched or not version:
+        print("缺少统计时间或版本，跳过榜单变化。")
+        return
+    season = str(meta.get("season") or "")
+    scope = re.sub(r"[^\w.-]", "_", f"{season}-{version}-{metric}-{min_n}-{top}")
+    history = BASE / ".cache" / "rankings" / scope
+    history.mkdir(parents=True, exist_ok=True)
+    rows = [{"id": str(c["id"]), "name": c["name"], "win": c["win"], "samples": c["samples"]}
+            for c in comps]
+    stamp = re.sub(r"[^\w.-]", "_", fetched)
+    path = history / f"{stamp}.json"
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=history, delete=False) as tmp:
+        json.dump({"fetched": fetched, "rows": rows}, tmp, ensure_ascii=False)
+    Path(tmp.name).replace(path)
+    earlier = []
+    for candidate in history.glob("*.json"):
+        if candidate.stem < stamp:
+            earlier.append(candidate)
+    if not earlier:
+        print(f"{metric} 榜已保存首份快照，下一次抓取后可生成同版本变化图。")
+        return
+    previous = json.loads(max(earlier).read_text(encoding="utf-8"))
+    old = {row["id"]: (rank, row) for rank, row in enumerate(previous["rows"], 1)}
+    body = []
+    for rank, row in enumerate(rows, 1):
+        prior = old.get(row["id"])
+        movement, delta = "新上榜", "—"
+        if prior:
+            old_rank, old_row = prior
+            diff = old_rank - rank
+            movement = f"↑ {diff}" if diff > 0 else f"↓ {-diff}" if diff < 0 else "持平"
+            delta = f'{(row["win"] - old_row["win"]) * 100:+.2f} pp'
+        body.append(f'<tr><td>{rank}</td><td>{escape(row["name"])}</td><td>{movement}</td>'
+                    f'<td>{row["win"]:.1%}（{delta}）</td><td>{row["samples"]:,}</td></tr>')
+    name = "登顶榜" if metric == "win" else "稳定上分榜"
+    html = (
+        '<style>table{width:100%;border-collapse:collapse;background:#fff}'
+        'td,th{text-align:left;padding:12px;border-bottom:1px solid #dce3ee}</style>'
+        f'<div class="sheet"><div class="head"><h1>{name} · 同版本变化</h1>'
+        f'<div class="sub">{escape(season)} · {escape(version)} · 样本 ≥ {min_n} · Top {top}'
+        f'<br>{escape(previous["fetched"])} → {escape(fetched)} · dataj</div></div>'
+        '<table><thead><tr><th>排名</th><th>阵容</th><th>名次变化</th>'
+        '<th>登顶率（变化）</th><th>样本</th></tr></thead>'
+        f'<tbody>{"".join(body)}</tbody></table></div>'
+    )
+    version_stamp = re.sub(r"[^\w.-]", "_", version)
+    change_path = output.with_name(f"{output.stem}_{version_stamp}_{stamp}_同版本变化.png")
+    M.render_png(M.page(html, 1000), change_path, 1000, 6000)
+    print("变化图:", change_path)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--min", type=int, default=150, help="样本门槛（局，默认 150）")
     ap.add_argument("--top", type=int, default=30, help="最多展示几套")
-    ap.add_argument("--out", default="金铲铲胜率榜_S19.png")
+    ap.add_argument("--out", default="", help="指定单张榜单的文件名")
+    ap.add_argument("--metric", choices=("win", "top4", "both"), default="win")
     args = ap.parse_args()
+    if args.metric == "both" and args.out:
+        ap.error("--out 仅用于单张榜单")
+    if args.min < 1 or args.top < 1:
+        ap.error("--min 和 --top 必须大于零")
 
-    comps = prepare(args.min)
+    source = load("dataj_comps.json")
+    comps = prepare(args.min, source)
     if not comps:
         print(f"没有样本 ≥ {args.min} 局的阵容，调低 --min")
         return 1
-    comps = comps[:args.top]
+    metrics = ("win", "top4") if args.metric == "both" else (args.metric,)
+    fetched = source.get("fetched") or ""
+    meta = load_meta()
+    for metric in metrics:
+        ordered = comps if metric == "win" else sorted(
+            comps, key=lambda c: (-c["_lb"], -c["_winLb"], c["avg"]))
+        render_ranking(ordered[:args.top], metric, meta, fetched, args)
+    return 0
+
+
+def render_ranking(comps, metric, meta, fetched, args):
     total = sum(c["samples"] for c in comps)
     matched = sum(1 for c in comps if c["offTier"])
 
-    meta = load_meta()
     season = meta.get("season") or "S19"
+    name = "登顶榜" if metric == "win" else "稳定上分榜"
+    basis = "登顶率" if metric == "win" else "前四率"
     label = " ".join(x for x in (
         season, meta.get("season_name") or "",
         f"v{meta.get('version')}" if meta.get("version") else "") if x)
-    head = ('<div class="head"><h1>金铲铲之战 %s 胜率榜 · 一图流</h1>'
+    head = ('<div class="head"><h1>金铲铲之战 %s %s</h1>'
             '<div class="sub">数据源 <b>dataj 金铲铲大数据</b>（%d 套 · 入榜样本 %s 局）'
             '　·　评级对照 <b>腾讯官方阵容库</b>（%d 套已匹配）<br>'
-            '仅统计样本 ≥ <b>%d</b> 局的阵容，按 <b>登顶率</b>的 Wilson 95%% 置信下界排序；'
+            '仅统计样本 ≥ <b>%d</b> 局的阵容，按 <b>%s</b>的 Wilson 95%% 置信下界排序；'
             '小样本虚高会被下界压下去<br>赛季 <b>%s</b>'
-            '（跟云顶版本号；金铲铲配置原文写作 %s，两套编号差一位）</div></div>'
-            % (season, len(comps), f"{total:,}", matched, args.min, label,
-               meta.get("season_official") or "S20"))
+            '（腾讯配置原文 %s） · 统计时间 %s</div></div>'
+            % (season, name, len(comps), f"{total:,}", matched, args.min, basis, label,
+               meta.get("season_official") or "S20", escape(fetched or "未知")))
     foot = ('数据来源：dataj 金铲铲大数据站阵容排行（铂金及以上口径，样本量取自站点原始字段）'
             '· 羁绊图标与棋子头像取自腾讯官方资料库 · 腾讯官方阵容库按「主 C 名 + 棋子集合 '
-            'Jaccard ≥ 55%」匹配，只取评级，阵容名仍用统计源原名。'
+            'Jaccard ≥ 55%」匹配，匹配时同时展示统计源名称。'
             '<br>小样本阵容登顶率波动大，表中已给出置信下界；跨版本的数值不可直接横比。')
-    body = '<div class="sheet">%s%s<div class="foot">%s</div></div>' % (head, table(comps), foot)
-    png = BASE / args.out
+    body = '<div class="sheet">%s%s<div class="foot">%s</div></div>' % (head, table(comps, metric), foot)
+    default_name = "胜率榜" if metric == "win" and args.metric == "win" else name
+    png = BASE / (args.out or f"金铲铲{default_name}_{season}.png")
     M.render_png(M.page(body, 1160), png, 1160, 6000)
+    render_changes(meta, fetched, comps, metric, args.min, args.top, png)
     print(f"胜率榜: {png}")
     for i, c in enumerate(comps[:10]):
         print("  %2d. %-24s dataj %s / 官方 %s  前四 %.1f%%  登顶 %.1f%%  均名 %.2f  样本 %d"
