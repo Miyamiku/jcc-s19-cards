@@ -164,6 +164,29 @@ def _uniq(data: dict | list | None) -> int:
                 if (r or {}).get("name") or (r or {}).get("key")})
 
 
+def cmd_info(args: argparse.Namespace) -> int:
+    return run("jcc_features.py", "info", args.kw)
+
+
+def cmd_guide(args: argparse.Namespace) -> int:
+    return run("jcc_features.py", "guide", args.kw)
+
+
+def cmd_detail(args: argparse.Namespace) -> int:
+    argv = ["jcc_features.py", "detail", args.kw]
+    if args.out:
+        argv += ["--out", args.out]
+    return run(*argv)
+
+
+def cmd_hot(args: argparse.Namespace) -> int:
+    return run("jcc_features.py", "hot", "--n", str(args.n))
+
+
+def cmd_random(args: argparse.Namespace) -> int:
+    return run("jcc_features.py", "random")
+
+
 def cmd_status(args: argparse.Namespace) -> int:
     meta = load("meta.json") or {}
     official = meta.get("season_official")
@@ -236,6 +259,25 @@ def main() -> int:
     sub.add_parser("crosscheck", help="两源弈子统计交叉校验").set_defaults(func=cmd_crosscheck)
     sub.add_parser("compare", help="云顶 vs 金铲铲 属性差异").set_defaults(func=cmd_compare)
     sub.add_parser("list", help="列出已入库阵容").set_defaults(func=cmd_list)
+
+    p = sub.add_parser("info", help="棋子/羁绊/装备/海克斯 效果查询")
+    p.add_argument("kw", help="名字，如 阿狸 / 心之钢 / 珠光护手")
+    p.set_defaults(func=cmd_info)
+
+    p = sub.add_parser("guide", help="阵容攻略（组成/装备/海克斯/节奏/站位）")
+    p.add_argument("kw", help="阵容关键词，如 金克丝")
+    p.set_defaults(func=cmd_guide)
+
+    p = sub.add_parser("detail", help="单阵容详细图")
+    p.add_argument("kw", help="阵容关键词")
+    p.add_argument("--out", default="", help="输出文件名")
+    p.set_defaults(func=cmd_detail)
+
+    p = sub.add_parser("hot", help="热门阵容图（每张 6 套，分页）")
+    p.add_argument("--n", type=int, default=12, help="总共取几套（默认 12，即 2 张）")
+    p.set_defaults(func=cmd_hot)
+
+    sub.add_parser("random", help="随机一套热门阵容详细图").set_defaults(func=cmd_random)
     sub.add_parser("status", help="查看数据源状态").set_defaults(func=cmd_status)
 
     p = sub.add_parser("refresh", help="抓取全部数据源")

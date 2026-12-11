@@ -23,3 +23,8 @@ daily_fetch.log
 
 # 渲染时的临时目录（Chrome profile / 截图中间产物）
 tmp*/
+cards_jcc/
+热门阵容图_金铲铲_p*.png
+对比_*.png
+金铲铲vs云顶_属性差异.png
+.cache/
