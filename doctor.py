@@ -77,7 +77,8 @@ def _h5():
 
 
 def _vvvip():
-    html = netutil.http_get("https://jccvvvip.com/comps", {"Referer": "https://jccvvvip.com/"}, retries=1, timeout=15)
+    html = netutil.http_get("https://jccvvvip.com/comps",
+                            {"Referer": "https://jccvvvip.com/"}, retries=1, timeout=10)
     return ("__RQ_STATE__" in html), f"页面 {len(html) // 1024} KB，__RQ_STATE__ {'有' if '__RQ_STATE__' in html else '无'}"
 
 

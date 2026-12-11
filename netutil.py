@@ -90,7 +90,7 @@ def _request(url: str, data: bytes | None, headers: dict, timeout: int,
                 raise FetchError(url, f"{type(exc).__name__}: {exc}") from exc
         if attempt + 1 < max(1, retries):
             time.sleep(1.2 * (2 ** attempt) + random.uniform(0, 0.6))   # 1.2 / 2.4 / 4.8s
-    raise FetchError(url, f"重试 {retries} 次仍失败：{last}")
+    raise FetchError(url, f"尝试 {max(1, retries)} 次仍失败：{last}")
 
 
 def http_get(url: str, headers: dict | None = None, timeout: int = TIMEOUT,
